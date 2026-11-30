@@ -49,7 +49,7 @@ For a complete index of all Firebean projects, case studies, and detailed servic
 
 <!-- AUTO-GENERATED:PROJECTS:START -->
 
-## Complete Project Index (112 projects)
+## Complete Project Index (113 projects)
 
 Every project has a crawlable static page with full case study, scope and FAQ.
 
@@ -83,6 +83,7 @@ Every project has a crawlable static page with full case study, scope and FAQ.
 - [樓宇安全周2024  ── 樓宇安全研討會](https://firebean.net/projects/fb2026066.html) — 屋宇署 | GOVERNMENT & PUBLIC SECTOR
 - [Okinawa Food Trade Fair ](https://firebean.net/projects/fb2024002.html) — 沖繩縣貿易協會 | F&B & HOSPITALITY
 - [共築創業家 Key Day](https://firebean.net/projects/fb2026007.html) — Hong Kong Housing Authority | GOVERNMENT & PUBLIC SECTOR
+- [社交媒體推廣企劃](https://firebean.net/projects/fb2024003.html) — 港增值 hkqf 香港資歷架構 | GOVERNMENT & PUBLIC SECTOR
 - [完善選舉制度巡迴展覽 2024](https://firebean.net/projects/fb2024016.html) — 政制及內地事務局 | GOVERNMENT & PUBLIC SECTOR
 - [《憲法》與《基本法》物流運輸樞紐](https://firebean.net/projects/fb2024018.html) — 政制及內地事務局 | GOVERNMENT & PUBLIC SECTOR
 - [《憲法》與《基本法》科研探索](https://firebean.net/projects/fb2024019.html) — 政制及內地事務局 | GOVERNMENT & PUBLIC SECTOR
