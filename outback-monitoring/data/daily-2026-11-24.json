@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-24",
+  "items": [
+    {
+      "date": "2026-11-24",
+      "source": "Google Maps (中環娛樂行)",
+      "platform": "地圖",
+      "author": "Nick Yung",
+      "title": "中環顧客4星評價：星期日中環的Outback顧客不比平時，但服務員相對亦較少，食物質素一貫的高水準",
+      "summary": "中環分店 Google Maps 4星評論（Nick Yung，本星期）：星期日中環的Outback顧客不比平時，但服務員相對亦較少，食物質素一貫的高水準，服務員不時為顧客添加飲料，亦好有耐心解釋入會的手續和優惠，值得一讚！",
+      "link": "https://www.google.com/maps/contrib/114325967034446325933/reviews",
+      "sentiment": "positive",
+      "tags": ""
+    }
+  ],
+  "alerts": [],
+  "trends": "",
+  "recommendations": [],
+  "coverage": {
+    "target_sources": 46,
+    "checked_sources": 1,
+    "new_records": 1,
+    "limitations": []
+  }
+}

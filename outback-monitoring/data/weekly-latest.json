@@ -1,30 +1,6 @@
 {
-  "week": "2026-11-12 ~ 2026-11-27",
+  "week": "2026-11-17 ~ 2026-11-30",
   "items": [
-    {
-      "date": "2026-11-12",
-      "source": "Outback 官方網站",
-      "title": "【INSIDE OUTBACK】四款全新期間限定菜式登場（11月11日起全港分店供應）",
-      "summary": "官方公布四款期間限定新菜：燒法國鴨胸悉尼沙律 HK$178、新奧爾良風味鮮蝦雞肉意粉 HK$188、烤美國牛肋條 HK$208、香煎爆谷挪威三文魚 HK$288；全港分店全日供應，星期一至五下午5時前或週末及公眾假期下午4時30分前點選可享是日餐湯、黑糖麥包及指定飲品。由研發副總裁暨行政總廚 Chef Efrem Cutler 團隊構思，延續 INSIDE OUTBACK 品牌企劃。",
-      "link": "https://www.outback.com.hk/news-and-promotions/article/244?lang=tc",
-      "sentiment": "positive"
-    },
-    {
-      "date": "2026-11-12",
-      "source": "Google Maps (將軍澳中心)",
-      "title": "將軍澳顧客1星評價：完全不能理解有人話好食 （除咗個黑糖包） 全部似急凍嘢 蟹腳唔新鮮又鹹 個芝士焗",
-      "summary": "將軍澳分店 Google Maps 1星評論（L Jo，本星期）：完全不能理解有人話好食 （除咗個黑糖包） 全部似急凍嘢 蟹腳唔新鮮又鹹 個芝士焗西蘭花都似冰鮮菜陣味 冇咬口冇菜味 個沙律更加唔得 根本包裝菜加包裝沙律醬 極度冇誠意 好似返咗90年代啲街坊西餐食堂 啲扒叫過得去 冇印象咩味 成枱最好食係個炸薯條 好食過M記小小 相信急凍薯條都好難炸得難食 但3個人食埋單要過千 懷疑成間鋪冇嘢新鮮整… 服務幾好 但咁嘅價位啲嘢食咁嘅質素 真係搞唔掂",
-      "link": "https://www.google.com/maps/contrib/101111628229072123607/reviews",
-      "sentiment": "negative"
-    },
-    {
-      "date": "2026-11-15",
-      "source": "Google Maps (沙田新城市廣場三期)",
-      "title": "沙田顧客3星評價：黑糖麵包加分。炸洋葱都好食。其他正常啦。可以一試。",
-      "summary": "沙田分店 Google Maps 3星評論（3Y coolsummer，本星期）：黑糖麵包加分。炸洋葱都好食。其他正常啦。可以一試。",
-      "link": "https://www.google.com/maps/contrib/117664584619476611877/reviews",
-      "sentiment": "neutral"
-    },
     {
       "date": "2026-11-17",
       "source": "U Food",
@@ -50,6 +26,14 @@
       "sentiment": "positive"
     },
     {
+      "date": "2026-11-24",
+      "source": "Google Maps (中環娛樂行)",
+      "title": "中環顧客4星評價：星期日中環的Outback顧客不比平時，但服務員相對亦較少，食物質素一貫的高水準",
+      "summary": "中環分店 Google Maps 4星評論（Nick Yung，本星期）：星期日中環的Outback顧客不比平時，但服務員相對亦較少，食物質素一貫的高水準，服務員不時為顧客添加飲料，亦好有耐心解釋入會的手續和優惠，值得一讚！",
+      "link": "https://www.google.com/maps/contrib/114325967034446325933/reviews",
+      "sentiment": "positive"
+    },
+    {
       "date": "2026-11-25",
       "source": "Threads (@netnet_takesabreaky)",
       "title": "Threads 食客大讚 Outback 新出意粉「有蝦、腸仔、雞肉，仲要係好 Creamy」　牛扒照舊 Juicy、焦糖燉蛋唔太甜",
@@ -64,6 +48,14 @@
       "summary": "官方 Facebook 專頁 2026-11-27 10:00（HKT）發佈 Reel「總廚 Chef Efrem Cutler 快問快答 EP 1」，以快問快答形式問「創作新菜式係靈感行先定食材行先」、「跟足規則定依靠直覺」、「一道菜點先算啱啱好」，帶出研發副總裁暨行政總廚 Efrem Cutler 的創作思路。屬 11-11 起四款期間限定新菜（燒法國鴨胸悉尼沙律 HK$178／新奧爾良風味鮮蝦雞肉意粉 HK$188／烤美國牛肋條 HK$208／香煎爆谷挪威三文魚 HK$288）之後的內容延伸，把總廚包裝成品牌人格。發佈後約 1 日 3 個 reactions、0 留言、0 分享，互動明顯低於 11-01 品牌短片（499 reactions）。意義：官方 11 月敘事仍集中在「總廚故事＋新菜」，未見節慶（聖誕）語言，同期對手已陸續公布聖誕／除夕套餐。",
       "link": "https://www.facebook.com/reel/1461018905576161/",
       "sentiment": "neutral"
+    },
+    {
+      "date": "2026-11-30",
+      "source": "Jetso Today（著數媒體）",
+      "title": "Outback「感謝折」75折券第三期 12/01–12/15 開始　Jetso Today 11-30 重推並提示當日為升級會籍死線",
+      "summary": "Jetso Today 於 2026-11-30 19:11 HKT 發文重推 Outback 尊尚會員「感謝折」：新舊尊尚會員可在 App 解鎖 3 張 75 折券，分三期使用（11/01–11/15、11/16–11/30、12/01–12/15），即今日（12-01）起進入第三期；文末同時提示 11 月 30 日前以 HK$488 新升級／續會尊尚會籍，可加碼獲 4 張 HK$100 迎新券及 1 張烤豬肋骨雞搥芝士薯條拼盤換領券。對 Outback 的意義：11 月最後一日媒體仍以「75 折券」作賣點重推，顯示 12 月上半月的到店誘因仍完全依賴會員券，官網未見新的聖誕／節慶套餐或非會員優惠；同期 am730「2026 聖誕餐廳推介」懶人包（8 間扒房／西餐）並無收錄 Outback，節慶檔期出現媒體曝光缺口。",
+      "link": "https://www.jetsotoday.com/outback-steakhouse-members-20261215/",
+      "sentiment": "positive"
     }
   ],
   "alerts": [],
@@ -72,7 +64,7 @@
   "coverage": {
     "target_sources": 46,
     "checked_sources": 0,
-    "new_records": 8,
+    "new_records": 7,
     "limitations": []
   }
 }

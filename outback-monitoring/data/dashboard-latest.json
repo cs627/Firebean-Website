@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-11-29T17:03:16.894237+00:00",
+  "generatedAt": "2026-11-30T17:03:42.347724+00:00",
   "run": {
-    "runDate": "2026-11-30",
+    "runDate": "2026-12-01",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-11-30"
+      "to": "2026-12-01"
     },
     "alerts": [
       {
@@ -27,10 +27,10 @@
     ]
   },
   "counts": {
-    "total": 256,
-    "media": 79,
-    "social": 177,
-    "maps": 59,
+    "total": 258,
+    "media": 80,
+    "social": 178,
+    "maps": 60,
     "stores": 10
   },
   "mentions": [
@@ -2849,6 +2849,28 @@
       "sentiment": "neutral",
       "sentiment_label": "中性",
       "keywords": "Outback, 會員迎新, VIP, 尊尚會籍, 75折券, Facebook 官方, 遊戲化文案"
+    },
+    {
+      "date": "2026-11-24",
+      "source": "Google Maps (中環娛樂行)",
+      "platform": "地圖",
+      "title": "中環顧客4星評價：星期日中環的Outback顧客不比平時，但服務員相對亦較少，食物質素一貫的高水準",
+      "summary": "中環分店 Google Maps 4星評論（Nick Yung，本星期）：星期日中環的Outback顧客不比平時，但服務員相對亦較少，食物質素一貫的高水準，服務員不時為顧客添加飲料，亦好有耐心解釋入會的手續和優惠，值得一讚！",
+      "link": "https://www.google.com/maps/contrib/114325967034446325933/reviews",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, Google Maps, 中環, 中環娛樂行, 4星"
+    },
+    {
+      "date": "2026-11-30",
+      "source": "Jetso Today（著數媒體）",
+      "platform": "新聞媒體",
+      "title": "Outback「感謝折」75折券第三期 12/01–12/15 開始　Jetso Today 11-30 重推並提示當日為升級會籍死線",
+      "summary": "Jetso Today 於 2026-11-30 19:11 HKT 發文重推 Outback 尊尚會員「感謝折」：新舊尊尚會員可在 App 解鎖 3 張 75 折券，分三期使用（11/01–11/15、11/16–11/30、12/01–12/15），即今日（12-01）起進入第三期；文末同時提示 11 月 30 日前以 HK$488 新升級／續會尊尚會籍，可加碼獲 4 張 HK$100 迎新券及 1 張烤豬肋骨雞搥芝士薯條拼盤換領券。對 Outback 的意義：11 月最後一日媒體仍以「75 折券」作賣點重推，顯示 12 月上半月的到店誘因仍完全依賴會員券，官網未見新的聖誕／節慶套餐或非會員優惠；同期 am730「2026 聖誕餐廳推介」懶人包（8 間扒房／西餐）並無收錄 Outback，節慶檔期出現媒體曝光缺口。",
+      "link": "https://www.jetsotoday.com/outback-steakhouse-members-20261215/",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback Steakhouse, 75折, 尊尚會員, 感謝折"
     }
   ],
   "stores": [
@@ -4101,6 +4123,30 @@
       "link": "https://jetsohubhk.com/%E6%89%92%E6%88%BF%E6%8B%9B%E7%89%8C%E4%BA%8C%E4%BA%BA%E5%A5%97%E9%A4%905%E6%8A%98%E5%84%AA%E6%83%A0",
       "branchCount": "1（尖沙咀美麗華廣場二期單店）",
       "expansion": "單店經營，未見擴張跡象；以 KKday 預付套餐促銷至 2026-11-30"
+    },
+    {
+      "date": "2026-12-01",
+      "competitor": "Flat Iron Steak",
+      "type": "推廣/優惠",
+      "title": "Flat Iron Fashion Walk 店聯乘「hello 恒隆商場」：HK$100 電子餐飲券（消費滿 HK$400，每單最多 2 張，有效至 2026-12-15）",
+      "summary": "恒隆商場官方優惠頁（商戶 Flat Iron Steak，商場 Fashion Walk）列明：憑 hello 恒隆電子券到 Flat Iron Steak Fashion Walk 店堂食消費滿 HK$400 或以上即減 HK$100；每滿 HK$400 可用 1 張、每單最多 2 張，服務費按原價另計，不可與其他優惠同用；頁面標示「有效至 2026年12月15日」，每位 hello 會員最多換領 5 張（每張發出後 14 日內有效）。屬商場積分換券而非餐廳自家折扣，作用是把恒隆會員導向銅鑼灣 Fashion Walk 店。對 Outback 的意義：Outback 銅鑼灣廣場一期店同區，未見與商場獎賞計劃做同類「消費滿額減」券；Fashion Walk 以商場積分截走銅鑼灣午市及晚市的價格敏感客。",
+      "sentiment": "中性",
+      "source": "恒隆商場（Hang Lung Malls）官方優惠頁",
+      "link": "https://www.hanglungmalls.com/rewards/6acee7fa9ac0e10002026297",
+      "branchCount": "8（香港扒房，Fashion Walk 為其中 1 間；另澳門 1 間）",
+      "expansion": "無變化（現有分店推廣，非新店）"
+    },
+    {
+      "date": "2026-12-01",
+      "competitor": "Flat Iron Steak",
+      "type": "推廣/優惠",
+      "title": "Flat Iron 官網平日主題扒更新：斧頭扒星期四改為 1.2 公斤黑毛安格斯 HK$849（舊記錄 1.5 公斤半價 HK$699）",
+      "summary": "以 headless 瀏覽器渲染 flatironhk.com（2026-12-01 01:01 HKT 抓取）核實現行平日主題：Jack's Creek M9 Monday（550g M9 西冷二人分享 HK$788）、T-Bone Tuesday（全日）、Mixed Grill Wednesday（全日）、Tomahawk Thursday（1.2 公斤黑毛安格斯斧頭扒 HK$849）；Happy Hour 12:00–19:30 啤酒及 House Wine 半價，並已擴展至 IFC 新店。與 2026-11-02 記錄的「斧頭扒星期四半價 HK$699／1.5 公斤」相比，官網現時為 1.2 公斤 HK$849，即份量縮細、標價上調（按每克計加價約 52%），屬「縮水加價」式調整。對 Outback 的意義：Flat Iron 以「每週固定主題＋明碼實價」培養習慣性客流（星期一至四各有名目），Outback 目前只有會員券與期間限定新菜，缺少可預期的「星期幾食乜」檔期設計，難以爭奪平日下班客的決策慣性。",
+      "sentiment": "中性",
+      "source": "官方網站（headless 瀏覽器渲染，2026-12-01 抓取）",
+      "link": "https://flatironhk.com/",
+      "branchCount": "8（香港扒房：尖沙咀朗廷／IFC／銅鑼灣 Fashion Walk／灣仔／SoHo／上環／鰂魚涌／九龍塘 Festival Walk；另澳門 1 間）",
+      "expansion": "平穩（官網無新店公告）"
     }
   ],
   "trend": [
@@ -4501,11 +4547,19 @@
       "count": 1
     },
     {
+      "date": "2026-11-24",
+      "count": 1
+    },
+    {
       "date": "2026-11-25",
       "count": 1
     },
     {
       "date": "2026-11-27",
+      "count": 1
+    },
+    {
+      "date": "2026-11-30",
       "count": 1
     }
   ],
