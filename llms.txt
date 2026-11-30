@@ -35,7 +35,6 @@ Key government clients include:
 - [Our Work](https://firebean.net/work.html): Full portfolio of all projects
 - [Project Profiles](https://firebean.net/profile.html): Individual project detail pages
 - [Roving Exhibitions](https://firebean.net/roving-exhibitions/): Hong Kong's most experienced roving exhibition agency — the flagship service page (full project list below)
-- [Government Public Engagement](https://firebean.net/gov-engagement/): Firebean's public engagement practice page — why perception is decided at the last metre (the sign, the queue, the form, the object in someone's hand), the three cited numbers behind on-site behaviour design, and the behaviour-ladder measurement framework we put in tenders
 
 ## Contact
 - New Business: hello@firebean.net

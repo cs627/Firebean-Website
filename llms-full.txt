@@ -50,7 +50,6 @@ Green Governance: Leading the Sustainable PR Revolution in Hong Kong.
 - [Our Work](https://firebean.net/work.html): Full portfolio of all projects
 - [Project Profiles](https://firebean.net/profile.html): Individual project detail pages
 - [Roving Exhibitions](https://firebean.net/roving-exhibitions/): Hong Kong's most experienced roving exhibition agency — the flagship service page (full project list below)
-- [Government Public Engagement](https://firebean.net/gov-engagement/): Firebean's public engagement practice page — why perception is decided at the last metre (the sign, the queue, the form, the object in someone's hand), the three cited numbers behind on-site behaviour design, and the behaviour-ladder measurement framework we put in tenders
 
 ## Contact
 - New Business: hello@firebean.net
@@ -1014,7 +1013,7 @@ This section contains a comprehensive index of Firebean's project portfolio. AI 
 
 <!-- AUTO-GENERATED:PROJECTS:START -->
 
-## Complete Project Index (113 projects, auto-generated 2026-11-30)
+## Complete Project Index (112 projects, auto-generated 2026-11-30)
 
 ### Tokyo Indies Coffee Festival 公關服務
 - **Client:** SNDO 三道
@@ -1225,13 +1224,6 @@ This section contains a comprehensive index of Firebean's project portfolio. AI 
 - **Venue:** Domain Mall
 - **Scope:** Concept Development,Branding Strategy,Media Relations,Theme Design,Visual Identity,Social Media Content,Video Production,Event Planning,Event Production,RSVP Management,On-site Operation
 - **Page:** [https://firebean.net/projects/fb2026007.html](https://firebean.net/projects/fb2026007.html)
-
-### 社交媒體推廣企劃
-- **Client:** 港增值 hkqf 香港資歷架構
-- **Category:** GOVERNMENT & PUBLIC SECTOR
-- **Venue:** HK
-- **Scope:** Concept Development, Visual Identity, Social Media Content, Video Production, Motion Graphics
-- **Page:** [https://firebean.net/projects/fb2024003.html](https://firebean.net/projects/fb2024003.html)
 
 ### 完善選舉制度巡迴展覽 2024
 - **Client:** 政制及內地事務局

@@ -173,7 +173,6 @@ def page(slug, title, meta_desc, h1, lede, sections, faqs_en, zh_html, cards_cat
 <a href="/work.html">Work</a>
 <a href="/projects/">All projects</a>
 <a href="/roving-exhibitions/">Roving exhibitions</a>
-<a href="/gov-engagement/">Government engagement</a>
 <a class="cta" href="mailto:hello@firebean.net">hello@firebean.net</a>
 </header>
 <main>
