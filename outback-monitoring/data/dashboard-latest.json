@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-11-30T17:03:42.347724+00:00",
+  "generatedAt": "2026-12-01T17:09:50.223773+00:00",
   "run": {
-    "runDate": "2026-12-01",
+    "runDate": "2026-12-02",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-01"
+      "to": "2026-12-02"
     },
     "alerts": [
       {
@@ -4147,6 +4147,66 @@
       "link": "https://flatironhk.com/",
       "branchCount": "8（香港扒房：尖沙咀朗廷／IFC／銅鑼灣 Fashion Walk／灣仔／SoHo／上環／鰂魚涌／九龍塘 Festival Walk；另澳門 1 間）",
       "expansion": "平穩（官網無新店公告）"
+    },
+    {
+      "date": "2026-12-01",
+      "competitor": "Ruby Tuesday",
+      "type": "新菜/菜單",
+      "title": "Ruby Tuesday 聖誕套餐「Christmas Carnival」12/01–01/01：會員 HK$648／非會員 HK$748，8 安士 US Choice 西冷＋芝士焗龍蝦＋半排 BBQ 肋骨",
+      "summary": "已開官網原文核實（rubytuesday.com.hk/xmas-set/，2026-12-02 讀取；頁面明列 Available from December 1, 2026 to January 1, 2027）：套餐價會員 HK$648、非會員 HK$748，另設 HK$248 Mega-up 升級包。內容：①前菜忌廉蕃茄栗子湯；②節慶海陸主菜＝8 安士 US Choice 西冷＋法式芝士焗龍蝦＋半排經典 BBQ 豬肋骨，配牛油甜粟米及田園沙律；③甜品栗子焦糖燉蛋。升級包可加多一款前菜，半排肋骨可換烤全雞釀聖誕布甸配蔓越莓汁，並可選蕃茄醬牛通粉或焗海鮮通粉。全港指定分店供應。對 Outback 的意義：Outback 官網至 12-02 仍只有 11-12 的 INSIDE OUTBACK 新菜與會員 75 折券，未見聖誕套餐；Ruby Tuesday 以「會員／非會員雙價＋升級包」的節慶套餐直接搶 12 月家庭及朋友聚會客，價位 HK$648/2 人起落在 Outback 人均 $201-400 帶內，聚會場景正面對撞。",
+      "sentiment": "中性",
+      "source": "官方網站（headless 瀏覽器渲染，2026-12-02 抓取）",
+      "link": "https://rubytuesday.com.hk/xmas-set/",
+      "branchCount": "9（銅鑼灣、九龍灣、鰂魚涌、將軍澳、尖沙咀、荃灣、屯門、科學園、Lucky Plaza；官網 Locations 列表）",
+      "expansion": "維持 9 間，官網無新店公告；12 月檔期改以聖誕套餐／節慶飲品拉客"
+    },
+    {
+      "date": "2026-12-01",
+      "competitor": "Ruby Tuesday",
+      "type": "新菜/菜單",
+      "title": "Ruby Tuesday 12 月節慶飲品 4 款 $59 起（12/01–01/01）：芒果菠蘿青檸、士多啤梨檸檬氣泡、薄荷士多啤梨奶昔、香橙朱古力奶昔",
+      "summary": "已開官網原文核實（rubytuesday.com.hk/2026-dec-festive-drink/，2026-12-02 讀取）：四款節慶特飲，供應期 Dec 1, 2026 – Jan 1, 2027，指定分店有售，另收原價加一。①Mango, Pineapple & Lime Cooler HK$59；②Strawberry Lemon Fizz HK$59；③Mint Strawberry Milkshake HK$79（Dreyer's 薄荷朱古力雪糕）；④Orange Chocolate Milkshake HK$79（Dreyer's 雲呢拿雪糕）。官網文案以「Sip. Sparkle. Celebrate.」配合聖誕聚餐場景。對 Outback 的意義：Outback 同期只以會員「飲品全單半價」券作飲品誘因（且只限 12/15 前新入會／續會人士），Ruby Tuesday 則用四款有名字、有造型的節慶特飲做非會員都可買的加購，社交拍攝點更強。",
+      "sentiment": "中性",
+      "source": "官方網站（headless 瀏覽器渲染，2026-12-02 抓取）",
+      "link": "https://rubytuesday.com.hk/2026-dec-festive-drink/",
+      "branchCount": "9（銅鑼灣、九龍灣、鰂魚涌、將軍澳、尖沙咀、荃灣、屯門、科學園、Lucky Plaza；官網 Locations 列表）",
+      "expansion": "維持 9 間，官網無新店公告；12 月檔期改以聖誕套餐／節慶飲品拉客"
+    },
+    {
+      "date": "2026-12-01",
+      "competitor": "Ruby Tuesday",
+      "type": "新菜/菜單",
+      "title": "Ruby Tuesday 12 月主廚推介 Classic Smoked Salmon HK$59（12/01–12/31，須點任何主菜、堂食）",
+      "summary": "已開官網原文核實（rubytuesday.com.hk/2026-dec-chef-recommendation/，2026-12-02 讀取）：12 月主廚推介為 Classic Smoked Salmon，HK$59，煙三文魚配忌廉芝士醬及烘多士，加酸豆及香草；供應期 December 1–31, 2026，只限堂食、須同時點任何主菜，另收原價加一，不可與其他折扣同用。屬每月更換的主廚推介（11 月為 Nov Chef Recommendation，現已被取代）。對 Outback 的意義：Ruby Tuesday 以「每月一個 HK$59 入手價前菜」製造回訪理由與低門檻嚐新，Outback 同期前菜無同類月更換的價格鈎。",
+      "sentiment": "中性",
+      "source": "官方網站（headless 瀏覽器渲染，2026-12-02 抓取）",
+      "link": "https://rubytuesday.com.hk/2026-dec-chef-recommendation/",
+      "branchCount": "9（銅鑼灣、九龍灣、鰂魚涌、將軍澳、尖沙咀、荃灣、屯門、科學園、Lucky Plaza；官網 Locations 列表）",
+      "expansion": "維持 9 間，官網無新店公告；12 月檔期改以聖誕套餐／節慶飲品拉客"
+    },
+    {
+      "date": "2026-12-02",
+      "competitor": "Ruby Tuesday",
+      "type": "推廣/優惠",
+      "title": "Ruby Tuesday 啤酒優惠由 Asahi 轉 Stella Artois：買二送一，優惠期至 2027-01-31",
+      "summary": "以 headless 瀏覽器渲染 rubytuesday.com.hk/promotions/（2026-12-02 抓取）發現推廣枱面已由 11 月組合（Nov Chef Recommendation／Drink of the Month／Seasonal Special: Surf & Turf DUO／Asahi Buy 2 Get 1 FREE）整批換成 12 月組合（X'mas Carnival Set／Festive Drinks／Dec Chief Recommendation／Stella Buy 2 Get 1 FREE／X'mas Catering Menu）；再開 rubytuesday.com.hk/stella-artois-buy-2-get-1-free/ 核實：Stella Artois 買二送一，售完即止，頁面明寫 end on 31 Jan 2027，不可與其他優惠或第三方訂座平台優惠同用。屬站立式優惠，非當日公告，故 DATE 記收集日。對 Outback 的意義：Outback 沒有啤酒／酒精類促銷（其酒類只出現在會員「飲品全單半價」券內），Ruby Tuesday 以啤酒買二送一把夜晚時段與世界盃式聚會客群鎖住，時間橫跨整個聖誕及農曆年前。",
+      "sentiment": "中性",
+      "source": "官方網站（headless 瀏覽器渲染，2026-12-02 抓取）",
+      "link": "https://rubytuesday.com.hk/stella-artois-buy-2-get-1-free/",
+      "branchCount": "9（銅鑼灣、九龍灣、鰂魚涌、將軍澳、尖沙咀、荃灣、屯門、科學園、Lucky Plaza；官網 Locations 列表）",
+      "expansion": "維持 9 間，官網無新店公告；12 月檔期改以聖誕套餐／節慶飲品拉客"
+    },
+    {
+      "date": "2026-12-02",
+      "competitor": "Ruby Tuesday",
+      "type": "推廣/優惠",
+      "title": "Ruby Tuesday 聖誕派對到會菜單：每盤供 8–10 人，須 48 小時前親身落單並全數付款（外賣自取）",
+      "summary": "已開官網原文核實（rubytuesday.com.hk/catering-menu/，2026-12-02 讀取）：Ruby Tuesday 推出節慶派對到會拼盤，每盤供 8–10 人，分前菜（窩夫薯條、洋蔥圈、水牛雞翼、Classic Smoked Salmon 等）、主菜（California Club Quesadillas、卡邦尼長通粉、經典迷你漢堡等）、甜品（慕絲蛋糕、朱古力慕絲撻、蘋果金寶撻等）；須 48 小時前親身落單並全數付款，只限外賣自取，不可與其他折扣同用。屬站立式優惠，DATE 記收集日。對 Outback 的意義：Outback 的到會服務只以「尊尚會籍額外禮遇」的 75 折到會券形式存在（12/15 前入會或續會才拿到），沒有公開、非會員可買的聖誕到會 menu；Ruby Tuesday 直接把公司派對與家庭聚會訂單接走，屬 12 月單價最高、最易被忽略的一塊生意。",
+      "sentiment": "中性",
+      "source": "官方網站（headless 瀏覽器渲染，2026-12-02 抓取）",
+      "link": "https://rubytuesday.com.hk/catering-menu/",
+      "branchCount": "9（銅鑼灣、九龍灣、鰂魚涌、將軍澳、尖沙咀、荃灣、屯門、科學園、Lucky Plaza；官網 Locations 列表）",
+      "expansion": "維持 9 間，官網無新店公告；12 月檔期改以聖誕套餐／節慶飲品拉客"
     }
   ],
   "trend": [
