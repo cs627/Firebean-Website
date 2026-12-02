@@ -11,6 +11,17 @@
       "link": "https://www.jetsotoday.com/outback-steakhouse-members-20261215/",
       "sentiment": "positive",
       "tags": ""
+    },
+    {
+      "date": "2026-11-30",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "author": "Outback Steakhouse Hong Kong（Facebook 官方專頁）",
+      "title": "【INSIDE OUTBACK｜總廚 Chef Efrem Cutler 快問快答 EP 2】（官方 Reel）",
+      "summary": "官方 Facebook 2026-11-30 18:00（HKT）發佈 Reel：研發副總裁暨行政總廚 Chef Efrem Cutler 快問快答第二集，以「返到屋企仲想唔想做一家之廚」延續 INSIDE OUTBACK 品牌企劃（EP 1 已於 11-27 記錄）。1 reaction、0 留言、0 分享，互動仍偏低，屬品牌形象內容而非促銷。",
+      "link": "https://www.facebook.com/reel/28991377823875263/",
+      "sentiment": "neutral",
+      "tags": ""
     }
   ],
   "alerts": [],
@@ -18,8 +29,8 @@
   "recommendations": [],
   "coverage": {
     "target_sources": 46,
-    "checked_sources": 1,
-    "new_records": 1,
+    "checked_sources": 2,
+    "new_records": 2,
     "limitations": []
   }
 }

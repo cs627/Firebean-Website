@@ -1,20 +1,16 @@
 {
   "meta": {
-    "last_updated": "2026-12-01T01:15+08:00",
-    "total_records": 258,
+    "last_updated": "2026-12-03T01:20+08:00",
+    "total_records": 261,
     "daily_avg": 2.5,
-    "date_range": "2025-06-09 → 2026-11-30",
+    "date_range": "2025-06-09 → 2026-12-01",
     "sources_checked": 30,
-    "new_verified": 3,
+    "new_verified": 5,
     "coverage_ratio": "30/46",
     "negative_alerts": 38,
     "positive_pct": 55
   },
   "trend": [
-    {
-      "date": "2026-11-17",
-      "count": 1
-    },
     {
       "date": "2026-11-19",
       "count": 1
@@ -37,7 +33,11 @@
     },
     {
       "date": "2026-11-30",
-      "count": 1
+      "count": 2
+    },
+    {
+      "date": "2026-12-01",
+      "count": 2
     }
   ],
   "source_breakdown": [
@@ -59,7 +59,7 @@
     },
     {
       "source": "Facebook",
-      "count": 18
+      "count": 21
     },
     {
       "source": "Outback 官方網站",
@@ -104,7 +104,7 @@
   ],
   "sentiment": {
     "positive": 143,
-    "neutral": 70,
+    "neutral": 73,
     "negative": 38,
     "mixed": 7
   },
@@ -2946,6 +2946,39 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback Steakhouse, 75折, 尊尚會員, 感謝折"
+    },
+    {
+      "date": "2026-12-01",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "【K.O. 搞手飯聚惡夢】Outback 官方催聖誕到會套餐：7–8 人／10–16 人自選餐＋追加食品",
+      "summary": "官方 Facebook 2026-12-01 18:00（HKT）發帖，以「平安夜、聖誕節、Boxing Day、倒數輪住嚟」的搞手痛點切入，主推 Outback 美食到會套餐：自選 7–8 人或 10–16 人餐，可配跟餐追加及單點食品，導流至 outback.com.hk/catering。帖文 0 reactions／0 留言／0 分享（發佈約 31 小時數據），屬品牌主動出擊節慶派對到會市場，與 12 月生日客的到會 8 折券互相配合。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid02tBfUzytmpVGWLWKiSoXKftTruc6sCBF2MtDTXtSjSH5YA4hQp8FwpTsLj6T1jtJJl",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback, 到會, 聖誕, 派對到會, Catering, Facebook 官方"
+    },
+    {
+      "date": "2026-12-01",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "【12月生日嘅你注意！】Outback App 派 12 月壽星 $88 電子券＋外賣到會套餐 8 折券",
+      "summary": "官方 Facebook 2026-12-01 12:00（HKT）發帖：12 月生日會員可於 Outback App 領取 $88 電子優惠券及外賣到會套餐 8 折優惠券，附 App 下載及到會連結。帖文 5 reactions、0 留言。屬每月自動發送的生日 CRM 帖，12 月版本與同日的到會催單帖形成「生日聚會→到會」導流組合。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid04PFv2WjMWAXJzEbs8ZAXvQNF5bj4WauznTR39r7CczXps1a4CTkUb3f3zqeRsqjEl",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback, 生日優惠, $88電子券, 到會8折, 會員, Facebook 官方"
+    },
+    {
+      "date": "2026-11-30",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "【INSIDE OUTBACK｜總廚 Chef Efrem Cutler 快問快答 EP 2】（官方 Reel）",
+      "summary": "官方 Facebook 2026-11-30 18:00（HKT）發佈 Reel：研發副總裁暨行政總廚 Chef Efrem Cutler 快問快答第二集，以「返到屋企仲想唔想做一家之廚」延續 INSIDE OUTBACK 品牌企劃（EP 1 已於 11-27 記錄）。1 reaction、0 留言、0 分享，互動仍偏低，屬品牌形象內容而非促銷。",
+      "link": "https://www.facebook.com/reel/28991377823875263/",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback, INSIDE OUTBACK, 總廚, 品牌企劃, Facebook 官方"
     }
   ],
   "media_records": [
@@ -5788,6 +5821,39 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback, Google Maps, 中環, 中環娛樂行, 4星"
+    },
+    {
+      "date": "2026-12-01",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "【K.O. 搞手飯聚惡夢】Outback 官方催聖誕到會套餐：7–8 人／10–16 人自選餐＋追加食品",
+      "summary": "官方 Facebook 2026-12-01 18:00（HKT）發帖，以「平安夜、聖誕節、Boxing Day、倒數輪住嚟」的搞手痛點切入，主推 Outback 美食到會套餐：自選 7–8 人或 10–16 人餐，可配跟餐追加及單點食品，導流至 outback.com.hk/catering。帖文 0 reactions／0 留言／0 分享（發佈約 31 小時數據），屬品牌主動出擊節慶派對到會市場，與 12 月生日客的到會 8 折券互相配合。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid02tBfUzytmpVGWLWKiSoXKftTruc6sCBF2MtDTXtSjSH5YA4hQp8FwpTsLj6T1jtJJl",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback, 到會, 聖誕, 派對到會, Catering, Facebook 官方"
+    },
+    {
+      "date": "2026-12-01",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "【12月生日嘅你注意！】Outback App 派 12 月壽星 $88 電子券＋外賣到會套餐 8 折券",
+      "summary": "官方 Facebook 2026-12-01 12:00（HKT）發帖：12 月生日會員可於 Outback App 領取 $88 電子優惠券及外賣到會套餐 8 折優惠券，附 App 下載及到會連結。帖文 5 reactions、0 留言。屬每月自動發送的生日 CRM 帖，12 月版本與同日的到會催單帖形成「生日聚會→到會」導流組合。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid04PFv2WjMWAXJzEbs8ZAXvQNF5bj4WauznTR39r7CczXps1a4CTkUb3f3zqeRsqjEl",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback, 生日優惠, $88電子券, 到會8折, 會員, Facebook 官方"
+    },
+    {
+      "date": "2026-11-30",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "【INSIDE OUTBACK｜總廚 Chef Efrem Cutler 快問快答 EP 2】（官方 Reel）",
+      "summary": "官方 Facebook 2026-11-30 18:00（HKT）發佈 Reel：研發副總裁暨行政總廚 Chef Efrem Cutler 快問快答第二集，以「返到屋企仲想唔想做一家之廚」延續 INSIDE OUTBACK 品牌企劃（EP 1 已於 11-27 記錄）。1 reaction、0 留言、0 分享，互動仍偏低，屬品牌形象內容而非促銷。",
+      "link": "https://www.facebook.com/reel/28991377823875263/",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback, INSIDE OUTBACK, 總廚, 品牌企劃, Facebook 官方"
     }
   ],
   "store_ranking": [
