@@ -1,20 +1,16 @@
 {
   "meta": {
-    "last_updated": "2026-12-03T01:20+08:00",
-    "total_records": 261,
+    "last_updated": "2026-12-04T01:12+08:00",
+    "total_records": 263,
     "daily_avg": 2.5,
-    "date_range": "2025-06-09 → 2026-12-01",
+    "date_range": "2025-06-09 → 2026-12-02",
     "sources_checked": 30,
-    "new_verified": 5,
+    "new_verified": 6,
     "coverage_ratio": "30/46",
-    "negative_alerts": 38,
+    "negative_alerts": 39,
     "positive_pct": 55
   },
   "trend": [
-    {
-      "date": "2026-11-19",
-      "count": 1
-    },
     {
       "date": "2026-11-22",
       "count": 1
@@ -38,6 +34,10 @@
     {
       "date": "2026-12-01",
       "count": 2
+    },
+    {
+      "date": "2026-12-02",
+      "count": 2
     }
   ],
   "source_breakdown": [
@@ -47,7 +47,7 @@
     },
     {
       "source": "Threads",
-      "count": 46
+      "count": 48
     },
     {
       "source": "Instagram",
@@ -103,9 +103,9 @@
     }
   ],
   "sentiment": {
-    "positive": 143,
+    "positive": 144,
     "neutral": 73,
-    "negative": 38,
+    "negative": 39,
     "mixed": 7
   },
   "all_records": [
@@ -2979,6 +2979,28 @@
       "sentiment": "neutral",
       "sentiment_label": "中性",
       "keywords": "Outback, INSIDE OUTBACK, 總廚, 品牌企劃, Facebook 官方"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Threads (@hotalk_hk)",
+      "platform": "社交媒體",
+      "title": "Threads 熱話HOTALK：揭 Outback 黑糖包、凍檸茶可免費無限添　兼推 4 道總廚新菜",
+      "summary": "熱話HOTALK（8,359 追蹤）2026-12-02 00:00 發帖：指 Outback 黑糖包食完可免費再添、凍檸茶無限添飲，並介紹由集團行政總廚 Chef Efrem Cutler 研發的 4 道新菜（燒法國鴨胸悉尼沙律、新奧爾良風味鮮蝦雞肉意粉、烤美國牛肋條、香煎爆谷挪威三文魚），稱「真心好好食」。帖文 11 讚、10 轉發，屬正面口碑。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgcEzQhmo7L",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 黑糖包, 無限添飲, 新菜式, Chef Efrem Cutler, Threads"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Threads (@lamlamlaila)",
+      "platform": "社交媒體",
+      "title": "Threads 用戶投訴：指定中年男經理上沙律時份量少三分之一至一半",
+      "summary": "用戶 lamlamlaila 在熱話HOTALK 的 Outback 帖下回覆（2026-12-02 18:30）：與朋友「遇過好幾次」，凡由該名中年男經理上沙律份量必少 ⅓ 至 ½，其他員工上菜無此問題，熟客「心照」。貼文者回覆「😢😢😢」。屬服務／份量一致性投訴，未經 Outback 回應，指控未經獨立核實。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgeEM_1tqrI",
+      "sentiment": "negative",
+      "sentiment_label": "負面",
+      "keywords": "Outback, 沙律, 份量, 服務投訴, 分店管理, Threads"
     }
   ],
   "media_records": [
@@ -5854,6 +5876,28 @@
       "sentiment": "neutral",
       "sentiment_label": "中性",
       "keywords": "Outback, INSIDE OUTBACK, 總廚, 品牌企劃, Facebook 官方"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Threads (@hotalk_hk)",
+      "platform": "社交媒體",
+      "title": "Threads 熱話HOTALK：揭 Outback 黑糖包、凍檸茶可免費無限添　兼推 4 道總廚新菜",
+      "summary": "熱話HOTALK（8,359 追蹤）2026-12-02 00:00 發帖：指 Outback 黑糖包食完可免費再添、凍檸茶無限添飲，並介紹由集團行政總廚 Chef Efrem Cutler 研發的 4 道新菜（燒法國鴨胸悉尼沙律、新奧爾良風味鮮蝦雞肉意粉、烤美國牛肋條、香煎爆谷挪威三文魚），稱「真心好好食」。帖文 11 讚、10 轉發，屬正面口碑。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgcEzQhmo7L",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 黑糖包, 無限添飲, 新菜式, Chef Efrem Cutler, Threads"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Threads (@lamlamlaila)",
+      "platform": "社交媒體",
+      "title": "Threads 用戶投訴：指定中年男經理上沙律時份量少三分之一至一半",
+      "summary": "用戶 lamlamlaila 在熱話HOTALK 的 Outback 帖下回覆（2026-12-02 18:30）：與朋友「遇過好幾次」，凡由該名中年男經理上沙律份量必少 ⅓ 至 ½，其他員工上菜無此問題，熟客「心照」。貼文者回覆「😢😢😢」。屬服務／份量一致性投訴，未經 Outback 回應，指控未經獨立核實。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgeEM_1tqrI",
+      "sentiment": "negative",
+      "sentiment_label": "負面",
+      "keywords": "Outback, 沙律, 份量, 服務投訴, 分店管理, Threads"
     }
   ],
   "store_ranking": [

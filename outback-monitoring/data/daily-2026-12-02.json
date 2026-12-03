@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-02",
+  "items": [
+    {
+      "date": "2026-12-02",
+      "source": "Threads (@hotalk_hk)",
+      "platform": "社交媒體",
+      "author": "hotalk_hk（熱話HOTALK，8,359 追蹤）",
+      "title": "Threads 熱話HOTALK：揭 Outback 黑糖包、凍檸茶可免費無限添　兼推 4 道總廚新菜",
+      "summary": "熱話HOTALK（8,359 追蹤）2026-12-02 00:00 發帖：指 Outback 黑糖包食完可免費再添、凍檸茶無限添飲，並介紹由集團行政總廚 Chef Efrem Cutler 研發的 4 道新菜（燒法國鴨胸悉尼沙律、新奧爾良風味鮮蝦雞肉意粉、烤美國牛肋條、香煎爆谷挪威三文魚），稱「真心好好食」。帖文 11 讚、10 轉發，屬正面口碑。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgcEzQhmo7L",
+      "sentiment": "positive",
+      "tags": ""
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Threads (@lamlamlaila)",
+      "platform": "社交媒體",
+      "author": "lamlamlaila（Threads 用戶，回覆 @hotalk_hk）",
+      "title": "Threads 用戶投訴：指定中年男經理上沙律時份量少三分之一至一半",
+      "summary": "用戶 lamlamlaila 在熱話HOTALK 的 Outback 帖下回覆（2026-12-02 18:30）：與朋友「遇過好幾次」，凡由該名中年男經理上沙律份量必少 ⅓ 至 ½，其他員工上菜無此問題，熟客「心照」。貼文者回覆「😢😢😢」。屬服務／份量一致性投訴，未經 Outback 回應，指控未經獨立核實。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgeEM_1tqrI",
+      "sentiment": "negative",
+      "tags": ""
+    }
+  ],
+  "alerts": [
+    {
+      "title": "Threads 用戶投訴：指定中年男經理上沙律時份量少三分之一至一半",
+      "summary": "用戶 lamlamlaila 在熱話HOTALK 的 Outback 帖下回覆（2026-12-02 18:30）：與朋友「遇過好幾次」，凡由該名中年男經理上沙律份量必少 ⅓ 至 ½，其他員工上菜無此問題，熟客「心照」。貼文者回覆「😢😢😢」。屬服務／份量一致性投訴，未經 Outback 回應，指控未經獨立核實。",
+      "source": "Threads (@lamlamlaila)",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgeEM_1tqrI",
+      "severity": "MEDIUM"
+    }
+  ],
+  "trends": "",
+  "recommendations": [],
+  "coverage": {
+    "target_sources": 46,
+    "checked_sources": 2,
+    "new_records": 2,
+    "limitations": []
+  }
+}

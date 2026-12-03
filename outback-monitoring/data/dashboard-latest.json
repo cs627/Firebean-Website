@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-02T17:05:32.688208+00:00",
+  "generatedAt": "2026-12-03T17:07:17.182168+00:00",
   "run": {
-    "runDate": "2026-12-03",
+    "runDate": "2026-12-04",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-03"
+      "to": "2026-12-04"
     },
     "alerts": [
       {
@@ -27,9 +27,9 @@
     ]
   },
   "counts": {
-    "total": 261,
+    "total": 263,
     "media": 80,
-    "social": 181,
+    "social": 183,
     "maps": 60,
     "stores": 10
   },
@@ -2904,6 +2904,28 @@
       "sentiment": "neutral",
       "sentiment_label": "中性",
       "keywords": "Outback, INSIDE OUTBACK, 總廚, 品牌企劃, Facebook 官方"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Threads (@hotalk_hk)",
+      "platform": "社交媒體",
+      "title": "Threads 熱話HOTALK：揭 Outback 黑糖包、凍檸茶可免費無限添　兼推 4 道總廚新菜",
+      "summary": "熱話HOTALK（8,359 追蹤）2026-12-02 00:00 發帖：指 Outback 黑糖包食完可免費再添、凍檸茶無限添飲，並介紹由集團行政總廚 Chef Efrem Cutler 研發的 4 道新菜（燒法國鴨胸悉尼沙律、新奧爾良風味鮮蝦雞肉意粉、烤美國牛肋條、香煎爆谷挪威三文魚），稱「真心好好食」。帖文 11 讚、10 轉發，屬正面口碑。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgcEzQhmo7L",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 黑糖包, 無限添飲, 新菜式, Chef Efrem Cutler, Threads"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Threads (@lamlamlaila)",
+      "platform": "社交媒體",
+      "title": "Threads 用戶投訴：指定中年男經理上沙律時份量少三分之一至一半",
+      "summary": "用戶 lamlamlaila 在熱話HOTALK 的 Outback 帖下回覆（2026-12-02 18:30）：與朋友「遇過好幾次」，凡由該名中年男經理上沙律份量必少 ⅓ 至 ½，其他員工上菜無此問題，熟客「心照」。貼文者回覆「😢😢😢」。屬服務／份量一致性投訴，未經 Outback 回應，指控未經獨立核實。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgeEM_1tqrI",
+      "sentiment": "negative",
+      "sentiment_label": "負面",
+      "keywords": "Outback, 沙律, 份量, 服務投訴, 分店管理, Threads"
     }
   ],
   "stores": [
@@ -4276,6 +4298,30 @@
       "link": "https://www.lavache.com.hk/all-happenings",
       "branchCount": "5（蘇豪卑利街、交易廣場、山頂凌霄閣、太古廣場、尖沙咀赫德道；官網 Happenings／OpenRice 分店頁）",
       "expansion": "維持 5 間，未見新店或結業公告；官網 Happenings 一次過列出 SoHo／Peak／Exchange Square／Pacific Place 四個場地推廣"
+    },
+    {
+      "date": "2026-12-04",
+      "competitor": "Ruby Tuesday",
+      "type": "推廣/優惠",
+      "title": "Ruby Tuesday 推出 RT Premier 會籍「Exclusive Extension Offer」：$1,000 續會送 14 項優惠（價值最高 $1,500）",
+      "summary": "官網專頁（rubytuesday.com.hk/exclusive-rt-premier-extension-offer/，2026-12-04 讀取）：以 $1,000 特價續會，可獲 14 項追加優惠、總值最高 $1,500，包括即用 $100 電子券、免費 Chocolate Tallcake、免費兒童餐、免費升級加大飲品等。頁面未標截止日，屬現行會員推廣（本日補獲，非當日新公告）。",
+      "sentiment": "中性",
+      "source": "官方網站（headless 瀏覽器渲染，2026-12-04 抓取）",
+      "link": "https://rubytuesday.com.hk/exclusive-rt-premier-extension-offer/",
+      "branchCount": "9（銅鑼灣、九龍灣、鰂魚涌、將軍澳、尖沙咀、荃灣、屯門、科學園、Lucky Plaza；官網 Locations 列表）",
+      "expansion": "維持 9 間，官網無新店公告；以會籍續期鎖客，12 月主打聖誕套餐及節慶飲品"
+    },
+    {
+      "date": "2026-12-04",
+      "competitor": "The Grill Room",
+      "type": "推廣/優惠",
+      "title": "The Grill Room KKday 90 分鐘和牛任食套餐可享日期延至 2026-12-31（旺角／銅鑼灣，午市 $268、晚市 $298）",
+      "summary": "Jetso Hub HK 優惠頁現行版本（2026-12-04 讀取）列明「可享用日期：即日起至 2026 年 12 月 31 日」，較 11-19 記錄的「續期至 11-30」再延一個月；旺角雅蘭中心及銅鑼灣廣場二期兩店免服務費，90 分鐘任食安格斯烤牛肉、牛臀蓋及廚師精選和牛。官網 Dining Offers 亦列「西式和牛任食 $268 午市／$298 晚市」。屬優惠延期（本日補獲），非新公告。",
+      "sentiment": "中性",
+      "source": "優惠媒體 Jetso Hub HK（＋官網 Dining Offers 對照）",
+      "link": "https://jetsohubhk.com/the-grill-room%E5%92%8C%E7%89%9B%E4%BB%BB%E9%A3%9F%E5%84%AA%E6%83%A0",
+      "branchCount": "3（旺角雅蘭中心 2 樓 208、銅鑼灣廣場二期 3 樓 3B、尖沙咀堪富利士道 6-6A 爵寓 2 樓；官網 Dining Offers／Contact）",
+      "expansion": "維持 3 間；尖沙咀店官網地址 2/F, 6-6A Humphrey's Avenue，與既有記錄一致，無新店或結業"
     }
   ],
   "trend": [
@@ -4693,6 +4739,10 @@
     },
     {
       "date": "2026-12-01",
+      "count": 2
+    },
+    {
+      "date": "2026-12-02",
       "count": 2
     }
   ],
