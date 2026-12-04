@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-28",
+  "items": [
+    {
+      "date": "2026-11-28",
+      "source": "Google Maps (旺角MOKO)",
+      "platform": "地圖",
+      "author": "Stanley Yip",
+      "title": "旺角顧客1星評價：幾十歲人未食過咁難食嘅 Outback 殭屍半燒雞, 木乃伊豬仔骨!",
+      "summary": "旺角分店 Google Maps 1星評論（Stanley Yip，本星期）：幾十歲人未食過咁難食嘅 Outback 殭屍半燒雞, 木乃伊豬仔骨!",
+      "link": "https://www.google.com/maps/contrib/111093727709950894190/reviews",
+      "sentiment": "negative",
+      "tags": ""
+    }
+  ],
+  "alerts": [
+    {
+      "title": "旺角顧客1星評價：幾十歲人未食過咁難食嘅 Outback 殭屍半燒雞, 木乃伊豬仔骨!",
+      "summary": "旺角分店 Google Maps 1星評論（Stanley Yip，本星期）：幾十歲人未食過咁難食嘅 Outback 殭屍半燒雞, 木乃伊豬仔骨!",
+      "source": "Google Maps (旺角MOKO)",
+      "link": "https://www.google.com/maps/contrib/111093727709950894190/reviews",
+      "severity": "MEDIUM"
+    }
+  ],
+  "trends": "",
+  "recommendations": [],
+  "coverage": {
+    "target_sources": 46,
+    "checked_sources": 1,
+    "new_records": 1,
+    "limitations": []
+  }
+}

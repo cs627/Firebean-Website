@@ -1,20 +1,16 @@
 {
   "meta": {
-    "last_updated": "2026-12-04T01:12+08:00",
-    "total_records": 263,
+    "last_updated": "2026-12-05T01:22+08:00",
+    "total_records": 266,
     "daily_avg": 2.5,
     "date_range": "2025-06-09 → 2026-12-02",
     "sources_checked": 30,
-    "new_verified": 6,
+    "new_verified": 8,
     "coverage_ratio": "30/46",
-    "negative_alerts": 39,
+    "negative_alerts": 40,
     "positive_pct": 55
   },
   "trend": [
-    {
-      "date": "2026-11-22",
-      "count": 1
-    },
     {
       "date": "2026-11-24",
       "count": 1
@@ -28,6 +24,10 @@
       "count": 1
     },
     {
+      "date": "2026-11-28",
+      "count": 1
+    },
+    {
       "date": "2026-11-30",
       "count": 2
     },
@@ -37,17 +37,17 @@
     },
     {
       "date": "2026-12-02",
-      "count": 2
+      "count": 4
     }
   ],
   "source_breakdown": [
     {
       "source": "Google Maps",
-      "count": 60
+      "count": 61
     },
     {
       "source": "Threads",
-      "count": 48
+      "count": 50
     },
     {
       "source": "Instagram",
@@ -103,9 +103,9 @@
     }
   ],
   "sentiment": {
-    "positive": 144,
-    "neutral": 73,
-    "negative": 39,
+    "positive": 145,
+    "neutral": 74,
+    "negative": 40,
     "mixed": 7
   },
   "all_records": [
@@ -3001,6 +3001,39 @@
       "sentiment": "negative",
       "sentiment_label": "負面",
       "keywords": "Outback, 沙律, 份量, 服務投訴, 分店管理, Threads"
+    },
+    {
+      "date": "2026-11-28",
+      "source": "Google Maps (旺角MOKO)",
+      "platform": "地圖",
+      "title": "旺角顧客1星評價：幾十歲人未食過咁難食嘅 Outback 殭屍半燒雞, 木乃伊豬仔骨!",
+      "summary": "旺角分店 Google Maps 1星評論（Stanley Yip，本星期）：幾十歲人未食過咁難食嘅 Outback 殭屍半燒雞, 木乃伊豬仔骨!",
+      "link": "https://www.google.com/maps/contrib/111093727709950894190/reviews",
+      "sentiment": "negative",
+      "sentiment_label": "負面",
+      "keywords": "Outback, Google Maps, 旺角, 旺角MOKO, 1星"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Threads (@hotalk_hk)",
+      "platform": "社交媒體",
+      "title": "Threads 熱話HOTALK：Outback 聖誕到會用優惠碼即享全單 88 折",
+      "summary": "熱話HOTALK（8,359 追蹤）2026-12-02 00:47 發帖：「Outback黎緊聖誕仲有美食到會，用優惠碼即享全單88折‼️」——即聖誕到會套餐可憑優惠碼再減 12%。帖文互動偏低（9 讚、1 轉發），顯示折扣碼未有大規模擴散；同一帳號同日 00:08 另一帖（黑糖包／凍檸茶無限添）則達 1.7K 讚、280K 瀏覽。屬本日補獲，非當日新發佈。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgcKSmbGuuZ",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback, 聖誕到會, 優惠碼, 88折, Threads"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Threads (@hotalk_hk)",
+      "platform": "社交媒體",
+      "title": "Threads 高觸達帖文：揭 Outback 黑糖包、凍檸茶可無限免費添（280K 瀏覽、1.7K 讚）",
+      "summary": "熱話HOTALK（8,359 追蹤）2026-12-02 00:08 發帖：「大癲‼️原來Outback既黑糖包同埋凍檸茶可以無限免費添?😍😍 如果佢啲主菜都可以免費添就好喇🤣🤣 因為真係好味!」——帖文 280K 瀏覽、1.7K 讚、195 留言、21 轉發，屬本周 Outback 最高觸達的第三方帖文。內容為免費續添的「隱藏價值」被發現，情感正面並帶驚喜感；同一帳號 39 分鐘後另發一帖介紹 4 道總廚新菜（已於 2026-12-04 記錄）。本日補獲，非當日新發佈。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgcFvcMGqFq",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 黑糖包, 凍檸茶, 無限添飲, 高觸達, Threads"
     }
   ],
   "media_records": [
@@ -5898,6 +5931,39 @@
       "sentiment": "negative",
       "sentiment_label": "負面",
       "keywords": "Outback, 沙律, 份量, 服務投訴, 分店管理, Threads"
+    },
+    {
+      "date": "2026-11-28",
+      "source": "Google Maps (旺角MOKO)",
+      "platform": "地圖",
+      "title": "旺角顧客1星評價：幾十歲人未食過咁難食嘅 Outback 殭屍半燒雞, 木乃伊豬仔骨!",
+      "summary": "旺角分店 Google Maps 1星評論（Stanley Yip，本星期）：幾十歲人未食過咁難食嘅 Outback 殭屍半燒雞, 木乃伊豬仔骨!",
+      "link": "https://www.google.com/maps/contrib/111093727709950894190/reviews",
+      "sentiment": "negative",
+      "sentiment_label": "負面",
+      "keywords": "Outback, Google Maps, 旺角, 旺角MOKO, 1星"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Threads (@hotalk_hk)",
+      "platform": "社交媒體",
+      "title": "Threads 熱話HOTALK：Outback 聖誕到會用優惠碼即享全單 88 折",
+      "summary": "熱話HOTALK（8,359 追蹤）2026-12-02 00:47 發帖：「Outback黎緊聖誕仲有美食到會，用優惠碼即享全單88折‼️」——即聖誕到會套餐可憑優惠碼再減 12%。帖文互動偏低（9 讚、1 轉發），顯示折扣碼未有大規模擴散；同一帳號同日 00:08 另一帖（黑糖包／凍檸茶無限添）則達 1.7K 讚、280K 瀏覽。屬本日補獲，非當日新發佈。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgcKSmbGuuZ",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback, 聖誕到會, 優惠碼, 88折, Threads"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Threads (@hotalk_hk)",
+      "platform": "社交媒體",
+      "title": "Threads 高觸達帖文：揭 Outback 黑糖包、凍檸茶可無限免費添（280K 瀏覽、1.7K 讚）",
+      "summary": "熱話HOTALK（8,359 追蹤）2026-12-02 00:08 發帖：「大癲‼️原來Outback既黑糖包同埋凍檸茶可以無限免費添?😍😍 如果佢啲主菜都可以免費添就好喇🤣🤣 因為真係好味!」——帖文 280K 瀏覽、1.7K 讚、195 留言、21 轉發，屬本周 Outback 最高觸達的第三方帖文。內容為免費續添的「隱藏價值」被發現，情感正面並帶驚喜感；同一帳號 39 分鐘後另發一帖介紹 4 道總廚新菜（已於 2026-12-04 記錄）。本日補獲，非當日新發佈。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgcFvcMGqFq",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 黑糖包, 凍檸茶, 無限添飲, 高觸達, Threads"
     }
   ],
   "store_ranking": [
