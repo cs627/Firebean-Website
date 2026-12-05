@@ -1,14 +1,6 @@
 {
-  "week": "2026-11-24 ~ 2026-12-02",
+  "week": "2026-11-25 ~ 2026-12-04",
   "items": [
-    {
-      "date": "2026-11-24",
-      "source": "Google Maps (中環娛樂行)",
-      "title": "中環顧客4星評價：星期日中環的Outback顧客不比平時，但服務員相對亦較少，食物質素一貫的高水準",
-      "summary": "中環分店 Google Maps 4星評論（Nick Yung，本星期）：星期日中環的Outback顧客不比平時，但服務員相對亦較少，食物質素一貫的高水準，服務員不時為顧客添加飲料，亦好有耐心解釋入會的手續和優惠，值得一讚！",
-      "link": "https://www.google.com/maps/contrib/114325967034446325933/reviews",
-      "sentiment": "positive"
-    },
     {
       "date": "2026-11-25",
       "source": "Threads (@netnet_takesabreaky)",
@@ -96,6 +88,14 @@
       "summary": "熱話HOTALK（8,359 追蹤）2026-12-02 00:08 發帖：「大癲‼️原來Outback既黑糖包同埋凍檸茶可以無限免費添?😍😍 如果佢啲主菜都可以免費添就好喇🤣🤣 因為真係好味!」——帖文 280K 瀏覽、1.7K 讚、195 留言、21 轉發，屬本周 Outback 最高觸達的第三方帖文。內容為免費續添的「隱藏價值」被發現，情感正面並帶驚喜感；同一帳號 39 分鐘後另發一帖介紹 4 道總廚新菜（已於 2026-12-04 記錄）。本日補獲，非當日新發佈。",
       "link": "https://www.threads.com/@hotalk_hk/post/DgcFvcMGqFq",
       "sentiment": "positive"
+    },
+    {
+      "date": "2026-12-04",
+      "source": "Jetso Today（著數媒體）",
+      "title": "Outback 12月生日優惠：Jetso Today 12-04 報道　開 App 即領 $88 電子券及外賣到會套餐 8 折券",
+      "summary": "Jetso Today 於 2026-12-04 刊出專文，指 12 月生日會員只需打開 Outback App 即領取 $88 電子優惠券及外賣到會套餐 8 折券，適用於堂食慶生及聖誕派對到會；屬官方生日禮遇的著數媒體轉載，文中未列新條款。",
+      "link": "https://www.jetsotoday.com/outback-steakhouse-bday-20261231/",
+      "sentiment": "neutral"
     }
   ],
   "alerts": [],
