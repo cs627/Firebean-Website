@@ -1,13 +1,13 @@
 {
-  "week": "2026-11-25 ~ 2026-12-04",
+  "week": "2026-11-26 ~ 2026-12-04",
   "items": [
     {
-      "date": "2026-11-25",
-      "source": "Threads (@netnet_takesabreaky)",
-      "title": "Threads 食客大讚 Outback 新出意粉「有蝦、腸仔、雞肉，仲要係好 Creamy」　牛扒照舊 Juicy、焦糖燉蛋唔太甜",
-      "summary": "Threads 用戶 netnet_takesabreaky（帖文標籤「元朗美食」，該帖 6 讚、1 回覆）2026-11-25 18:50 原文：「啱啱個月，個個禮拜都要出trip好似好耐冇喺香港食個飯咁，今晚又可以食返Outback。佢哋仲出咗新嘅意粉呀！有蝦🍤腸仔🍖同雞肉🐣仲要係好Creamy。佢哋嘅牛扒永遠都係咁Juicy🥩今次仲食咗佢個cream Brûlée啊🍮好彩都唔係好甜啫🤣」——帖文所講「新嘅意粉」與官網 2026-11-12 公布的「新奧爾良風味鮮蝦雞肉意粉 HK$188」（鮮蝦、雞肉、煙燻香腸配 Cajun 巴馬臣芝士忌廉醬）完全吻合，屬新菜式在真實顧客端的自發正面口碑；同一帖同時肯定招牌牛扒的 Juicy 口感及甜品甜度控制。屬低觸達但有具體產品指向的正面 UGC。",
-      "link": "https://www.threads.com/@netnet_takesabreaky/post/DgMEllYAT9J",
-      "sentiment": "positive"
+      "date": "2026-11-26",
+      "source": "Google Maps (中環娛樂行)",
+      "title": "中環顧客1星評價：好唔好食唔知 淨係知道入邊大把位 門口10幾個客喺度等緊 都冇人理入去坐等定點樣",
+      "summary": "中環分店 Google Maps 1星評論（tin sang，1 週前）：好唔好食唔知 淨係知道入邊大把位 門口10幾個客喺度等緊 都冇人理入去坐等定點樣？ 個個問完都冇人理. 之前就元朗食物一般，而家好返好多",
+      "link": "https://www.google.com/maps/contrib/105531729870311045501/reviews",
+      "sentiment": "negative"
     },
     {
       "date": "2026-11-27",
@@ -40,6 +40,14 @@
       "summary": "官方 Facebook 2026-11-30 18:00（HKT）發佈 Reel：研發副總裁暨行政總廚 Chef Efrem Cutler 快問快答第二集，以「返到屋企仲想唔想做一家之廚」延續 INSIDE OUTBACK 品牌企劃（EP 1 已於 11-27 記錄）。1 reaction、0 留言、0 分享，互動仍偏低，屬品牌形象內容而非促銷。",
       "link": "https://www.facebook.com/reel/28991377823875263/",
       "sentiment": "neutral"
+    },
+    {
+      "date": "2026-11-30",
+      "source": "Google Maps (旺角MOKO)",
+      "title": "旺角顧客2星評價：定期同老公來這食飯，食物質素一直穩定。  老公每次也點牛扒，可惜上星期點的牛扒",
+      "summary": "旺角分店 Google Maps 2星評論（Sky LAU，本星期）：定期同老公來這食飯，食物質素一直穩定。  老公每次也點牛扒，可惜上星期點的牛扒就令人失望。  三成牛扒竟然好乾，肉質又硬，口感差，無肉味，老公竟然食剩。  四百蚊一塊真是性價比低。  吾清楚係廚師出錯，還是買手選擇失手。。。",
+      "link": "https://www.google.com/maps/contrib/103767323595648734583/reviews",
+      "sentiment": "negative"
     },
     {
       "date": "2026-12-01",
@@ -90,6 +98,14 @@
       "sentiment": "positive"
     },
     {
+      "date": "2026-12-02",
+      "source": "Threads (@hotalk_hk)",
+      "title": "Threads 著數帖：Outback 黑糖包與凍檸茶可免費再添　實試四款新菜式（三文魚／意粉獲好評）",
+      "summary": "Threads 用戶 @hotalk_hk（著數優惠帳號）發帖：Outback 黑糖包食完可免費再添、凍檸茶無限添飲；作者同時試食 11 月起四款期間限定新菜（燒法國鴨胸悉尼沙律、新奧爾良風味鮮蝦雞肉意粉、烤美國牛肋條、香煎爆谷挪威三文魚），評價「真心好好食」，特別推介三文魚及意粉。屬正面口碑帖，菜式與官方 2026-11-12 公布一致；帖文亦帶出「免費添食」期望，分店執行落差會直接變負評。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgcEzQhmo7L",
+      "sentiment": "positive"
+    },
+    {
       "date": "2026-12-04",
       "source": "Jetso Today（著數媒體）",
       "title": "Outback 12月生日優惠：Jetso Today 12-04 報道　開 App 即領 $88 電子券及外賣到會套餐 8 折券",
@@ -104,7 +120,7 @@
   "coverage": {
     "target_sources": 46,
     "checked_sources": 0,
-    "new_records": 12,
+    "new_records": 14,
     "limitations": []
   }
 }

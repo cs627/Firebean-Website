@@ -1,18 +1,18 @@
 {
   "meta": {
-    "last_updated": "2026-12-06T01:00+08:00",
-    "total_records": 267,
+    "last_updated": "2026-12-07T01:03:51+08:00",
+    "total_records": 270,
     "daily_avg": 2.5,
     "date_range": "2025-06-09 → 2026-12-04",
     "sources_checked": 30,
-    "new_verified": 7,
+    "new_verified": 8,
     "coverage_ratio": "30/46",
-    "negative_alerts": 40,
+    "negative_alerts": 42,
     "positive_pct": 54
   },
   "trend": [
     {
-      "date": "2026-11-25",
+      "date": "2026-11-26",
       "count": 1
     },
     {
@@ -25,7 +25,7 @@
     },
     {
       "date": "2026-11-30",
-      "count": 2
+      "count": 3
     },
     {
       "date": "2026-12-01",
@@ -33,7 +33,7 @@
     },
     {
       "date": "2026-12-02",
-      "count": 4
+      "count": 5
     },
     {
       "date": "2026-12-04",
@@ -43,11 +43,11 @@
   "source_breakdown": [
     {
       "source": "Google Maps",
-      "count": 61
+      "count": 63
     },
     {
       "source": "Threads",
-      "count": 50
+      "count": 51
     },
     {
       "source": "Instagram",
@@ -103,9 +103,9 @@
     }
   ],
   "sentiment": {
-    "positive": 145,
+    "positive": 146,
     "neutral": 75,
-    "negative": 40,
+    "negative": 42,
     "mixed": 7
   },
   "all_records": [
@@ -3045,6 +3045,39 @@
       "sentiment": "neutral",
       "sentiment_label": "中性",
       "keywords": "Outback Steakhouse, 生日優惠, $88電子優惠券, 外賣到會8折"
+    },
+    {
+      "date": "2026-11-30",
+      "source": "Google Maps (旺角MOKO)",
+      "platform": "地圖",
+      "title": "旺角顧客2星評價：定期同老公來這食飯，食物質素一直穩定。  老公每次也點牛扒，可惜上星期點的牛扒",
+      "summary": "旺角分店 Google Maps 2星評論（Sky LAU，本星期）：定期同老公來這食飯，食物質素一直穩定。  老公每次也點牛扒，可惜上星期點的牛扒就令人失望。  三成牛扒竟然好乾，肉質又硬，口感差，無肉味，老公竟然食剩。  四百蚊一塊真是性價比低。  吾清楚係廚師出錯，還是買手選擇失手。。。",
+      "link": "https://www.google.com/maps/contrib/103767323595648734583/reviews",
+      "sentiment": "negative",
+      "sentiment_label": "負面",
+      "keywords": "Outback, Google Maps, 旺角, 旺角MOKO, 2星"
+    },
+    {
+      "date": "2026-11-26",
+      "source": "Google Maps (中環娛樂行)",
+      "platform": "地圖",
+      "title": "中環顧客1星評價：好唔好食唔知 淨係知道入邊大把位 門口10幾個客喺度等緊 都冇人理入去坐等定點樣",
+      "summary": "中環分店 Google Maps 1星評論（tin sang，1 週前）：好唔好食唔知 淨係知道入邊大把位 門口10幾個客喺度等緊 都冇人理入去坐等定點樣？ 個個問完都冇人理. 之前就元朗食物一般，而家好返好多",
+      "link": "https://www.google.com/maps/contrib/105531729870311045501/reviews",
+      "sentiment": "negative",
+      "sentiment_label": "負面",
+      "keywords": "Outback, Google Maps, 中環, 中環娛樂行, 1星"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Threads (@hotalk_hk)",
+      "platform": "社交媒體",
+      "title": "Threads 著數帖：Outback 黑糖包與凍檸茶可免費再添　實試四款新菜式（三文魚／意粉獲好評）",
+      "summary": "Threads 用戶 @hotalk_hk（著數優惠帳號）發帖：Outback 黑糖包食完可免費再添、凍檸茶無限添飲；作者同時試食 11 月起四款期間限定新菜（燒法國鴨胸悉尼沙律、新奧爾良風味鮮蝦雞肉意粉、烤美國牛肋條、香煎爆谷挪威三文魚），評價「真心好好食」，特別推介三文魚及意粉。屬正面口碑帖，菜式與官方 2026-11-12 公布一致；帖文亦帶出「免費添食」期望，分店執行落差會直接變負評。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgcEzQhmo7L",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 澳美客, 黑糖包, 凍檸茶, 免費添飲, 新菜式, Threads"
     }
   ],
   "media_records": [
@@ -5986,6 +6019,39 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback, 黑糖包, 凍檸茶, 無限添飲, 高觸達, Threads"
+    },
+    {
+      "date": "2026-11-30",
+      "source": "Google Maps (旺角MOKO)",
+      "platform": "地圖",
+      "title": "旺角顧客2星評價：定期同老公來這食飯，食物質素一直穩定。  老公每次也點牛扒，可惜上星期點的牛扒",
+      "summary": "旺角分店 Google Maps 2星評論（Sky LAU，本星期）：定期同老公來這食飯，食物質素一直穩定。  老公每次也點牛扒，可惜上星期點的牛扒就令人失望。  三成牛扒竟然好乾，肉質又硬，口感差，無肉味，老公竟然食剩。  四百蚊一塊真是性價比低。  吾清楚係廚師出錯，還是買手選擇失手。。。",
+      "link": "https://www.google.com/maps/contrib/103767323595648734583/reviews",
+      "sentiment": "negative",
+      "sentiment_label": "負面",
+      "keywords": "Outback, Google Maps, 旺角, 旺角MOKO, 2星"
+    },
+    {
+      "date": "2026-11-26",
+      "source": "Google Maps (中環娛樂行)",
+      "platform": "地圖",
+      "title": "中環顧客1星評價：好唔好食唔知 淨係知道入邊大把位 門口10幾個客喺度等緊 都冇人理入去坐等定點樣",
+      "summary": "中環分店 Google Maps 1星評論（tin sang，1 週前）：好唔好食唔知 淨係知道入邊大把位 門口10幾個客喺度等緊 都冇人理入去坐等定點樣？ 個個問完都冇人理. 之前就元朗食物一般，而家好返好多",
+      "link": "https://www.google.com/maps/contrib/105531729870311045501/reviews",
+      "sentiment": "negative",
+      "sentiment_label": "負面",
+      "keywords": "Outback, Google Maps, 中環, 中環娛樂行, 1星"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Threads (@hotalk_hk)",
+      "platform": "社交媒體",
+      "title": "Threads 著數帖：Outback 黑糖包與凍檸茶可免費再添　實試四款新菜式（三文魚／意粉獲好評）",
+      "summary": "Threads 用戶 @hotalk_hk（著數優惠帳號）發帖：Outback 黑糖包食完可免費再添、凍檸茶無限添飲；作者同時試食 11 月起四款期間限定新菜（燒法國鴨胸悉尼沙律、新奧爾良風味鮮蝦雞肉意粉、烤美國牛肋條、香煎爆谷挪威三文魚），評價「真心好好食」，特別推介三文魚及意粉。屬正面口碑帖，菜式與官方 2026-11-12 公布一致；帖文亦帶出「免費添食」期望，分店執行落差會直接變負評。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgcEzQhmo7L",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 澳美客, 黑糖包, 凍檸茶, 免費添飲, 新菜式, Threads"
     }
   ],
   "store_ranking": [

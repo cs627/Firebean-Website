@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-26",
+  "items": [
+    {
+      "date": "2026-11-26",
+      "source": "Google Maps (中環娛樂行)",
+      "platform": "地圖",
+      "author": "tin sang",
+      "title": "中環顧客1星評價：好唔好食唔知 淨係知道入邊大把位 門口10幾個客喺度等緊 都冇人理入去坐等定點樣",
+      "summary": "中環分店 Google Maps 1星評論（tin sang，1 週前）：好唔好食唔知 淨係知道入邊大把位 門口10幾個客喺度等緊 都冇人理入去坐等定點樣？ 個個問完都冇人理. 之前就元朗食物一般，而家好返好多",
+      "link": "https://www.google.com/maps/contrib/105531729870311045501/reviews",
+      "sentiment": "negative",
+      "tags": ""
+    }
+  ],
+  "alerts": [
+    {
+      "title": "中環顧客1星評價：好唔好食唔知 淨係知道入邊大把位 門口10幾個客喺度等緊 都冇人理入去坐等定點樣",
+      "summary": "中環分店 Google Maps 1星評論（tin sang，1 週前）：好唔好食唔知 淨係知道入邊大把位 門口10幾個客喺度等緊 都冇人理入去坐等定點樣？ 個個問完都冇人理. 之前就元朗食物一般，而家好返好多",
+      "source": "Google Maps (中環娛樂行)",
+      "link": "https://www.google.com/maps/contrib/105531729870311045501/reviews",
+      "severity": "MEDIUM"
+    }
+  ],
+  "trends": "",
+  "recommendations": [],
+  "coverage": {
+    "target_sources": 46,
+    "checked_sources": 1,
+    "new_records": 1,
+    "limitations": []
+  }
+}

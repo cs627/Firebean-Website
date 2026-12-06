@@ -2136,6 +2136,30 @@
       "summary": "Jetso Today 於 2026-12-04 刊出專文，指 12 月生日會員只需打開 Outback App 即領取 $88 電子優惠券及外賣到會套餐 8 折券，適用於堂食慶生及聖誕派對到會；屬官方生日禮遇的著數媒體轉載，文中未列新條款。",
       "link": "https://www.jetsotoday.com/outback-steakhouse-bday-20261231/",
       "sentiment": "neutral"
+    },
+    {
+      "date": "2026-11-30",
+      "source": "Google Maps (旺角MOKO)",
+      "title": "旺角顧客2星評價：定期同老公來這食飯，食物質素一直穩定。  老公每次也點牛扒，可惜上星期點的牛扒",
+      "summary": "旺角分店 Google Maps 2星評論（Sky LAU，本星期）：定期同老公來這食飯，食物質素一直穩定。  老公每次也點牛扒，可惜上星期點的牛扒就令人失望。  三成牛扒竟然好乾，肉質又硬，口感差，無肉味，老公竟然食剩。  四百蚊一塊真是性價比低。  吾清楚係廚師出錯，還是買手選擇失手。。。",
+      "link": "https://www.google.com/maps/contrib/103767323595648734583/reviews",
+      "sentiment": "negative"
+    },
+    {
+      "date": "2026-11-26",
+      "source": "Google Maps (中環娛樂行)",
+      "title": "中環顧客1星評價：好唔好食唔知 淨係知道入邊大把位 門口10幾個客喺度等緊 都冇人理入去坐等定點樣",
+      "summary": "中環分店 Google Maps 1星評論（tin sang，1 週前）：好唔好食唔知 淨係知道入邊大把位 門口10幾個客喺度等緊 都冇人理入去坐等定點樣？ 個個問完都冇人理. 之前就元朗食物一般，而家好返好多",
+      "link": "https://www.google.com/maps/contrib/105531729870311045501/reviews",
+      "sentiment": "negative"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Threads (@hotalk_hk)",
+      "title": "Threads 著數帖：Outback 黑糖包與凍檸茶可免費再添　實試四款新菜式（三文魚／意粉獲好評）",
+      "summary": "Threads 用戶 @hotalk_hk（著數優惠帳號）發帖：Outback 黑糖包食完可免費再添、凍檸茶無限添飲；作者同時試食 11 月起四款期間限定新菜（燒法國鴨胸悉尼沙律、新奧爾良風味鮮蝦雞肉意粉、烤美國牛肋條、香煎爆谷挪威三文魚），評價「真心好好食」，特別推介三文魚及意粉。屬正面口碑帖，菜式與官方 2026-11-12 公布一致；帖文亦帶出「免費添食」期望，分店執行落差會直接變負評。",
+      "link": "https://www.threads.com/@hotalk_hk/post/DgcEzQhmo7L",
+      "sentiment": "positive"
     }
   ],
   "alerts": [],
@@ -2144,7 +2168,7 @@
   "coverage": {
     "target_sources": 46,
     "checked_sources": 0,
-    "new_records": 267,
+    "new_records": 270,
     "limitations": []
   }
 }
