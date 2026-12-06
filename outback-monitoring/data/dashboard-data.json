@@ -1,11 +1,11 @@
 {
   "meta": {
-    "last_updated": "2026-12-07T01:03:51+08:00",
-    "total_records": 270,
+    "last_updated": "2026-12-07T01:01:14+08:00",
+    "total_records": 269,
     "daily_avg": 2.5,
     "date_range": "2025-06-09 → 2026-12-04",
     "sources_checked": 30,
-    "new_verified": 8,
+    "new_verified": 7,
     "coverage_ratio": "30/46",
     "negative_alerts": 42,
     "positive_pct": 54
@@ -33,7 +33,7 @@
     },
     {
       "date": "2026-12-02",
-      "count": 5
+      "count": 4
     },
     {
       "date": "2026-12-04",
@@ -47,7 +47,7 @@
     },
     {
       "source": "Threads",
-      "count": 51
+      "count": 50
     },
     {
       "source": "Instagram",
@@ -103,7 +103,7 @@
     }
   ],
   "sentiment": {
-    "positive": 146,
+    "positive": 145,
     "neutral": 75,
     "negative": 42,
     "mixed": 7
@@ -3067,17 +3067,6 @@
       "sentiment": "negative",
       "sentiment_label": "負面",
       "keywords": "Outback, Google Maps, 中環, 中環娛樂行, 1星"
-    },
-    {
-      "date": "2026-12-02",
-      "source": "Threads (@hotalk_hk)",
-      "platform": "社交媒體",
-      "title": "Threads 著數帖：Outback 黑糖包與凍檸茶可免費再添　實試四款新菜式（三文魚／意粉獲好評）",
-      "summary": "Threads 用戶 @hotalk_hk（著數優惠帳號）發帖：Outback 黑糖包食完可免費再添、凍檸茶無限添飲；作者同時試食 11 月起四款期間限定新菜（燒法國鴨胸悉尼沙律、新奧爾良風味鮮蝦雞肉意粉、烤美國牛肋條、香煎爆谷挪威三文魚），評價「真心好好食」，特別推介三文魚及意粉。屬正面口碑帖，菜式與官方 2026-11-12 公布一致；帖文亦帶出「免費添食」期望，分店執行落差會直接變負評。",
-      "link": "https://www.threads.com/@hotalk_hk/post/DgcEzQhmo7L",
-      "sentiment": "positive",
-      "sentiment_label": "正面",
-      "keywords": "Outback, 澳美客, 黑糖包, 凍檸茶, 免費添飲, 新菜式, Threads"
     }
   ],
   "media_records": [
@@ -6041,17 +6030,6 @@
       "sentiment": "negative",
       "sentiment_label": "負面",
       "keywords": "Outback, Google Maps, 中環, 中環娛樂行, 1星"
-    },
-    {
-      "date": "2026-12-02",
-      "source": "Threads (@hotalk_hk)",
-      "platform": "社交媒體",
-      "title": "Threads 著數帖：Outback 黑糖包與凍檸茶可免費再添　實試四款新菜式（三文魚／意粉獲好評）",
-      "summary": "Threads 用戶 @hotalk_hk（著數優惠帳號）發帖：Outback 黑糖包食完可免費再添、凍檸茶無限添飲；作者同時試食 11 月起四款期間限定新菜（燒法國鴨胸悉尼沙律、新奧爾良風味鮮蝦雞肉意粉、烤美國牛肋條、香煎爆谷挪威三文魚），評價「真心好好食」，特別推介三文魚及意粉。屬正面口碑帖，菜式與官方 2026-11-12 公布一致；帖文亦帶出「免費添食」期望，分店執行落差會直接變負評。",
-      "link": "https://www.threads.com/@hotalk_hk/post/DgcEzQhmo7L",
-      "sentiment": "positive",
-      "sentiment_label": "正面",
-      "keywords": "Outback, 澳美客, 黑糖包, 凍檸茶, 免費添飲, 新菜式, Threads"
     }
   ],
   "store_ranking": [

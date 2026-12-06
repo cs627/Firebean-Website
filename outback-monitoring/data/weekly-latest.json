@@ -98,14 +98,6 @@
       "sentiment": "positive"
     },
     {
-      "date": "2026-12-02",
-      "source": "Threads (@hotalk_hk)",
-      "title": "Threads 著數帖：Outback 黑糖包與凍檸茶可免費再添　實試四款新菜式（三文魚／意粉獲好評）",
-      "summary": "Threads 用戶 @hotalk_hk（著數優惠帳號）發帖：Outback 黑糖包食完可免費再添、凍檸茶無限添飲；作者同時試食 11 月起四款期間限定新菜（燒法國鴨胸悉尼沙律、新奧爾良風味鮮蝦雞肉意粉、烤美國牛肋條、香煎爆谷挪威三文魚），評價「真心好好食」，特別推介三文魚及意粉。屬正面口碑帖，菜式與官方 2026-11-12 公布一致；帖文亦帶出「免費添食」期望，分店執行落差會直接變負評。",
-      "link": "https://www.threads.com/@hotalk_hk/post/DgcEzQhmo7L",
-      "sentiment": "positive"
-    },
-    {
       "date": "2026-12-04",
       "source": "Jetso Today（著數媒體）",
       "title": "Outback 12月生日優惠：Jetso Today 12-04 報道　開 App 即領 $88 電子券及外賣到會套餐 8 折券",
@@ -120,7 +112,7 @@
   "coverage": {
     "target_sources": 46,
     "checked_sources": 0,
-    "new_records": 14,
+    "new_records": 13,
     "limitations": []
   }
 }
