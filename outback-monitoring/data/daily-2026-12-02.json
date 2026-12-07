@@ -44,6 +44,17 @@
       "link": "https://www.threads.com/@hotalk_hk/post/DgcFvcMGqFq",
       "sentiment": "positive",
       "tags": ""
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Instagram (LINE Hong Kong)",
+      "platform": "社交媒體",
+      "author": "LINE Hong Kong (@line_hongkong)",
+      "title": "LINE HK 報道 Outback 12 月 23–27 日聖誕套餐：主菜配蒸龍蝦尾，包括宮崎 A5 和牛西冷",
+      "summary": "LINE Hong Kong 官方 IG 引述 Outback：12 月 23 至 27 日期間供應聖誕套餐，主菜可選燒黑毛豬扒、澳洲羊架、宮崎 A5 和牛西冷，每款均配蒸龍蝦尾；可加配心太軟／西班牙油條及 Christmas Cocktail。同帖重提 11 月起四款新菜（鴨胸沙律、Cajun 蝦雞意粉、烤牛肋條、爆谷三文魚）。",
+      "link": "https://www.instagram.com/reel/DgcZfYRA_xR",
+      "sentiment": "positive",
+      "tags": ""
     }
   ],
   "alerts": [
@@ -59,8 +70,8 @@
   "recommendations": [],
   "coverage": {
     "target_sources": 46,
-    "checked_sources": 2,
-    "new_records": 4,
+    "checked_sources": 3,
+    "new_records": 5,
     "limitations": []
   }
 }

@@ -1,24 +1,16 @@
 {
   "meta": {
-    "last_updated": "2026-12-07T01:01:14+08:00",
-    "total_records": 269,
+    "last_updated": "2026-12-08 01:00",
+    "total_records": 272,
     "daily_avg": 2.5,
-    "date_range": "2025-06-09 → 2026-12-04",
+    "date_range": "2025-06-09 → 2026-12-08",
     "sources_checked": 30,
-    "new_verified": 7,
+    "new_verified": 3,
     "coverage_ratio": "30/46",
     "negative_alerts": 42,
     "positive_pct": 54
   },
   "trend": [
-    {
-      "date": "2026-11-26",
-      "count": 1
-    },
-    {
-      "date": "2026-11-27",
-      "count": 1
-    },
     {
       "date": "2026-11-28",
       "count": 1
@@ -33,10 +25,18 @@
     },
     {
       "date": "2026-12-02",
-      "count": 4
+      "count": 5
     },
     {
       "date": "2026-12-04",
+      "count": 1
+    },
+    {
+      "date": "2026-12-07",
+      "count": 1
+    },
+    {
+      "date": "2026-12-08",
       "count": 1
     }
   ],
@@ -51,7 +51,7 @@
     },
     {
       "source": "Instagram",
-      "count": 45
+      "count": 47
     },
     {
       "source": "OpenRice",
@@ -59,7 +59,7 @@
     },
     {
       "source": "Facebook",
-      "count": 21
+      "count": 22
     },
     {
       "source": "Outback 官方網站",
@@ -103,7 +103,7 @@
     }
   ],
   "sentiment": {
-    "positive": 145,
+    "positive": 148,
     "neutral": 75,
     "negative": 42,
     "mixed": 7
@@ -3067,6 +3067,39 @@
       "sentiment": "negative",
       "sentiment_label": "負面",
       "keywords": "Outback, Google Maps, 中環, 中環娛樂行, 1星"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Instagram (LINE Hong Kong)",
+      "platform": "社交媒體",
+      "title": "LINE HK 報道 Outback 12 月 23–27 日聖誕套餐：主菜配蒸龍蝦尾，包括宮崎 A5 和牛西冷",
+      "summary": "LINE Hong Kong 官方 IG 引述 Outback：12 月 23 至 27 日期間供應聖誕套餐，主菜可選燒黑毛豬扒、澳洲羊架、宮崎 A5 和牛西冷，每款均配蒸龍蝦尾；可加配心太軟／西班牙油條及 Christmas Cocktail。同帖重提 11 月起四款新菜（鴨胸沙律、Cajun 蝦雞意粉、烤牛肋條、爆谷三文魚）。",
+      "link": "https://www.instagram.com/reel/DgcZfYRA_xR",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 聖誕套餐, 蒸龍蝦尾, 宮崎A5和牛"
+    },
+    {
+      "date": "2026-12-07",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "官方 FB「節日限定」Outback 聖誕套餐：餐湯＋黑糖麥包、主菜配蒸龍蝦尾，12/20 前訂座九折",
+      "summary": "官方帖文（發佈約 2 小時前）：聖誕套餐先上餐湯＋黑糖麥包及前菜，再選主菜配蒸龍蝦尾，可加配朱古力心太軟／西班牙油條及聖誕 Cocktail／Mocktail。帖文另列 12 月 20 日或之前訂座可享聖誕套餐九折及免費指定小食一客（以官方條款為準）。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/1624629446368928",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 聖誕套餐, 黑糖麥包, 蒸龍蝦尾, 訂座優惠"
+    },
+    {
+      "date": "2026-12-08",
+      "source": "Instagram (OpenRice 開飯仔)",
+      "platform": "社交媒體",
+      "title": "開飯仔列 Outback 聖誕到會早鳥 72 折：8 人餐折後 $1,672、16 人餐 $3,256（早鳥期至 12-17）",
+      "summary": "OpenRice 官方 IG「聖誕派對早鳥優惠低至 7 折」帖：Outback 全線分店自選 8 人餐 72 折 $1,672（原價 $2,300）、16 人餐 72 折 $3,256（原價 $4,500），所有單點 88 折（燒肉醬味豬肋骨 2lb 折後 $507、12oz 燒美國肉眼 x2 折後 $683）；早鳥期至 2026-12-17，經 OpenRice 外賣自取，另可用碼 EB50 滿 $300 減 $50。",
+      "link": "https://www.instagram.com/p/DghVR8kiBVI",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 聖誕到會, 早鳥72折, OpenRice"
     }
   ],
   "media_records": [
@@ -6030,6 +6063,39 @@
       "sentiment": "negative",
       "sentiment_label": "負面",
       "keywords": "Outback, Google Maps, 中環, 中環娛樂行, 1星"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Instagram (LINE Hong Kong)",
+      "platform": "社交媒體",
+      "title": "LINE HK 報道 Outback 12 月 23–27 日聖誕套餐：主菜配蒸龍蝦尾，包括宮崎 A5 和牛西冷",
+      "summary": "LINE Hong Kong 官方 IG 引述 Outback：12 月 23 至 27 日期間供應聖誕套餐，主菜可選燒黑毛豬扒、澳洲羊架、宮崎 A5 和牛西冷，每款均配蒸龍蝦尾；可加配心太軟／西班牙油條及 Christmas Cocktail。同帖重提 11 月起四款新菜（鴨胸沙律、Cajun 蝦雞意粉、烤牛肋條、爆谷三文魚）。",
+      "link": "https://www.instagram.com/reel/DgcZfYRA_xR",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 聖誕套餐, 蒸龍蝦尾, 宮崎A5和牛"
+    },
+    {
+      "date": "2026-12-07",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "官方 FB「節日限定」Outback 聖誕套餐：餐湯＋黑糖麥包、主菜配蒸龍蝦尾，12/20 前訂座九折",
+      "summary": "官方帖文（發佈約 2 小時前）：聖誕套餐先上餐湯＋黑糖麥包及前菜，再選主菜配蒸龍蝦尾，可加配朱古力心太軟／西班牙油條及聖誕 Cocktail／Mocktail。帖文另列 12 月 20 日或之前訂座可享聖誕套餐九折及免費指定小食一客（以官方條款為準）。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/1624629446368928",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 聖誕套餐, 黑糖麥包, 蒸龍蝦尾, 訂座優惠"
+    },
+    {
+      "date": "2026-12-08",
+      "source": "Instagram (OpenRice 開飯仔)",
+      "platform": "社交媒體",
+      "title": "開飯仔列 Outback 聖誕到會早鳥 72 折：8 人餐折後 $1,672、16 人餐 $3,256（早鳥期至 12-17）",
+      "summary": "OpenRice 官方 IG「聖誕派對早鳥優惠低至 7 折」帖：Outback 全線分店自選 8 人餐 72 折 $1,672（原價 $2,300）、16 人餐 72 折 $3,256（原價 $4,500），所有單點 88 折（燒肉醬味豬肋骨 2lb 折後 $507、12oz 燒美國肉眼 x2 折後 $683）；早鳥期至 2026-12-17，經 OpenRice 外賣自取，另可用碼 EB50 滿 $300 減 $50。",
+      "link": "https://www.instagram.com/p/DghVR8kiBVI",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 聖誕到會, 早鳥72折, OpenRice"
     }
   ],
   "store_ranking": [
