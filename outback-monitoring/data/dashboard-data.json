@@ -1,14 +1,14 @@
 {
   "meta": {
-    "last_updated": "2026-12-08 01:00",
-    "total_records": 272,
+    "last_updated": "2026-12-09 01:00",
+    "total_records": 273,
     "daily_avg": 2.5,
     "date_range": "2025-06-09 → 2026-12-08",
     "sources_checked": 30,
-    "new_verified": 3,
+    "new_verified": 4,
     "coverage_ratio": "30/46",
     "negative_alerts": 42,
-    "positive_pct": 54
+    "positive_pct": 55
   },
   "trend": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "date": "2026-12-04",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-12-07",
@@ -59,7 +59,7 @@
     },
     {
       "source": "Facebook",
-      "count": 22
+      "count": 23
     },
     {
       "source": "Outback 官方網站",
@@ -103,7 +103,7 @@
     }
   ],
   "sentiment": {
-    "positive": 148,
+    "positive": 149,
     "neutral": 75,
     "negative": 42,
     "mixed": 7
@@ -3100,6 +3100,17 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback, 聖誕到會, 早鳥72折, OpenRice"
+    },
+    {
+      "date": "2026-12-04",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "【Outback總廚系列】官方 FB 逐道「開箱」四款新菜：鴨胸悉尼沙律、Cajun 蝦雞意粉、烤美國牛肋條、爆谷挪威三文魚",
+      "summary": "官方帖文（Posted 2026-12-04 10:10 UTC）：由 Outback 研發副總裁暨行政總廚 Chef Efrem Cutler 以 Emoji 逐道介紹四款新菜——燒法國鴨胸悉尼沙律（法國鴨胸＋無花果＋火箭菜，香檳蘋果醋汁）、新奧爾良風味鮮蝦雞肉意粉（鮮蝦、雞肉、煙燻香腸、燈籠椒配香辣巴馬臣忌廉汁）、烤美國牛肋條、香煎爆谷挪威三文魚（牛油爆谷脆皮＋羅勒青醬＋法式牛油汁）。帖文為中英雙語，屬 INSIDE OUTBACK 品牌企劃內容延伸。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid02GPN8bjzNNmCNvUthrp1uSdDc76dSY2u9gByEJaMfpMfGoSwAs3ExDXaTye77jvJzl",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 總廚系列, 新菜式, 開箱, INSIDE OUTBACK"
     }
   ],
   "media_records": [
@@ -6096,6 +6107,17 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback, 聖誕到會, 早鳥72折, OpenRice"
+    },
+    {
+      "date": "2026-12-04",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "【Outback總廚系列】官方 FB 逐道「開箱」四款新菜：鴨胸悉尼沙律、Cajun 蝦雞意粉、烤美國牛肋條、爆谷挪威三文魚",
+      "summary": "官方帖文（Posted 2026-12-04 10:10 UTC）：由 Outback 研發副總裁暨行政總廚 Chef Efrem Cutler 以 Emoji 逐道介紹四款新菜——燒法國鴨胸悉尼沙律（法國鴨胸＋無花果＋火箭菜，香檳蘋果醋汁）、新奧爾良風味鮮蝦雞肉意粉（鮮蝦、雞肉、煙燻香腸、燈籠椒配香辣巴馬臣忌廉汁）、烤美國牛肋條、香煎爆谷挪威三文魚（牛油爆谷脆皮＋羅勒青醬＋法式牛油汁）。帖文為中英雙語，屬 INSIDE OUTBACK 品牌企劃內容延伸。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid02GPN8bjzNNmCNvUthrp1uSdDc76dSY2u9gByEJaMfpMfGoSwAs3ExDXaTye77jvJzl",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 總廚系列, 新菜式, 開箱, INSIDE OUTBACK"
     }
   ],
   "store_ranking": [

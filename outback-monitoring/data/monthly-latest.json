@@ -2176,6 +2176,14 @@
       "summary": "OpenRice 官方 IG「聖誕派對早鳥優惠低至 7 折」帖：Outback 全線分店自選 8 人餐 72 折 $1,672（原價 $2,300）、16 人餐 72 折 $3,256（原價 $4,500），所有單點 88 折（燒肉醬味豬肋骨 2lb 折後 $507、12oz 燒美國肉眼 x2 折後 $683）；早鳥期至 2026-12-17，經 OpenRice 外賣自取，另可用碼 EB50 滿 $300 減 $50。",
       "link": "https://www.instagram.com/p/DghVR8kiBVI",
       "sentiment": "positive"
+    },
+    {
+      "date": "2026-12-04",
+      "source": "Facebook (官方)",
+      "title": "【Outback總廚系列】官方 FB 逐道「開箱」四款新菜：鴨胸悉尼沙律、Cajun 蝦雞意粉、烤美國牛肋條、爆谷挪威三文魚",
+      "summary": "官方帖文（Posted 2026-12-04 10:10 UTC）：由 Outback 研發副總裁暨行政總廚 Chef Efrem Cutler 以 Emoji 逐道介紹四款新菜——燒法國鴨胸悉尼沙律（法國鴨胸＋無花果＋火箭菜，香檳蘋果醋汁）、新奧爾良風味鮮蝦雞肉意粉（鮮蝦、雞肉、煙燻香腸、燈籠椒配香辣巴馬臣忌廉汁）、烤美國牛肋條、香煎爆谷挪威三文魚（牛油爆谷脆皮＋羅勒青醬＋法式牛油汁）。帖文為中英雙語，屬 INSIDE OUTBACK 品牌企劃內容延伸。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid02GPN8bjzNNmCNvUthrp1uSdDc76dSY2u9gByEJaMfpMfGoSwAs3ExDXaTye77jvJzl",
+      "sentiment": "positive"
     }
   ],
   "alerts": [],
@@ -2184,7 +2192,7 @@
   "coverage": {
     "target_sources": 46,
     "checked_sources": 0,
-    "new_records": 272,
+    "new_records": 273,
     "limitations": []
   }
 }

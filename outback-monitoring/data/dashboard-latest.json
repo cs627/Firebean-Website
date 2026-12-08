@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-07T17:05:17.956555+00:00",
+  "generatedAt": "2026-12-08T17:04:35.647579+00:00",
   "run": {
-    "runDate": "2026-12-08",
+    "runDate": "2026-12-09",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-08"
+      "to": "2026-12-09"
     },
     "alerts": [
       {
@@ -27,9 +27,9 @@
     ]
   },
   "counts": {
-    "total": 272,
+    "total": 273,
     "media": 81,
-    "social": 191,
+    "social": 192,
     "maps": 63,
     "stores": 10
   },
@@ -3025,6 +3025,17 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback, 聖誕到會, 早鳥72折, OpenRice"
+    },
+    {
+      "date": "2026-12-04",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "【Outback總廚系列】官方 FB 逐道「開箱」四款新菜：鴨胸悉尼沙律、Cajun 蝦雞意粉、烤美國牛肋條、爆谷挪威三文魚",
+      "summary": "官方帖文（Posted 2026-12-04 10:10 UTC）：由 Outback 研發副總裁暨行政總廚 Chef Efrem Cutler 以 Emoji 逐道介紹四款新菜——燒法國鴨胸悉尼沙律（法國鴨胸＋無花果＋火箭菜，香檳蘋果醋汁）、新奧爾良風味鮮蝦雞肉意粉（鮮蝦、雞肉、煙燻香腸、燈籠椒配香辣巴馬臣忌廉汁）、烤美國牛肋條、香煎爆谷挪威三文魚（牛油爆谷脆皮＋羅勒青醬＋法式牛油汁）。帖文為中英雙語，屬 INSIDE OUTBACK 品牌企劃內容延伸。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid02GPN8bjzNNmCNvUthrp1uSdDc76dSY2u9gByEJaMfpMfGoSwAs3ExDXaTye77jvJzl",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 總廚系列, 新菜式, 開箱, INSIDE OUTBACK"
     }
   ],
   "stores": [
@@ -4433,6 +4444,66 @@
       "link": "https://www.am730.com.hk/article/1023932",
       "branchCount": "0（結業前香港 1 間）",
       "expansion": "退出香港市場（2026-10 結業）"
+    },
+    {
+      "date": "2026-12-07",
+      "competitor": "Dan Ryan's Chicago Grill",
+      "type": "推廣/優惠",
+      "title": "Dan Ryan's 聖誕新年兩款套餐：2 人 HK$998、4–5 人 HK$1,988（12/18–1/3 供應，全線 4 店）",
+      "summary": "官方 FB 帖文（Posted 2026-12-07 10:35 UTC）：推出兩款期間限定套餐，供應期 2026-12-18 至 2027-01-03。二人套餐 HK$998／兩位——龍蝦濃湯、八爪魚沙律或涼拌蟹肉天使麵，主菜三選二（紅酒燴穀飼和牛牛仔骨／BBQ 二重奏烤雞槌配慢烤美國 BB 豬排骨／龍蝦海鮮闊條麵），甜品為雪球士多啤梨千層蛋糕；4–5 人歡聚套餐 HK$1,988——凱撒沙律、特色小食、新英倫周打蜆肉湯、炭烤牛柳、BBQ 豬排骨配半隻燒雞、意大利飯及意粉連飲品。對 Outback 的意義：Dan Ryan's 以「二人 $998／四人 $1,988」明確分層定價直接對打 Outback 聖誕套餐，且以龍蝦濃湯＋和牛牛仔骨作賣點，價位帶與 Outback 節日套餐重疊。",
+      "sentiment": "中性",
+      "source": "Facebook 官方專頁",
+      "link": "https://www.facebook.com/reel/4526910217453521/",
+      "branchCount": "4（銅鑼灣翡翠明珠廣場、太古城中心、尖沙咀海港城、九龍塘又一城）",
+      "expansion": "維持 4 間分店，無新店；以節日套餐搶 12 月中至 1 月初聚餐檔期"
+    },
+    {
+      "date": "2026-12-07",
+      "competitor": "Dan Ryan's Chicago Grill",
+      "type": "活動",
+      "title": "Dan Ryan's 12 月兒童彩繪日：太古城中心店 12/13、12/20、12/27 下午 1:30–3:30（堂食＋讚好帖文免費參加）",
+      "summary": "官方 FB 帖文（Posted 2026-12-07 09:35 UTC）：12 月兒童活動日為面／手彩繪，於太古城中心店舉行，日期為 12 月 13、20、27 日（逢星期日）下午 1:30–3:30；參加者須於活動時段堂食、讚好帖文並追蹤 IG／FB，小童即可免費參加，報名截止為活動結束前 30 分鐘；八號風球或黑雨取消。對 Outback 的意義：Dan Ryan's 以「免費親子活動」把家庭客留店超過一小時，Outback 同類親子誘因仍以兒童餐及黑糖包為主，缺定期店內活動。",
+      "sentiment": "中性",
+      "source": "Facebook 官方專頁",
+      "link": "https://www.facebook.com/danryanshongkong/posts/pfbid02Azb2FJRqXJkd2KJngpHQQ8EsiEcF163P4heFP7Qk8CzhNRsWqa9zkySusNkVYa3bl",
+      "branchCount": "4（活動於太古城中心店舉行）",
+      "expansion": "維持 4 間；以每月親子活動強化太古城店的家庭客群"
+    },
+    {
+      "date": "2026-12-01",
+      "competitor": "Dan Ryan's Chicago Grill",
+      "type": "推廣/優惠",
+      "title": "Dan Ryan's × Amaroni's「12 月密食密賞」：12/1–12/31 單一消費每滿 HK$500 送 HK$100 現金券（可累積，多食多送）",
+      "summary": "官方 FB 帖文（Posted 2026-12-01 01:51 UTC）：即日起至 2026-12-31，於 Dan Ryan's 或姊妹品牌 Amaroni's 單一交易淨消費每滿 HK$500（加一前計）即送 HK$100 折扣現金禮券 1 張，滿 HK$1,000 送 2 張，如此類推。對 Outback 的意義：Dan Ryan's 用「跨品牌消費回贈」鎖定 12 月聚餐客並把客流向 Amaroni's 導流；Outback 12 月優惠集中於聖誕套餐九折及到會早鳥折，未見同類可累積回贈機制。",
+      "sentiment": "中性",
+      "source": "Facebook 官方專頁",
+      "link": "https://www.facebook.com/reel/1102403056174816/",
+      "branchCount": "4 間 Dan Ryan's ＋ Amaroni's 全線",
+      "expansion": "維持 4 間；以聯乘姊妹品牌擴大 12 月優惠覆蓋"
+    },
+    {
+      "date": "2026-11-20",
+      "competitor": "Dan Ryan's Chicago Grill",
+      "type": "推廣/優惠",
+      "title": "Dan Ryan's 聖誕新年外賣派對套餐：6 人 HK$1,680、12 人 HK$2,880（取貨 12/1–2027-01-03，須最少 1 日前預訂）（本日補獲）",
+      "summary": "官方 FB 帖文（Posted 2026-11-20 10:15 UTC）：聖誕新年外賣派對套餐分 6 人（HK$1,680）及 12 人（HK$2,880）兩款，取貨期 2026-12-01 至 2027-01-03，須提前最少一日向分店預訂；內容包括周打蜆肉湯、沙律、多款小食、封門牛柳，主菜可選慢烤美國 BB 豬排骨配牧羊人牛肉批或烤雞槌配迷你芝士漢堡，另有海鮮意大利飯及意粉。對 Outback 的意義：與 Outback 到會套餐（7–8 人／10–16 人）正面競爭同一批聖誕派對搞手，Dan Ryan's 以「封門牛柳＋牧羊人批」的西式派對感作區隔。",
+      "sentiment": "中性",
+      "source": "Facebook 官方專頁",
+      "link": "https://www.facebook.com/danryanshongkong/posts/pfbid0CehC278mm19d8KH27bL5xtDnR7dJo8TQudDzYAcVAHvkmc19KTFQsQMhWMsppvgKl",
+      "branchCount": "4（銅鑼灣翡翠明珠廣場、太古城中心、尖沙咀海港城、九龍塘又一城）",
+      "expansion": "維持 4 間，無新店；以節日外賣套餐開拓到會市場"
+    },
+    {
+      "date": "2026-11-18",
+      "competitor": "Dan Ryan's Chicago Grill",
+      "type": "活動",
+      "title": "又一城店奪 OpenRice「2026 開飯熱點」美國菜餐廳銀獎（本日補獲）",
+      "summary": "官方 FB 帖文（Posted 2026-11-18 05:53 UTC）：Dan Ryan's 又一城（Festival Walk）分店獲 OpenRice「2026 開飯熱點」（Best Restaurants 2026）美國菜餐廳組別銀獎，帖文感謝顧客支持。對 Outback 的意義：獎項屬第三方平台認可，會在 OpenRice 餐廳頁長期顯示並影響搜尋排序；Outback 同期未見同類平台獎項曝光，於「美式餐廳」搜尋場景的品牌聲量或落後。",
+      "sentiment": "正面",
+      "source": "Facebook 官方專頁",
+      "link": "https://www.facebook.com/danryanshongkong/posts/pfbid02e2dHzSZ2toTW5ezTfDCqErEcnpGGSS1RsaqbnGGN9HBDZ8MNnQ96955gF1rLJqGel",
+      "branchCount": "4（獲獎者為九龍塘又一城店）",
+      "expansion": "維持 4 間；以平台獎項提升又一城店曝光"
     }
   ],
   "trend": [
@@ -4866,7 +4937,7 @@
     },
     {
       "date": "2026-12-04",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-12-07",
