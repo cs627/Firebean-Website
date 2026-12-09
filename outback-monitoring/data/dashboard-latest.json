@@ -1,7 +1,7 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-09T17:03:53.042743+00:00",
+  "generatedAt": "2026-12-09T17:09:00.844650+00:00",
   "run": {
     "runDate": "2026-12-10",
     "dateRange": {
@@ -27,9 +27,9 @@
     ]
   },
   "counts": {
-    "total": 274,
+    "total": 272,
     "media": 82,
-    "social": 192,
+    "social": 190,
     "maps": 63,
     "stores": 10
   },
@@ -1543,33 +1543,11 @@
     },
     {
       "date": "2026-08-27",
-      "source": "Facebook (官方)",
-      "platform": "社交媒體",
-      "title": "「Opps！跌入Keep Fit無限循環」— 官方社交貼文",
-      "summary": "Outback官方Facebook於8月26日發布趣味互動貼文「Opps！跌入Keep Fit無限循環」，獲51個互動反應，以輕鬆幽默方式與粉絲互動。",
-      "link": "https://www.facebook.com/outbacksteakhousehk",
-      "sentiment": "positive",
-      "sentiment_label": "正面",
-      "keywords": "Outback,澳美客"
-    },
-    {
-      "date": "2026-08-27",
       "source": "Instagram (官方 @outbacksteakhousehk)",
       "platform": "社交媒體",
       "title": "官方IG近期貼文 — DSE考生75折 + 日常推廣 + VIP會員生日獎賞",
       "summary": "Outback官方IG近期發布多項推廣：8月24日最新照片、8月20日影片、DSE放榜75折優惠（7月15-17日）、VIP/Prestige會員8月生日獎賞等。追蹤者4,684人。",
       "link": "https://www.instagram.com/outbacksteakhousehk",
-      "sentiment": "positive",
-      "sentiment_label": "正面",
-      "keywords": "Outback,澳美客"
-    },
-    {
-      "date": "2026-08-27",
-      "source": "Instagram (@foodie)",
-      "platform": "社交媒體",
-      "title": "銅鑼灣Outback食評 — 18oz Prime Rib + Tomahawk Steak",
-      "summary": "食客於銅鑼灣廣場一期分店品嚐18oz Prime Rib及USDA Prime Tomahawk Steak，帖文獲多位foodie互動讚好，hashtag #outbacksteakhousehk。貼文含詳細食物照片。",
-      "link": "https://www.instagram.com/p/DIdpq5gJLJm",
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback,澳美客"
@@ -4732,7 +4710,7 @@
     },
     {
       "date": "2026-08-27",
-      "count": 16
+      "count": 14
     },
     {
       "date": "2026-08-30",
