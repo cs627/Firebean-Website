@@ -11,6 +11,17 @@
       "link": "https://www.instagram.com/p/DghVR8kiBVI",
       "sentiment": "positive",
       "tags": ""
+    },
+    {
+      "date": "2026-12-08",
+      "source": "Outback 官方網站",
+      "platform": "新聞媒體",
+      "author": "Outback 官方網站（Bloom No.1 Limited）",
+      "title": "【2026 聖誕節限定套餐】官網版本：每位 $488 起、12/23–27 供應，主菜四選一配蒸龍蝦尾",
+      "summary": "官網文章（更新於 2026-12-08）：套餐每位 $488 起，包黑糖麥包、是日餐湯；前菜二選一（香煎黑椒日式黃鰭吞拿魚／燒法國鴨胸悉尼沙律）；主菜四選一（燒日本宮崎 A5 和牛西冷、燒澳洲羊架、燒加拿大黑毛豬扒、香煎爆谷挪威三文魚），全部配鮮蒸龍蝦尾；另加節日特飲及甜品（心太軟或西班牙油條）。供應期 2026-12-23 至 12-27，須經 App 或致電分店訂座。屬 12-07 官方 FB 同一聖誕套餐活動的官網定價版本（本日補獲，非今日新發佈）。",
+      "link": "https://www.outback.com.hk/news-and-promotions/article/245?lang=tc",
+      "sentiment": "positive",
+      "tags": ""
     }
   ],
   "alerts": [],
@@ -18,8 +29,8 @@
   "recommendations": [],
   "coverage": {
     "target_sources": 46,
-    "checked_sources": 1,
-    "new_records": 1,
+    "checked_sources": 2,
+    "new_records": 2,
     "limitations": []
   }
 }

@@ -2184,6 +2184,14 @@
       "summary": "官方帖文（Posted 2026-12-04 10:10 UTC）：由 Outback 研發副總裁暨行政總廚 Chef Efrem Cutler 以 Emoji 逐道介紹四款新菜——燒法國鴨胸悉尼沙律（法國鴨胸＋無花果＋火箭菜，香檳蘋果醋汁）、新奧爾良風味鮮蝦雞肉意粉（鮮蝦、雞肉、煙燻香腸、燈籠椒配香辣巴馬臣忌廉汁）、烤美國牛肋條、香煎爆谷挪威三文魚（牛油爆谷脆皮＋羅勒青醬＋法式牛油汁）。帖文為中英雙語，屬 INSIDE OUTBACK 品牌企劃內容延伸。",
       "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid02GPN8bjzNNmCNvUthrp1uSdDc76dSY2u9gByEJaMfpMfGoSwAs3ExDXaTye77jvJzl",
       "sentiment": "positive"
+    },
+    {
+      "date": "2026-12-08",
+      "source": "Outback 官方網站",
+      "title": "【2026 聖誕節限定套餐】官網版本：每位 $488 起、12/23–27 供應，主菜四選一配蒸龍蝦尾",
+      "summary": "官網文章（更新於 2026-12-08）：套餐每位 $488 起，包黑糖麥包、是日餐湯；前菜二選一（香煎黑椒日式黃鰭吞拿魚／燒法國鴨胸悉尼沙律）；主菜四選一（燒日本宮崎 A5 和牛西冷、燒澳洲羊架、燒加拿大黑毛豬扒、香煎爆谷挪威三文魚），全部配鮮蒸龍蝦尾；另加節日特飲及甜品（心太軟或西班牙油條）。供應期 2026-12-23 至 12-27，須經 App 或致電分店訂座。屬 12-07 官方 FB 同一聖誕套餐活動的官網定價版本（本日補獲，非今日新發佈）。",
+      "link": "https://www.outback.com.hk/news-and-promotions/article/245?lang=tc",
+      "sentiment": "positive"
     }
   ],
   "alerts": [],
@@ -2192,7 +2200,7 @@
   "coverage": {
     "target_sources": 46,
     "checked_sources": 0,
-    "new_records": 273,
+    "new_records": 274,
     "limitations": []
   }
 }
