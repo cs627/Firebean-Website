@@ -22,6 +22,28 @@
       "link": "https://www.outback.com.hk/news-and-promotions/article/245?lang=tc",
       "sentiment": "positive",
       "tags": ""
+    },
+    {
+      "date": "2026-12-08",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "author": "Outback Steakhouse Hong Kong（官方 FB）",
+      "title": "官方 FB「Outback × OpenRice 外賣自取」早鳥：8 人餐 $1,672、16 人餐 $3,256，單點 88 折（3/12–17/12）",
+      "summary": "官方帖文（Posted 2026-12-08 18:00 HKT）：經 OpenRice 外賣自取，首輪早鳥 2026-12-03 至 12-17，自選 8 人餐原價 $2,300 → $1,672、自選 16 人餐原價 $4,500 → $3,256，所有單點 88 折；落單流程為選分店 →「派對／慶祝」→ 選日期時間 → 落單。與 12-08 記錄的開飯仔 IG 版本屬同一活動的官方渠道版本（本日補獲）。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid02YfNwJYUeZNeM33AFeZZtmZgVjxXAiAZxq1R8yeJEG91ZF91abjsS6MM93BnrQEnVl",
+      "sentiment": "positive",
+      "tags": ""
+    },
+    {
+      "date": "2026-12-08",
+      "source": "香港文匯報",
+      "platform": "新聞媒體",
+      "author": "香港文匯報（香港仔）",
+      "title": "文匯報報道 Outback 聖誕海陸套餐：主菜四款 $488–$588／位，加 $58 甜品、$48 節日雞尾酒（12/23–27）",
+      "summary": "香港文匯報（香港仔）2026-12-08 報道：套餐包是日餐湯及招牌黑糖麥包，前菜二選一（香煎吞拿魚沙律／燒法國鴨胸沙律），主菜四選一全部配鮮蒸龍蝦尾——燒加拿大黑毛豬扒 $488／位、燒澳洲羊架 $488／位、香煎爆谷挪威三文魚 $498／位、燒日本宮崎 A5 和牛西冷 $588／位；可加 $58 加購心太軟或西班牙油條，加 $48 起歎節日雞尾酒 Golden Noel／Cranberry Rose Fizz；供應期 2026-12-23 至 12-27，須經 Outback App 訂座。屬 12-07 官方 FB 套餐的媒體報道版本（本日補獲，非今日新發佈）。",
+      "link": "https://www.wenweipo.com/a/202612/08/AP6b17c71ae4b028ec019744fa.html",
+      "sentiment": "positive",
+      "tags": ""
     }
   ],
   "alerts": [],
@@ -29,8 +51,8 @@
   "recommendations": [],
   "coverage": {
     "target_sources": 46,
-    "checked_sources": 2,
-    "new_records": 2,
+    "checked_sources": 4,
+    "new_records": 4,
     "limitations": []
   }
 }
