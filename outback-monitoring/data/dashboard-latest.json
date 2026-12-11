@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-10T17:07:58.460357+00:00",
+  "generatedAt": "2026-12-11T17:05:13.403181+00:00",
   "run": {
-    "runDate": "2026-12-11",
+    "runDate": "2026-12-12",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-11"
+      "to": "2026-12-12"
     },
     "alerts": [
       {
@@ -27,10 +27,10 @@
     ]
   },
   "counts": {
-    "total": 275,
+    "total": 278,
     "media": 83,
-    "social": 192,
-    "maps": 63,
+    "social": 195,
+    "maps": 65,
     "stores": 10
   },
   "mentions": [
@@ -3058,6 +3058,39 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback,香港,聖誕套餐,龍蝦尾,宮崎A5和牛"
+    },
+    {
+      "date": "2026-12-05",
+      "source": "Google Maps (荃灣廣場)",
+      "platform": "地圖",
+      "title": "荃灣顧客5星評價：我和幾位同事book了晚上吃飯，荃灣廣場分店Jason店員耐心介紹餐單。因為本人",
+      "summary": "荃灣分店 Google Maps 5星評論（姜姜，本星期）：我和幾位同事book了晚上吃飯，荃灣廣場分店Jason店員耐心介紹餐單。因為本人不吃牛肉。他慢慢推介有什麼食品。及特價飲品🥤風趣幽默講解，令我們這晚上。吃得非常開心，他的服務態度，值得加獎？",
+      "link": "https://www.google.com/maps/contrib/111160359462407572190/reviews",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, Google Maps, 荃灣, 荃灣廣場, 5星"
+    },
+    {
+      "date": "2026-12-06",
+      "source": "Google Maps (沙田新城市廣場三期)",
+      "platform": "地圖",
+      "title": "沙田顧客1星評價：啲牛好難食，啲包都好難食，食食下野有烏蠅😵‍💫有個短髮tb樣經理態度好差",
+      "summary": "沙田分店 Google Maps 1星評論（kwokyan cheng，本星期）：啲牛好難食，啲包都好難食，食食下野有烏蠅😵‍💫有個短髮tb樣經理態度好差",
+      "link": "https://www.google.com/maps/contrib/104169657286389722609/reviews",
+      "sentiment": "negative",
+      "sentiment_label": "負面",
+      "keywords": "Outback, Google Maps, 沙田, 沙田新城市廣場三期, 1星"
+    },
+    {
+      "date": "2026-06-29",
+      "source": "Threads (@hkplayguide)",
+      "platform": "社交媒體",
+      "title": "Threads 熱話：Outback 7 月 1 日限定黑糖麥包 HK$10（原價 $13）全線分店（本日補獲）",
+      "summary": "Threads 帖文（@hkplayguide，2026-06-29 21:15 發佈）：為慶祝香港特別行政區成立紀念日，Outback Steakhouse 推出 7 月 1 日一日限定優惠，招牌黑糖麥包（Bushman Bread）外賣裝每個只需 HK$10（原價 HK$13），全線分店同步發售、數量有限售完即止。",
+      "link": "https://www.threads.com/@hkplayguide/post/DaMj8eUE6ff",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 黑糖麥包, 香港, 優惠"
     }
   ],
   "stores": [
@@ -4574,6 +4607,18 @@
       "link": "https://eshop.harbourgrand.com/kowloon/zh/harbourgrill-setlunch-festive2026",
       "branchCount": "1（紅磡黃埔德豐街 20 號九龍海逸君綽酒店大堂）",
       "expansion": "現有 1 間，無擴張；以海景＋聖誕老人到場作節日家庭賣點"
+    },
+    {
+      "date": "2026-12-12",
+      "competitor": "La Vache!",
+      "type": "活動",
+      "title": "La Vache! 山頂店除夕倒數派對「Dance Above: New Year's Eve Edition」：12 月 31 日 20:30–02:00",
+      "summary": "官網首頁（2026-12-12 以 headless Chromium 渲染）：「Dance Above: New Year's Eve Edition」於山頂凌霄閣 La Vache! Peak 舉行除夕倒數，12 月 31 日 20:30 至翌日 02:00，以「indulgent end-of-year feast served with wild abandon」招客，須於官網訂座。官網「近期活動」頁同期仍列 Paul Lafayet 聯乘巨型黑森林馬卡龍（11/27–12/13，全線）及交易廣場／山頂店酒吧 Peak Pizza（期間限定）。對 Outback 的意義：La Vache! 把除夕夜包裝成「山頂＋倒數＋任食薯條」的體驗型產品，直接爭 Outback 中環娛樂行、銅鑼灣一帶的除夕約會客；Outback 官網最新公告仍為 12/23–27 聖誕套餐，未見除夕（12/31）專屬活動，節日檔期尾段出現空窗。",
+      "sentiment": "中性",
+      "source": "官方網站（headless 瀏覽器渲染，2026-12-12 抓取）",
+      "link": "https://www.lavache.com.hk/",
+      "branchCount": "香港 5 間（蘇豪／尖沙咀／金鐘太古廣場／山頂凌霄閣／中環交易廣場）＋新加坡 1 間",
+      "expansion": "無新店；以節日限定活動（除夕倒數派對）拉高單店營業額"
     }
   ],
   "trend": [
@@ -4635,7 +4680,7 @@
     },
     {
       "date": "2026-06-29",
-      "count": 2
+      "count": 3
     },
     {
       "date": "2026-07-01",
@@ -5008,6 +5053,14 @@
     {
       "date": "2026-12-04",
       "count": 2
+    },
+    {
+      "date": "2026-12-05",
+      "count": 1
+    },
+    {
+      "date": "2026-12-06",
+      "count": 1
     },
     {
       "date": "2026-12-07",

@@ -22,6 +22,17 @@
       "link": "https://www.google.com/maps/contrib/107521388394492080523/reviews",
       "sentiment": "positive",
       "tags": ""
+    },
+    {
+      "date": "2026-06-29",
+      "source": "Threads (@hkplayguide)",
+      "platform": "社交媒體",
+      "author": "@hkplayguide",
+      "title": "Threads 熱話：Outback 7 月 1 日限定黑糖麥包 HK$10（原價 $13）全線分店（本日補獲）",
+      "summary": "Threads 帖文（@hkplayguide，2026-06-29 21:15 發佈）：為慶祝香港特別行政區成立紀念日，Outback Steakhouse 推出 7 月 1 日一日限定優惠，招牌黑糖麥包（Bushman Bread）外賣裝每個只需 HK$10（原價 HK$13），全線分店同步發售、數量有限售完即止。",
+      "link": "https://www.threads.com/@hkplayguide/post/DaMj8eUE6ff",
+      "sentiment": "positive",
+      "tags": ""
     }
   ],
   "alerts": [],
@@ -29,8 +40,8 @@
   "recommendations": [],
   "coverage": {
     "target_sources": 46,
-    "checked_sources": 2,
-    "new_records": 2,
+    "checked_sources": 3,
+    "new_records": 3,
     "limitations": []
   }
 }

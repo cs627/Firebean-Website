@@ -1,24 +1,16 @@
 {
   "meta": {
-    "last_updated": "2026-12-11 01:20",
-    "total_records": 275,
+    "last_updated": "2026-12-12T01:05:01+08:00",
+    "total_records": 278,
     "daily_avg": 2.5,
     "date_range": "2025-06-09 → 2026-12-10",
     "sources_checked": 31,
     "new_verified": 6,
     "coverage_ratio": "31/46",
-    "negative_alerts": 42,
+    "negative_alerts": 43,
     "positive_pct": 55
   },
   "trend": [
-    {
-      "date": "2026-11-30",
-      "count": 3
-    },
-    {
-      "date": "2026-12-01",
-      "count": 2
-    },
     {
       "date": "2026-12-02",
       "count": 5
@@ -26,6 +18,14 @@
     {
       "date": "2026-12-04",
       "count": 2
+    },
+    {
+      "date": "2026-12-05",
+      "count": 1
+    },
+    {
+      "date": "2026-12-06",
+      "count": 1
     },
     {
       "date": "2026-12-07",
@@ -43,11 +43,11 @@
   "source_breakdown": [
     {
       "source": "Google Maps",
-      "count": 63
+      "count": 65
     },
     {
       "source": "Threads",
-      "count": 50
+      "count": 51
     },
     {
       "source": "Instagram",
@@ -103,9 +103,9 @@
     }
   ],
   "sentiment": {
-    "positive": 151,
+    "positive": 153,
     "neutral": 75,
-    "negative": 42,
+    "negative": 43,
     "mixed": 7
   },
   "all_records": [
@@ -3133,6 +3133,39 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback,香港,聖誕套餐,龍蝦尾,宮崎A5和牛"
+    },
+    {
+      "date": "2026-12-05",
+      "source": "Google Maps (荃灣廣場)",
+      "platform": "地圖",
+      "title": "荃灣顧客5星評價：我和幾位同事book了晚上吃飯，荃灣廣場分店Jason店員耐心介紹餐單。因為本人",
+      "summary": "荃灣分店 Google Maps 5星評論（姜姜，本星期）：我和幾位同事book了晚上吃飯，荃灣廣場分店Jason店員耐心介紹餐單。因為本人不吃牛肉。他慢慢推介有什麼食品。及特價飲品🥤風趣幽默講解，令我們這晚上。吃得非常開心，他的服務態度，值得加獎？",
+      "link": "https://www.google.com/maps/contrib/111160359462407572190/reviews",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, Google Maps, 荃灣, 荃灣廣場, 5星"
+    },
+    {
+      "date": "2026-12-06",
+      "source": "Google Maps (沙田新城市廣場三期)",
+      "platform": "地圖",
+      "title": "沙田顧客1星評價：啲牛好難食，啲包都好難食，食食下野有烏蠅😵‍💫有個短髮tb樣經理態度好差",
+      "summary": "沙田分店 Google Maps 1星評論（kwokyan cheng，本星期）：啲牛好難食，啲包都好難食，食食下野有烏蠅😵‍💫有個短髮tb樣經理態度好差",
+      "link": "https://www.google.com/maps/contrib/104169657286389722609/reviews",
+      "sentiment": "negative",
+      "sentiment_label": "負面",
+      "keywords": "Outback, Google Maps, 沙田, 沙田新城市廣場三期, 1星"
+    },
+    {
+      "date": "2026-06-29",
+      "source": "Threads (@hkplayguide)",
+      "platform": "社交媒體",
+      "title": "Threads 熱話：Outback 7 月 1 日限定黑糖麥包 HK$10（原價 $13）全線分店（本日補獲）",
+      "summary": "Threads 帖文（@hkplayguide，2026-06-29 21:15 發佈）：為慶祝香港特別行政區成立紀念日，Outback Steakhouse 推出 7 月 1 日一日限定優惠，招牌黑糖麥包（Bushman Bread）外賣裝每個只需 HK$10（原價 HK$13），全線分店同步發售、數量有限售完即止。",
+      "link": "https://www.threads.com/@hkplayguide/post/DaMj8eUE6ff",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 黑糖麥包, 香港, 優惠"
     }
   ],
   "media_records": [
@@ -6162,6 +6195,39 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback,香港,OpenRice,外賣自取,到會,早鳥"
+    },
+    {
+      "date": "2026-12-05",
+      "source": "Google Maps (荃灣廣場)",
+      "platform": "地圖",
+      "title": "荃灣顧客5星評價：我和幾位同事book了晚上吃飯，荃灣廣場分店Jason店員耐心介紹餐單。因為本人",
+      "summary": "荃灣分店 Google Maps 5星評論（姜姜，本星期）：我和幾位同事book了晚上吃飯，荃灣廣場分店Jason店員耐心介紹餐單。因為本人不吃牛肉。他慢慢推介有什麼食品。及特價飲品🥤風趣幽默講解，令我們這晚上。吃得非常開心，他的服務態度，值得加獎？",
+      "link": "https://www.google.com/maps/contrib/111160359462407572190/reviews",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, Google Maps, 荃灣, 荃灣廣場, 5星"
+    },
+    {
+      "date": "2026-12-06",
+      "source": "Google Maps (沙田新城市廣場三期)",
+      "platform": "地圖",
+      "title": "沙田顧客1星評價：啲牛好難食，啲包都好難食，食食下野有烏蠅😵‍💫有個短髮tb樣經理態度好差",
+      "summary": "沙田分店 Google Maps 1星評論（kwokyan cheng，本星期）：啲牛好難食，啲包都好難食，食食下野有烏蠅😵‍💫有個短髮tb樣經理態度好差",
+      "link": "https://www.google.com/maps/contrib/104169657286389722609/reviews",
+      "sentiment": "negative",
+      "sentiment_label": "負面",
+      "keywords": "Outback, Google Maps, 沙田, 沙田新城市廣場三期, 1星"
+    },
+    {
+      "date": "2026-06-29",
+      "source": "Threads (@hkplayguide)",
+      "platform": "社交媒體",
+      "title": "Threads 熱話：Outback 7 月 1 日限定黑糖麥包 HK$10（原價 $13）全線分店（本日補獲）",
+      "summary": "Threads 帖文（@hkplayguide，2026-06-29 21:15 發佈）：為慶祝香港特別行政區成立紀念日，Outback Steakhouse 推出 7 月 1 日一日限定優惠，招牌黑糖麥包（Bushman Bread）外賣裝每個只需 HK$10（原價 HK$13），全線分店同步發售、數量有限售完即止。",
+      "link": "https://www.threads.com/@hkplayguide/post/DaMj8eUE6ff",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 黑糖麥包, 香港, 優惠"
     }
   ],
   "store_ranking": [

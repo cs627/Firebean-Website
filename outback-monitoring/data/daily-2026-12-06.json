@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-06",
+  "items": [
+    {
+      "date": "2026-12-06",
+      "source": "Google Maps (沙田新城市廣場三期)",
+      "platform": "地圖",
+      "author": "kwokyan cheng",
+      "title": "沙田顧客1星評價：啲牛好難食，啲包都好難食，食食下野有烏蠅😵‍💫有個短髮tb樣經理態度好差",
+      "summary": "沙田分店 Google Maps 1星評論（kwokyan cheng，本星期）：啲牛好難食，啲包都好難食，食食下野有烏蠅😵‍💫有個短髮tb樣經理態度好差",
+      "link": "https://www.google.com/maps/contrib/104169657286389722609/reviews",
+      "sentiment": "negative",
+      "tags": ""
+    }
+  ],
+  "alerts": [
+    {
+      "title": "沙田顧客1星評價：啲牛好難食，啲包都好難食，食食下野有烏蠅😵‍💫有個短髮tb樣經理態度好差",
+      "summary": "沙田分店 Google Maps 1星評論（kwokyan cheng，本星期）：啲牛好難食，啲包都好難食，食食下野有烏蠅😵‍💫有個短髮tb樣經理態度好差",
+      "source": "Google Maps (沙田新城市廣場三期)",
+      "link": "https://www.google.com/maps/contrib/104169657286389722609/reviews",
+      "severity": "MEDIUM"
+    }
+  ],
+  "trends": "",
+  "recommendations": [],
+  "coverage": {
+    "target_sources": 46,
+    "checked_sources": 1,
+    "new_records": 1,
+    "limitations": []
+  }
+}

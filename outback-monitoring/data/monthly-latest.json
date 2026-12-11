@@ -2200,6 +2200,30 @@
       "summary": "香港文匯報（香港仔）2026-12-08 報道：套餐包是日餐湯及招牌黑糖麥包，前菜二選一（香煎吞拿魚沙律／燒法國鴨胸沙律），主菜四選一全部配鮮蒸龍蝦尾——燒加拿大黑毛豬扒 $488／位、燒澳洲羊架 $488／位、香煎爆谷挪威三文魚 $498／位、燒日本宮崎 A5 和牛西冷 $588／位；可加 $58 加購心太軟或西班牙油條，加 $48 起歎節日雞尾酒 Golden Noel／Cranberry Rose Fizz；供應期 2026-12-23 至 12-27，須經 Outback App 訂座。屬 12-07 官方 FB 套餐的媒體報道版本（本日補獲，非今日新發佈）。",
       "link": "https://www.wenweipo.com/a/202612/08/AP6b17c71ae4b028ec019744fa.html",
       "sentiment": "positive"
+    },
+    {
+      "date": "2026-12-05",
+      "source": "Google Maps (荃灣廣場)",
+      "title": "荃灣顧客5星評價：我和幾位同事book了晚上吃飯，荃灣廣場分店Jason店員耐心介紹餐單。因為本人",
+      "summary": "荃灣分店 Google Maps 5星評論（姜姜，本星期）：我和幾位同事book了晚上吃飯，荃灣廣場分店Jason店員耐心介紹餐單。因為本人不吃牛肉。他慢慢推介有什麼食品。及特價飲品🥤風趣幽默講解，令我們這晚上。吃得非常開心，他的服務態度，值得加獎？",
+      "link": "https://www.google.com/maps/contrib/111160359462407572190/reviews",
+      "sentiment": "positive"
+    },
+    {
+      "date": "2026-12-06",
+      "source": "Google Maps (沙田新城市廣場三期)",
+      "title": "沙田顧客1星評價：啲牛好難食，啲包都好難食，食食下野有烏蠅😵‍💫有個短髮tb樣經理態度好差",
+      "summary": "沙田分店 Google Maps 1星評論（kwokyan cheng，本星期）：啲牛好難食，啲包都好難食，食食下野有烏蠅😵‍💫有個短髮tb樣經理態度好差",
+      "link": "https://www.google.com/maps/contrib/104169657286389722609/reviews",
+      "sentiment": "negative"
+    },
+    {
+      "date": "2026-06-29",
+      "source": "Threads (@hkplayguide)",
+      "title": "Threads 熱話：Outback 7 月 1 日限定黑糖麥包 HK$10（原價 $13）全線分店（本日補獲）",
+      "summary": "Threads 帖文（@hkplayguide，2026-06-29 21:15 發佈）：為慶祝香港特別行政區成立紀念日，Outback Steakhouse 推出 7 月 1 日一日限定優惠，招牌黑糖麥包（Bushman Bread）外賣裝每個只需 HK$10（原價 HK$13），全線分店同步發售、數量有限售完即止。",
+      "link": "https://www.threads.com/@hkplayguide/post/DaMj8eUE6ff",
+      "sentiment": "positive"
     }
   ],
   "alerts": [],
@@ -2208,7 +2232,7 @@
   "coverage": {
     "target_sources": 46,
     "checked_sources": 0,
-    "new_records": 275,
+    "new_records": 278,
     "limitations": []
   }
 }

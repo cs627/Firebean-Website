@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-05",
+  "items": [
+    {
+      "date": "2026-12-05",
+      "source": "Google Maps (荃灣廣場)",
+      "platform": "地圖",
+      "author": "姜姜",
+      "title": "荃灣顧客5星評價：我和幾位同事book了晚上吃飯，荃灣廣場分店Jason店員耐心介紹餐單。因為本人",
+      "summary": "荃灣分店 Google Maps 5星評論（姜姜，本星期）：我和幾位同事book了晚上吃飯，荃灣廣場分店Jason店員耐心介紹餐單。因為本人不吃牛肉。他慢慢推介有什麼食品。及特價飲品🥤風趣幽默講解，令我們這晚上。吃得非常開心，他的服務態度，值得加獎？",
+      "link": "https://www.google.com/maps/contrib/111160359462407572190/reviews",
+      "sentiment": "positive",
+      "tags": ""
+    }
+  ],
+  "alerts": [],
+  "trends": "",
+  "recommendations": [],
+  "coverage": {
+    "target_sources": 46,
+    "checked_sources": 1,
+    "new_records": 1,
+    "limitations": []
+  }
+}
