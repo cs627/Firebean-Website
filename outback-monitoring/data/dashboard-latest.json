@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-11T17:05:13.403181+00:00",
+  "generatedAt": "2026-12-12T17:03:15.482461+00:00",
   "run": {
-    "runDate": "2026-12-12",
+    "runDate": "2026-12-13",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-12"
+      "to": "2026-12-13"
     },
     "alerts": [
       {
@@ -27,10 +27,10 @@
     ]
   },
   "counts": {
-    "total": 278,
-    "media": 83,
-    "social": 195,
-    "maps": 65,
+    "total": 280,
+    "media": 84,
+    "social": 196,
+    "maps": 66,
     "stores": 10
   },
   "mentions": [
@@ -3091,6 +3091,28 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback, 黑糖麥包, 香港, 優惠"
+    },
+    {
+      "date": "2026-12-07",
+      "source": "Google Maps (旺角MOKO)",
+      "platform": "地圖",
+      "title": "旺角顧客4星評價：Outback Steakhouse 滿腹大滿足！經典牛扒與惹味小食的完美配搭🥩",
+      "summary": "旺角分店 Google Maps 4星評論（Hungry Belly，本星期）：Outback Steakhouse 滿腹大滿足！經典牛扒與惹味小食的完美配搭🥩  🍴講起想大口食肉同朋友聚餐，Outback Steakhouse 絕對係唔少人嘅首選。今次同朋友嚟到，叫咗幾款經典美食，由小食到主菜都充滿驚喜，份量十足，絕對係大滿足嘅一餐！  🍄‍🟫酥炸蘑菇 (Fried Mushrooms) 先嚟一碟金黃酥脆嘅炸蘑菇打開胃口！從相片可見，外層炸粉薄脆香口，咬落去裡面嘅蘑菇依然保持多汁鮮嫩，完全唔會乾爭爭。點埋旁邊帶有微酸嘅特製沙律醬（Ranch Dressing），剛好中和咗油膩感，令人忍唔住一粒接一粒。  🥞烤雞肉芝士煎餅 (Chicken Quesadilla) 呢款芝士烤餅真係邪惡又惹味！薄餅皮烘得微焦香脆，裡面夾滿咗豐富嘅溶化芝士同嫩滑雞肉。配埋旁邊炸得金黃酥脆嘅粗身薯條，點埋酸酸甜甜嘅特製醬汁同車厘茄，口感層次豐富…",
+      "link": "https://www.google.com/maps/contrib/110634495324108948686/reviews",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, Google Maps, 旺角, 旺角MOKO, 4星"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "MiraCoup（著數平台）",
+      "platform": "新聞媒體",
+      "title": "Outback 尊尚會員 App「感謝折」75 折券第三期（12/01–12/15）：MiraCoup 收錄並標示官方來源已核實（本日補獲）",
+      "summary": "MiraCoup 優惠頁於 2026-12-03 核實：尊尚會員登入 Outback HK App 解鎖第三期電子 75 折券，適用 12 月 1 至 15 日（含 15 日），頁面同時列出銅鑼灣廣場一期店地址及電話。",
+      "link": "https://miracoup.com/deals/outback-prestige-december-25-percent-2026",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback, 尊尚會員, 感謝折, 75折, 電子優惠券"
     }
   ],
   "stores": [
@@ -4619,6 +4641,18 @@
       "link": "https://www.lavache.com.hk/",
       "branchCount": "香港 5 間（蘇豪／尖沙咀／金鐘太古廣場／山頂凌霄閣／中環交易廣場）＋新加坡 1 間",
       "expansion": "無新店；以節日限定活動（除夕倒數派對）拉高單店營業額"
+    },
+    {
+      "date": "2026-12-05",
+      "competitor": "180° Modern Fire Grill（中環雲咸街）",
+      "type": "新菜/菜單",
+      "title": "180° 官方 FB 12-05 預告節慶菜式：炭燒龍蝦尾配 fregola 意大利飯、龍蝦 bisque 及青檸葉，表明「full festive menu」即將公布",
+      "summary": "180° Modern Fire Grill 官方 Facebook 於 2026-12-05 發帖介紹節慶限定前奏菜式（炭燒龍蝦尾、fregola 意大利飯、濃郁 bisque、少許青檸葉），並預告完整節慶菜單即將推出；帖文定位中環雲咸街店。",
+      "sentiment": "中性",
+      "source": "Facebook 官方專頁",
+      "link": "https://www.facebook.com/p/180%C2%BA-Modern-Fire-Grill-61594328339162",
+      "branchCount": "1",
+      "expansion": "中環雲咸街單店（2026-09 開業），未見擴張或新分店消息"
     }
   ],
   "trend": [
@@ -5051,6 +5085,10 @@
       "count": 5
     },
     {
+      "date": "2026-12-03",
+      "count": 1
+    },
+    {
       "date": "2026-12-04",
       "count": 2
     },
@@ -5064,7 +5102,7 @@
     },
     {
       "date": "2026-12-07",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-12-08",

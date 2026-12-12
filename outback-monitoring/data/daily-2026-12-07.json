@@ -11,6 +11,17 @@
       "link": "https://www.facebook.com/outbacksteakhousehk/posts/1624629446368928",
       "sentiment": "positive",
       "tags": ""
+    },
+    {
+      "date": "2026-12-07",
+      "source": "Google Maps (旺角MOKO)",
+      "platform": "地圖",
+      "author": "Hungry Belly",
+      "title": "旺角顧客4星評價：Outback Steakhouse 滿腹大滿足！經典牛扒與惹味小食的完美配搭🥩",
+      "summary": "旺角分店 Google Maps 4星評論（Hungry Belly，本星期）：Outback Steakhouse 滿腹大滿足！經典牛扒與惹味小食的完美配搭🥩  🍴講起想大口食肉同朋友聚餐，Outback Steakhouse 絕對係唔少人嘅首選。今次同朋友嚟到，叫咗幾款經典美食，由小食到主菜都充滿驚喜，份量十足，絕對係大滿足嘅一餐！  🍄‍🟫酥炸蘑菇 (Fried Mushrooms) 先嚟一碟金黃酥脆嘅炸蘑菇打開胃口！從相片可見，外層炸粉薄脆香口，咬落去裡面嘅蘑菇依然保持多汁鮮嫩，完全唔會乾爭爭。點埋旁邊帶有微酸嘅特製沙律醬（Ranch Dressing），剛好中和咗油膩感，令人忍唔住一粒接一粒。  🥞烤雞肉芝士煎餅 (Chicken Quesadilla) 呢款芝士烤餅真係邪惡又惹味！薄餅皮烘得微焦香脆，裡面夾滿咗豐富嘅溶化芝士同嫩滑雞肉。配埋旁邊炸得金黃酥脆嘅粗身薯條，點埋酸酸甜甜嘅特製醬汁同車厘茄，口感層次豐富…",
+      "link": "https://www.google.com/maps/contrib/110634495324108948686/reviews",
+      "sentiment": "positive",
+      "tags": ""
     }
   ],
   "alerts": [],
@@ -18,8 +29,8 @@
   "recommendations": [],
   "coverage": {
     "target_sources": 46,
-    "checked_sources": 1,
-    "new_records": 1,
+    "checked_sources": 2,
+    "new_records": 2,
     "limitations": []
   }
 }

@@ -1,19 +1,19 @@
 {
   "meta": {
-    "last_updated": "2026-12-12T01:05:01+08:00",
-    "total_records": 278,
+    "last_updated": "2026-12-13T01:03:09+08:00",
+    "total_records": 280,
     "daily_avg": 2.5,
     "date_range": "2025-06-09 → 2026-12-10",
-    "sources_checked": 31,
-    "new_verified": 6,
-    "coverage_ratio": "31/46",
+    "sources_checked": 32,
+    "new_verified": 7,
+    "coverage_ratio": "32/46",
     "negative_alerts": 43,
     "positive_pct": 55
   },
   "trend": [
     {
-      "date": "2026-12-02",
-      "count": 5
+      "date": "2026-12-03",
+      "count": 1
     },
     {
       "date": "2026-12-04",
@@ -29,7 +29,7 @@
     },
     {
       "date": "2026-12-07",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-12-08",
@@ -43,7 +43,7 @@
   "source_breakdown": [
     {
       "source": "Google Maps",
-      "count": 65
+      "count": 66
     },
     {
       "source": "Threads",
@@ -103,8 +103,8 @@
     }
   ],
   "sentiment": {
-    "positive": 153,
-    "neutral": 75,
+    "positive": 154,
+    "neutral": 76,
     "negative": 43,
     "mixed": 7
   },
@@ -3166,6 +3166,28 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback, 黑糖麥包, 香港, 優惠"
+    },
+    {
+      "date": "2026-12-07",
+      "source": "Google Maps (旺角MOKO)",
+      "platform": "地圖",
+      "title": "旺角顧客4星評價：Outback Steakhouse 滿腹大滿足！經典牛扒與惹味小食的完美配搭🥩",
+      "summary": "旺角分店 Google Maps 4星評論（Hungry Belly，本星期）：Outback Steakhouse 滿腹大滿足！經典牛扒與惹味小食的完美配搭🥩  🍴講起想大口食肉同朋友聚餐，Outback Steakhouse 絕對係唔少人嘅首選。今次同朋友嚟到，叫咗幾款經典美食，由小食到主菜都充滿驚喜，份量十足，絕對係大滿足嘅一餐！  🍄‍🟫酥炸蘑菇 (Fried Mushrooms) 先嚟一碟金黃酥脆嘅炸蘑菇打開胃口！從相片可見，外層炸粉薄脆香口，咬落去裡面嘅蘑菇依然保持多汁鮮嫩，完全唔會乾爭爭。點埋旁邊帶有微酸嘅特製沙律醬（Ranch Dressing），剛好中和咗油膩感，令人忍唔住一粒接一粒。  🥞烤雞肉芝士煎餅 (Chicken Quesadilla) 呢款芝士烤餅真係邪惡又惹味！薄餅皮烘得微焦香脆，裡面夾滿咗豐富嘅溶化芝士同嫩滑雞肉。配埋旁邊炸得金黃酥脆嘅粗身薯條，點埋酸酸甜甜嘅特製醬汁同車厘茄，口感層次豐富…",
+      "link": "https://www.google.com/maps/contrib/110634495324108948686/reviews",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, Google Maps, 旺角, 旺角MOKO, 4星"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "MiraCoup（著數平台）",
+      "platform": "新聞媒體",
+      "title": "Outback 尊尚會員 App「感謝折」75 折券第三期（12/01–12/15）：MiraCoup 收錄並標示官方來源已核實（本日補獲）",
+      "summary": "MiraCoup 優惠頁於 2026-12-03 核實：尊尚會員登入 Outback HK App 解鎖第三期電子 75 折券，適用 12 月 1 至 15 日（含 15 日），頁面同時列出銅鑼灣廣場一期店地址及電話。",
+      "link": "https://miracoup.com/deals/outback-prestige-december-25-percent-2026",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback, 尊尚會員, 感謝折, 75折, 電子優惠券"
     }
   ],
   "media_records": [
@@ -4081,6 +4103,17 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback,香港,聖誕套餐,龍蝦尾,宮崎A5和牛"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "MiraCoup（著數平台）",
+      "platform": "新聞媒體",
+      "title": "Outback 尊尚會員 App「感謝折」75 折券第三期（12/01–12/15）：MiraCoup 收錄並標示官方來源已核實（本日補獲）",
+      "summary": "MiraCoup 優惠頁於 2026-12-03 核實：尊尚會員登入 Outback HK App 解鎖第三期電子 75 折券，適用 12 月 1 至 15 日（含 15 日），頁面同時列出銅鑼灣廣場一期店地址及電話。",
+      "link": "https://miracoup.com/deals/outback-prestige-december-25-percent-2026",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback, 尊尚會員, 感謝折, 75折, 電子優惠券"
     }
   ],
   "social_records": [
@@ -6228,6 +6261,17 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback, 黑糖麥包, 香港, 優惠"
+    },
+    {
+      "date": "2026-12-07",
+      "source": "Google Maps (旺角MOKO)",
+      "platform": "地圖",
+      "title": "旺角顧客4星評價：Outback Steakhouse 滿腹大滿足！經典牛扒與惹味小食的完美配搭🥩",
+      "summary": "旺角分店 Google Maps 4星評論（Hungry Belly，本星期）：Outback Steakhouse 滿腹大滿足！經典牛扒與惹味小食的完美配搭🥩  🍴講起想大口食肉同朋友聚餐，Outback Steakhouse 絕對係唔少人嘅首選。今次同朋友嚟到，叫咗幾款經典美食，由小食到主菜都充滿驚喜，份量十足，絕對係大滿足嘅一餐！  🍄‍🟫酥炸蘑菇 (Fried Mushrooms) 先嚟一碟金黃酥脆嘅炸蘑菇打開胃口！從相片可見，外層炸粉薄脆香口，咬落去裡面嘅蘑菇依然保持多汁鮮嫩，完全唔會乾爭爭。點埋旁邊帶有微酸嘅特製沙律醬（Ranch Dressing），剛好中和咗油膩感，令人忍唔住一粒接一粒。  🥞烤雞肉芝士煎餅 (Chicken Quesadilla) 呢款芝士烤餅真係邪惡又惹味！薄餅皮烘得微焦香脆，裡面夾滿咗豐富嘅溶化芝士同嫩滑雞肉。配埋旁邊炸得金黃酥脆嘅粗身薯條，點埋酸酸甜甜嘅特製醬汁同車厘茄，口感層次豐富…",
+      "link": "https://www.google.com/maps/contrib/110634495324108948686/reviews",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, Google Maps, 旺角, 旺角MOKO, 4星"
     }
   ],
   "store_ranking": [
