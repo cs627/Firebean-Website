@@ -2240,6 +2240,14 @@
       "summary": "MiraCoup 優惠頁於 2026-12-03 核實：尊尚會員登入 Outback HK App 解鎖第三期電子 75 折券，適用 12 月 1 至 15 日（含 15 日），頁面同時列出銅鑼灣廣場一期店地址及電話。",
       "link": "https://miracoup.com/deals/outback-prestige-december-25-percent-2026",
       "sentiment": "neutral"
+    },
+    {
+      "date": "2026-12-11",
+      "source": "Facebook (官方)",
+      "title": "官方 FB「美食到會套餐 限時『盛』誕優惠」：12/31 前訂任何到會套餐送 $100 堂食券、優惠碼 OB1226 享 88 折、滿 $3,000 免運、指定飲料送 Coca-Cola 派對影相道具",
+      "summary": "Outback 官方 FB 於 2026-12-11 11:12 發帖推聖誕到會：輕食／海鮮／麵類任選；12 月 31 日前訂購任何到會套餐可享四項優惠——(1) $100 堂食實體優惠券、(2) 輸入優惠碼 OB1226 全單 88 折、(3) 滿 HK$3,000 免運、(4) 揀選指定飲料送 Coca-Cola 派對影相道具套裝；每份食物以保溫袋盛載保持熱度，下單連結 outback.com.hk/catering。帖文當時 2 個反應、5 則留言。",
+      "link": "https://www.facebook.com/outbacksteakhousehk",
+      "sentiment": "positive"
     }
   ],
   "alerts": [],
@@ -2248,7 +2256,7 @@
   "coverage": {
     "target_sources": 46,
     "checked_sources": 0,
-    "new_records": 280,
+    "new_records": 281,
     "limitations": []
   }
 }

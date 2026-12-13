@@ -1,20 +1,16 @@
 {
   "meta": {
-    "last_updated": "2026-12-13T01:03:09+08:00",
-    "total_records": 280,
-    "daily_avg": 2.5,
-    "date_range": "2025-06-09 → 2026-12-10",
+    "last_updated": "2026-12-14T01:25:00+08:00",
+    "total_records": 281,
+    "daily_avg": 2.4,
+    "date_range": "2025-06-09 → 2026-12-11",
     "sources_checked": 32,
-    "new_verified": 7,
+    "new_verified": 6,
     "coverage_ratio": "32/46",
     "negative_alerts": 43,
     "positive_pct": 55
   },
   "trend": [
-    {
-      "date": "2026-12-03",
-      "count": 1
-    },
     {
       "date": "2026-12-04",
       "count": 2
@@ -38,6 +34,10 @@
     {
       "date": "2026-12-10",
       "count": 1
+    },
+    {
+      "date": "2026-12-11",
+      "count": 1
     }
   ],
   "source_breakdown": [
@@ -59,7 +59,7 @@
     },
     {
       "source": "Facebook",
-      "count": 24
+      "count": 25
     },
     {
       "source": "Outback 官方網站",
@@ -103,7 +103,7 @@
     }
   ],
   "sentiment": {
-    "positive": 154,
+    "positive": 155,
     "neutral": 76,
     "negative": 43,
     "mixed": 7
@@ -3188,6 +3188,17 @@
       "sentiment": "neutral",
       "sentiment_label": "中性",
       "keywords": "Outback, 尊尚會員, 感謝折, 75折, 電子優惠券"
+    },
+    {
+      "date": "2026-12-11",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "官方 FB「美食到會套餐 限時『盛』誕優惠」：12/31 前訂任何到會套餐送 $100 堂食券、優惠碼 OB1226 享 88 折、滿 $3,000 免運、指定飲料送 Coca-Cola 派對影相道具",
+      "summary": "Outback 官方 FB 於 2026-12-11 11:12 發帖推聖誕到會：輕食／海鮮／麵類任選；12 月 31 日前訂購任何到會套餐可享四項優惠——(1) $100 堂食實體優惠券、(2) 輸入優惠碼 OB1226 全單 88 折、(3) 滿 HK$3,000 免運、(4) 揀選指定飲料送 Coca-Cola 派對影相道具套裝；每份食物以保溫袋盛載保持熱度，下單連結 outback.com.hk/catering。帖文當時 2 個反應、5 則留言。",
+      "link": "https://www.facebook.com/outbacksteakhousehk",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback,香港,到會,聖誕,Catering,優惠碼 OB1226,免運,Coca-Cola"
     }
   ],
   "media_records": [
@@ -6272,6 +6283,17 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback, Google Maps, 旺角, 旺角MOKO, 4星"
+    },
+    {
+      "date": "2026-12-11",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "官方 FB「美食到會套餐 限時『盛』誕優惠」：12/31 前訂任何到會套餐送 $100 堂食券、優惠碼 OB1226 享 88 折、滿 $3,000 免運、指定飲料送 Coca-Cola 派對影相道具",
+      "summary": "Outback 官方 FB 於 2026-12-11 11:12 發帖推聖誕到會：輕食／海鮮／麵類任選；12 月 31 日前訂購任何到會套餐可享四項優惠——(1) $100 堂食實體優惠券、(2) 輸入優惠碼 OB1226 全單 88 折、(3) 滿 HK$3,000 免運、(4) 揀選指定飲料送 Coca-Cola 派對影相道具套裝；每份食物以保溫袋盛載保持熱度，下單連結 outback.com.hk/catering。帖文當時 2 個反應、5 則留言。",
+      "link": "https://www.facebook.com/outbacksteakhousehk",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback,香港,到會,聖誕,Catering,優惠碼 OB1226,免運,Coca-Cola"
     }
   ],
   "store_ranking": [

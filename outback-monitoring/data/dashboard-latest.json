@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-12T17:03:15.482461+00:00",
+  "generatedAt": "2026-12-13T17:04:56.472883+00:00",
   "run": {
-    "runDate": "2026-12-13",
+    "runDate": "2026-12-14",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-13"
+      "to": "2026-12-14"
     },
     "alerts": [
       {
@@ -27,9 +27,9 @@
     ]
   },
   "counts": {
-    "total": 280,
+    "total": 281,
     "media": 84,
-    "social": 196,
+    "social": 197,
     "maps": 66,
     "stores": 10
   },
@@ -3113,6 +3113,17 @@
       "sentiment": "neutral",
       "sentiment_label": "中性",
       "keywords": "Outback, 尊尚會員, 感謝折, 75折, 電子優惠券"
+    },
+    {
+      "date": "2026-12-11",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "官方 FB「美食到會套餐 限時『盛』誕優惠」：12/31 前訂任何到會套餐送 $100 堂食券、優惠碼 OB1226 享 88 折、滿 $3,000 免運、指定飲料送 Coca-Cola 派對影相道具",
+      "summary": "Outback 官方 FB 於 2026-12-11 11:12 發帖推聖誕到會：輕食／海鮮／麵類任選；12 月 31 日前訂購任何到會套餐可享四項優惠——(1) $100 堂食實體優惠券、(2) 輸入優惠碼 OB1226 全單 88 折、(3) 滿 HK$3,000 免運、(4) 揀選指定飲料送 Coca-Cola 派對影相道具套裝；每份食物以保溫袋盛載保持熱度，下單連結 outback.com.hk/catering。帖文當時 2 個反應、5 則留言。",
+      "link": "https://www.facebook.com/outbacksteakhousehk",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback,香港,到會,聖誕,Catering,優惠碼 OB1226,免運,Coca-Cola"
     }
   ],
   "stores": [
@@ -4653,6 +4664,30 @@
       "link": "https://www.facebook.com/p/180%C2%BA-Modern-Fire-Grill-61594328339162",
       "branchCount": "1",
       "expansion": "中環雲咸街單店（2026-09 開業），未見擴張或新分店消息"
+    },
+    {
+      "date": "2026-12-13",
+      "competitor": "名寶石餐廳（Tiffany Restaurant，太子花墟）",
+      "type": "結業/市場變化",
+      "title": "太子 36 年老牌港式扒房「名寶石餐廳」宣布 2027-03-31 光榮結業（2026-12-12 公布）",
+      "summary": "星島頭條 2026-12-13 02:42 報道並附現場「榮休結業通知」：名寶石餐廳前身「紅寶石」於上世紀 50 年代先後在中環、銅鑼灣、尖沙咀開業，現存太子花墟店 1991 年開業、屹立 36 年；店方稱「歲月催人，隨著並肩工作的資深員工陸續步入退休階段」，營業至 2027 年 3 月 31 日。餐廳主打扒類及海鮮套餐，焗蟹蓋飯、砵酒牛尾為招牌；消息在 Threads 引發熱議，網民懷念忌廉湯、啫喱、薄荷朱古力奶昔（帖文形容其為「懷舊扒房 Top one」），亦有留言批評近年水準下滑。對 Outback 的意義：港式懷舊扒房再少一間，太子／旺角一帶「鋸扒」客源有機會流向附近商場連鎖（Outback 旺角 MOKO 店直接受惠）；同時顯示老字號面對「員工老化＋成本」雙重壓力，中檔連鎖扒房須以體驗與服務補位。",
+      "sentiment": "中性",
+      "source": "星島頭條",
+      "link": "https://www.stheadline.com/food/3647398/%E5%A4%AA%E5%AD%9036%E5%B9%B4%E8%80%81%E7%89%8C%E8%A5%BF%E9%A4%90%E5%90%8D%E5%AF%B6%E7%9F%B3%E9%A4%90%E5%BB%B3%E5%AE%A3%E5%B8%83%E6%98%8E%E5%B9%B43%E6%9C%88%E7%B5%90%E6%A5%AD-%E5%91%8A%E7%A4%BA%E7%A8%B1%E8%B3%87%E6%B7%B1%E5%93%A1%E5%B7%A5%E6%A6%AE%E4%BC%91-%E7%B6%B2%E6%B0%91%E4%B8%8D%E6%8D%A8%E7%94%B1%E7%B4%85%E5%AF%B6%E7%9F%B3%E9%A3%9F%E8%B6%B3%E4%BA%94%E5%8D%81%E5%B9%BE%E5%B9%B4",
+      "branchCount": "1 間（太子花墟，最後分店）",
+      "expansion": "全線結業：2027-03-31 最後營業日（本日新捕獲，Threads／HK01／myTV 同步報道）"
+    },
+    {
+      "date": "2026-12-14",
+      "competitor": "Flat Iron Steak",
+      "type": "新店/擴張",
+      "title": "Flat Iron 官網分店列表新增九龍塘又一城店：香港現為 8 間（Festival Walk L1-33 舖）",
+      "summary": "2026-12-14 以 headless Chromium 渲染 flatironhk.com「Our Locations」：尖沙咀朗廷酒店、中環 IFC 4010 舖、銅鑼灣 Fashion Walk 66-72 號、灣仔莊士敦道 14-16 號、中環荷李活道 30 號 SoHo、上環蘇杭街 69 號、鰂魚涌糖廠街 33 號，以及新增的九龍塘又一城 L1-33 舖（電話 6804 3854，一至四 11:30-22:00）共 8 間香港分店，另有澳門新濠影匯 1 間。Sheet 於 2026-11-09 記錄為香港 7 間，今次首次出現又一城店。對 Outback 的意義：Flat Iron 由港島及尖沙咀延伸至九龍塘又一城，同一商場已有 Dan Ryan's 及金龍，形成「三扒房同場」夾擊，搶東鐵沿線家庭客；Outback 雖無又一城店，但沙田新城市廣場三期店同屬東鐵走廊，周末家庭客源或受分薄。",
+      "sentiment": "中性",
+      "source": "官方網站（headless 瀏覽器渲染，2026-12-14 抓取）",
+      "link": "https://flatironhk.com/flat-iron-steak",
+      "branchCount": "8 間（香港）＋澳門 1 間",
+      "expansion": "新增 1 間：九龍塘又一城 L1-33（11-09 記錄 7 間 → 現 8 間）；官網未標開幕日期"
     }
   ],
   "trend": [
@@ -5110,6 +5145,10 @@
     },
     {
       "date": "2026-12-10",
+      "count": 1
+    },
+    {
+      "date": "2026-12-11",
       "count": 1
     }
   ],
