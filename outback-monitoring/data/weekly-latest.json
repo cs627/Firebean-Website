@@ -1,22 +1,6 @@
 {
-  "week": "2026-12-04 ~ 2026-12-11",
+  "week": "2026-12-05 ~ 2026-12-14",
   "items": [
-    {
-      "date": "2026-12-04",
-      "source": "Jetso Today（著數媒體）",
-      "title": "Outback 12月生日優惠：Jetso Today 12-04 報道　開 App 即領 $88 電子券及外賣到會套餐 8 折券",
-      "summary": "Jetso Today 於 2026-12-04 刊出專文，指 12 月生日會員只需打開 Outback App 即領取 $88 電子優惠券及外賣到會套餐 8 折券，適用於堂食慶生及聖誕派對到會；屬官方生日禮遇的著數媒體轉載，文中未列新條款。",
-      "link": "https://www.jetsotoday.com/outback-steakhouse-bday-20261231/",
-      "sentiment": "neutral"
-    },
-    {
-      "date": "2026-12-04",
-      "source": "Facebook (官方)",
-      "title": "【Outback總廚系列】官方 FB 逐道「開箱」四款新菜：鴨胸悉尼沙律、Cajun 蝦雞意粉、烤美國牛肋條、爆谷挪威三文魚",
-      "summary": "官方帖文（Posted 2026-12-04 10:10 UTC）：由 Outback 研發副總裁暨行政總廚 Chef Efrem Cutler 以 Emoji 逐道介紹四款新菜——燒法國鴨胸悉尼沙律（法國鴨胸＋無花果＋火箭菜，香檳蘋果醋汁）、新奧爾良風味鮮蝦雞肉意粉（鮮蝦、雞肉、煙燻香腸、燈籠椒配香辣巴馬臣忌廉汁）、烤美國牛肋條、香煎爆谷挪威三文魚（牛油爆谷脆皮＋羅勒青醬＋法式牛油汁）。帖文為中英雙語，屬 INSIDE OUTBACK 品牌企劃內容延伸。",
-      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid02GPN8bjzNNmCNvUthrp1uSdDc76dSY2u9gByEJaMfpMfGoSwAs3ExDXaTye77jvJzl",
-      "sentiment": "positive"
-    },
     {
       "date": "2026-12-05",
       "source": "Google Maps (荃灣廣場)",
@@ -96,6 +80,14 @@
       "summary": "Outback 官方 FB 於 2026-12-11 11:12 發帖推聖誕到會：輕食／海鮮／麵類任選；12 月 31 日前訂購任何到會套餐可享四項優惠——(1) $100 堂食實體優惠券、(2) 輸入優惠碼 OB1226 全單 88 折、(3) 滿 HK$3,000 免運、(4) 揀選指定飲料送 Coca-Cola 派對影相道具套裝；每份食物以保溫袋盛載保持熱度，下單連結 outback.com.hk/catering。帖文當時 2 個反應、5 則留言。",
       "link": "https://www.facebook.com/outbacksteakhousehk",
       "sentiment": "positive"
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Facebook (官方)",
+      "title": "FB 粉絲留言（William Pang）：聖誕到 Outback 銅鑼灣店用餐，讚聖誕音樂氣氛、節日菜單豐富、菜式夠熱",
+      "summary": "留言原文：「Visit OutBack Causeway Bay branch tonight with my Malasia friends. Christmas music created a wonderful atmosphere, and the festive menu was extensive. Even though it's still sweltering but dishes were hot enough.」留言者為該專頁 Top fan，出現在 2026-12-11 11:12「美食到會套餐 限時『盛』誕優惠」帖文之下，Facebook 顯示時間為「1d」（同一頁以「3d」對應 12-11，故推算 2026-12-14），當時 2 個讚。內容屬顧客個人用餐體驗陳述，未經獨立核實；語氣正面，反映銅鑼灣店聖誕佈置與期間限定套餐在節日期間獲顧客主動公開稱讚。",
+      "link": "https://www.facebook.com/outbacksteakhousehk",
+      "sentiment": "positive"
     }
   ],
   "alerts": [],
@@ -104,7 +96,7 @@
   "coverage": {
     "target_sources": 46,
     "checked_sources": 0,
-    "new_records": 12,
+    "new_records": 11,
     "limitations": []
   }
 }

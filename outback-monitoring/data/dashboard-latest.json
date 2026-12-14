@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-13T17:04:56.472883+00:00",
+  "generatedAt": "2026-12-14T17:03:40.182993+00:00",
   "run": {
-    "runDate": "2026-12-14",
+    "runDate": "2026-12-15",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-14"
+      "to": "2026-12-15"
     },
     "alerts": [
       {
@@ -27,9 +27,9 @@
     ]
   },
   "counts": {
-    "total": 281,
+    "total": 282,
     "media": 84,
-    "social": 197,
+    "social": 198,
     "maps": 66,
     "stores": 10
   },
@@ -3124,6 +3124,17 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback,香港,到會,聖誕,Catering,優惠碼 OB1226,免運,Coca-Cola"
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "FB 粉絲留言（William Pang）：聖誕到 Outback 銅鑼灣店用餐，讚聖誕音樂氣氛、節日菜單豐富、菜式夠熱",
+      "summary": "留言原文：「Visit OutBack Causeway Bay branch tonight with my Malasia friends. Christmas music created a wonderful atmosphere, and the festive menu was extensive. Even though it's still sweltering but dishes were hot enough.」留言者為該專頁 Top fan，出現在 2026-12-11 11:12「美食到會套餐 限時『盛』誕優惠」帖文之下，Facebook 顯示時間為「1d」（同一頁以「3d」對應 12-11，故推算 2026-12-14），當時 2 個讚。內容屬顧客個人用餐體驗陳述，未經獨立核實；語氣正面，反映銅鑼灣店聖誕佈置與期間限定套餐在節日期間獲顧客主動公開稱讚。",
+      "link": "https://www.facebook.com/outbacksteakhousehk",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback,香港,銅鑼灣,聖誕,節日菜單,顧客留言"
     }
   ],
   "stores": [
@@ -4688,6 +4699,18 @@
       "link": "https://flatironhk.com/flat-iron-steak",
       "branchCount": "8 間（香港）＋澳門 1 間",
       "expansion": "新增 1 間：九龍塘又一城 L1-33（11-09 記錄 7 間 → 現 8 間）；官網未標開幕日期"
+    },
+    {
+      "date": "2026-12-04",
+      "competitor": "Flat Iron Steak",
+      "type": "新店/擴張",
+      "title": "Flat Iron Steak 又一城店 2026-12-06 開幕：Hidden Gem 旗下第 9 間 Flat Iron Steak、設 120 座、推雙人下午茶 HK$198",
+      "summary": "U4get（香港生活媒體）2026-12-04 16:29 帖文核實：Flat Iron Steak 又一城店 12 月 6 日（星期日）開幕，落戶九龍塘又一城 1 樓 L1-33 號舖，設 120 個座位，為 Hidden Gem Restaurants 旗下第 9 間 Flat Iron Steak 分店、九龍區第 3 個據點，並推二人下午茶 HK$198。同日以 headless Chromium 渲染 flatironhk.com「Our Locations」亦已列出 Festival Walk 分店（電話 6804 3854；一至四 11:30-22:00、五 11:30-23:00、六 11:00-23:00、日 11:00-22:00），香港現為 8 間＋澳門（新濠影匯）1 間，與 U4get「第 9 間」的算法一致（含澳門）。對 Outback 的意義：九龍塘又一城已有 Dan Ryan's 同場，Flat Iron 加入後該商場形成兩間扒房夾擊，直接搶東鐵走廊（九龍塘—沙田）家庭客；Outback 沙田新城市廣場三期店同屬該走廊，周末家庭聚餐客源或被分薄，且 Flat Iron 以 $198 雙人下午茶打非晚市時段，屬 Outback 較弱的下午空白時段。",
+      "sentiment": "中性",
+      "source": "U4get（香港生活媒體，Facebook 帖文）",
+      "link": "https://www.facebook.com/u4gethk/posts/flat-iron-steak-%E5%8F%88%E4%B8%80%E5%9F%8E%E5%BA%97%E7%99%BB%E5%A0%B4%E7%AC%AC%E4%B9%9D%E9%96%93%E5%88%86%E5%BA%97-120-%E5%BA%A7-%E4%BA%8C%E4%BA%BA%E4%B8%8B%E5%8D%88%E8%8C%B6-hk-198-flat-iron-steak-%E5%8F%88%E4%B8%80%E5%9F%8E%E5%BA%97-12-%E6%9C%88-6-%E6%97%A5%E9%96%8B%E5%B9%95%E7%AC%AC%E4%B9%9D/1781680133962733",
+      "branchCount": "香港 8 間＋澳門 1 間（集團計 9 間 Flat Iron Steak）",
+      "expansion": "新增 1 間：九龍塘又一城 L1-33（12-06 開幕、120 座、九龍區第 3 個據點）；12-14 官網記錄為香港 8 間，兩者一致（U4get 第 9 間含澳門）"
     }
   ],
   "trend": [
@@ -5149,6 +5172,10 @@
     },
     {
       "date": "2026-12-11",
+      "count": 1
+    },
+    {
+      "date": "2026-12-14",
       "count": 1
     }
   ],
