@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-16",
+  "items": [
+    {
+      "date": "2026-12-16",
+      "source": "OpenRice",
+      "platform": "OpenRice",
+      "author": "OpenRice 平台",
+      "title": "OpenRice 平台優惠：Outback 多間分店掛「指定食品 64 折 + 1% 回贈」",
+      "summary": "OpenRice 餐廳搜尋頁顯示 Outback 銅鑼灣廣場一期、沙田新城市廣場三期、奧海城二期、元朗形點、將軍澳中心、中環娛樂行、荃灣廣場、大埔超級城等分店均掛「指定食品 64 折 + 1% $回贈」訂座優惠標籤；東薈城名店倉分店只見「1% $回贈」。平台頁未列優惠生效日期，屬現行長期標籤，非限期活動。",
+      "link": "https://www.openrice.com/zh/hongkong/restaurants?what=outback",
+      "sentiment": "neutral",
+      "tags": ""
+    }
+  ],
+  "alerts": [],
+  "trends": "",
+  "recommendations": [],
+  "coverage": {
+    "target_sources": 46,
+    "checked_sources": 1,
+    "new_records": 1,
+    "limitations": []
+  }
+}

@@ -1,22 +1,6 @@
 {
-  "week": "2026-12-05 ~ 2026-12-14",
+  "week": "2026-12-07 ~ 2026-12-16",
   "items": [
-    {
-      "date": "2026-12-05",
-      "source": "Google Maps (荃灣廣場)",
-      "title": "荃灣顧客5星評價：我和幾位同事book了晚上吃飯，荃灣廣場分店Jason店員耐心介紹餐單。因為本人",
-      "summary": "荃灣分店 Google Maps 5星評論（姜姜，本星期）：我和幾位同事book了晚上吃飯，荃灣廣場分店Jason店員耐心介紹餐單。因為本人不吃牛肉。他慢慢推介有什麼食品。及特價飲品🥤風趣幽默講解，令我們這晚上。吃得非常開心，他的服務態度，值得加獎？",
-      "link": "https://www.google.com/maps/contrib/111160359462407572190/reviews",
-      "sentiment": "positive"
-    },
-    {
-      "date": "2026-12-06",
-      "source": "Google Maps (沙田新城市廣場三期)",
-      "title": "沙田顧客1星評價：啲牛好難食，啲包都好難食，食食下野有烏蠅😵‍💫有個短髮tb樣經理態度好差",
-      "summary": "沙田分店 Google Maps 1星評論（kwokyan cheng，本星期）：啲牛好難食，啲包都好難食，食食下野有烏蠅😵‍💫有個短髮tb樣經理態度好差",
-      "link": "https://www.google.com/maps/contrib/104169657286389722609/reviews",
-      "sentiment": "negative"
-    },
     {
       "date": "2026-12-07",
       "source": "Facebook (官方)",
@@ -82,12 +66,28 @@
       "sentiment": "positive"
     },
     {
+      "date": "2026-12-12",
+      "source": "Threads (@uncle__wai)",
+      "title": "Threads 食客：幾鍾意食 Outback 個黑糖包（2026-12-12 帖文）",
+      "summary": "用戶 @uncle__wai 於 2026-12-12 03:37 發帖：「我幾鍾意食 outback 呢個包」，屬對招牌黑糖麥包的正面評價，未提及分店、價格或投訴。",
+      "link": "https://www.threads.com/@uncle__wai/post/Dg2Nru1kmPd",
+      "sentiment": "positive"
+    },
+    {
       "date": "2026-12-14",
       "source": "Facebook (官方)",
       "title": "FB 粉絲留言（William Pang）：聖誕到 Outback 銅鑼灣店用餐，讚聖誕音樂氣氛、節日菜單豐富、菜式夠熱",
       "summary": "留言原文：「Visit OutBack Causeway Bay branch tonight with my Malasia friends. Christmas music created a wonderful atmosphere, and the festive menu was extensive. Even though it's still sweltering but dishes were hot enough.」留言者為該專頁 Top fan，出現在 2026-12-11 11:12「美食到會套餐 限時『盛』誕優惠」帖文之下，Facebook 顯示時間為「1d」（頁面對 12-11 帖文顯示「3d」，故「1d」落在 2026-12-13 至 12-14 之間；本列採 12-14 為記錄日，無法精確至單一日），當時 2 個讚。內容屬顧客個人用餐體驗陳述，未經獨立核實；語氣正面，反映銅鑼灣店聖誕佈置與期間限定套餐在節日期間獲顧客主動公開稱讚。",
       "link": "https://www.facebook.com/outbacksteakhousehk",
       "sentiment": "positive"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "OpenRice",
+      "title": "OpenRice 平台優惠：Outback 多間分店掛「指定食品 64 折 + 1% 回贈」",
+      "summary": "OpenRice 餐廳搜尋頁顯示 Outback 銅鑼灣廣場一期、沙田新城市廣場三期、奧海城二期、元朗形點、將軍澳中心、中環娛樂行、荃灣廣場、大埔超級城等分店均掛「指定食品 64 折 + 1% $回贈」訂座優惠標籤；東薈城名店倉分店只見「1% $回贈」。平台頁未列優惠生效日期，屬現行長期標籤，非限期活動。",
+      "link": "https://www.openrice.com/zh/hongkong/restaurants?what=outback",
+      "sentiment": "neutral"
     }
   ],
   "alerts": [],

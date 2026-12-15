@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-14T17:06:08.871270+00:00",
+  "generatedAt": "2026-12-15T17:03:09.589975+00:00",
   "run": {
-    "runDate": "2026-12-15",
+    "runDate": "2026-12-16",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-15"
+      "to": "2026-12-16"
     },
     "alerts": [
       {
@@ -27,9 +27,9 @@
     ]
   },
   "counts": {
-    "total": 282,
-    "media": 84,
-    "social": 198,
+    "total": 284,
+    "media": 85,
+    "social": 199,
     "maps": 66,
     "stores": 10
   },
@@ -3135,6 +3135,28 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback,香港,銅鑼灣,聖誕,節日菜單,顧客留言"
+    },
+    {
+      "date": "2026-12-12",
+      "source": "Threads (@uncle__wai)",
+      "platform": "社交媒體",
+      "title": "Threads 食客：幾鍾意食 Outback 個黑糖包（2026-12-12 帖文）",
+      "summary": "用戶 @uncle__wai 於 2026-12-12 03:37 發帖：「我幾鍾意食 outback 呢個包」，屬對招牌黑糖麥包的正面評價，未提及分店、價格或投訴。",
+      "link": "https://www.threads.com/@uncle__wai/post/Dg2Nru1kmPd",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "黑糖包,Outback,Threads"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "OpenRice",
+      "platform": "OpenRice",
+      "title": "OpenRice 平台優惠：Outback 多間分店掛「指定食品 64 折 + 1% 回贈」",
+      "summary": "OpenRice 餐廳搜尋頁顯示 Outback 銅鑼灣廣場一期、沙田新城市廣場三期、奧海城二期、元朗形點、將軍澳中心、中環娛樂行、荃灣廣場、大埔超級城等分店均掛「指定食品 64 折 + 1% $回贈」訂座優惠標籤；東薈城名店倉分店只見「1% $回贈」。平台頁未列優惠生效日期，屬現行長期標籤，非限期活動。",
+      "link": "https://www.openrice.com/zh/hongkong/restaurants?what=outback",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "64折,回贈,OpenRice,優惠"
     }
   ],
   "stores": [
@@ -4711,6 +4733,18 @@
       "link": "https://www.facebook.com/u4gethk/posts/flat-iron-steak-%E5%8F%88%E4%B8%80%E5%9F%8E%E5%BA%97%E7%99%BB%E5%A0%B4%E7%AC%AC%E4%B9%9D%E9%96%93%E5%88%86%E5%BA%97-120-%E5%BA%A7-%E4%BA%8C%E4%BA%BA%E4%B8%8B%E5%8D%88%E8%8C%B6-hk-198-flat-iron-steak-%E5%8F%88%E4%B8%80%E5%9F%8E%E5%BA%97-12-%E6%9C%88-6-%E6%97%A5%E9%96%8B%E5%B9%95%E7%AC%AC%E4%B9%9D/1781680133962733",
       "branchCount": "香港 8 間＋澳門 1 間（集團計 9 間 Flat Iron Steak）",
       "expansion": "新增 1 間：九龍塘又一城 L1-33（12-06 開幕、120 座、九龍區第 3 個據點）；12-14 官網記錄為香港 8 間，兩者一致（U4get 第 9 間含澳門）"
+    },
+    {
+      "date": "2026-12-16",
+      "competitor": "Dan Ryan's Chicago Grill",
+      "type": "推廣/優惠",
+      "title": "Dan Ryan's × 太古城中心 LIVE+ 會員全年優惠：堂食滿 HK$400 送香炸蘑菇（至 2026-12-31）",
+      "summary": "太古城中心 LIVE+ 官方優惠頁（2026-12-16 讀取）：LIVE+ 會員於太古城中心分店堂食消費滿 HK$400（加一服務費前計）即送香炸蘑菇乙份；禮遇有效期至 2026-12-31，惟 12 月 24–31 日及部分節日不適用；每人每次限用一次，不可與其他折扣同用。屬商場會員互通優惠，非品牌自家宣傳。",
+      "sentiment": "中性",
+      "source": "太古城中心 LIVE+ 官方優惠頁",
+      "link": "https://www.cityplaza.com/zh-hk/live-plus/year-round-offers/dan-ryans",
+      "branchCount": "4",
+      "expansion": "維持 4 間分店（太古城中心／尖沙咀海港城／九龍塘又一城／銅鑼灣翡翠明珠廣場），無新店或結業"
     }
   ],
   "trend": [
@@ -5175,7 +5209,15 @@
       "count": 1
     },
     {
+      "date": "2026-12-12",
+      "count": 1
+    },
+    {
       "date": "2026-12-14",
+      "count": 1
+    },
+    {
+      "date": "2026-12-16",
       "count": 1
     }
   ],

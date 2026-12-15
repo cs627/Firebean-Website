@@ -1,9 +1,9 @@
 {
   "meta": {
-    "last_updated": "2026-12-15T01:25:00+08:00",
-    "total_records": 282,
+    "last_updated": "2026-12-16 01:05",
+    "total_records": 284,
     "daily_avg": 2.4,
-    "date_range": "2025-06-09 → 2026-12-14",
+    "date_range": "2025-06-09 → 2026-12-16",
     "sources_checked": 32,
     "new_verified": 3,
     "coverage_ratio": "32/46",
@@ -11,14 +11,6 @@
     "positive_pct": 55
   },
   "trend": [
-    {
-      "date": "2026-12-05",
-      "count": 1
-    },
-    {
-      "date": "2026-12-06",
-      "count": 1
-    },
     {
       "date": "2026-12-07",
       "count": 2
@@ -36,7 +28,15 @@
       "count": 1
     },
     {
+      "date": "2026-12-12",
+      "count": 1
+    },
+    {
       "date": "2026-12-14",
+      "count": 1
+    },
+    {
+      "date": "2026-12-16",
       "count": 1
     }
   ],
@@ -47,7 +47,7 @@
     },
     {
       "source": "Threads",
-      "count": 51
+      "count": 52
     },
     {
       "source": "Instagram",
@@ -55,7 +55,7 @@
     },
     {
       "source": "OpenRice",
-      "count": 28
+      "count": 29
     },
     {
       "source": "Facebook",
@@ -103,8 +103,8 @@
     }
   ],
   "sentiment": {
-    "positive": 156,
-    "neutral": 76,
+    "positive": 157,
+    "neutral": 77,
     "negative": 43,
     "mixed": 7
   },
@@ -3210,6 +3210,28 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback,香港,銅鑼灣,聖誕,節日菜單,顧客留言"
+    },
+    {
+      "date": "2026-12-12",
+      "source": "Threads (@uncle__wai)",
+      "platform": "社交媒體",
+      "title": "Threads 食客：幾鍾意食 Outback 個黑糖包（2026-12-12 帖文）",
+      "summary": "用戶 @uncle__wai 於 2026-12-12 03:37 發帖：「我幾鍾意食 outback 呢個包」，屬對招牌黑糖麥包的正面評價，未提及分店、價格或投訴。",
+      "link": "https://www.threads.com/@uncle__wai/post/Dg2Nru1kmPd",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "黑糖包,Outback,Threads"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "OpenRice",
+      "platform": "OpenRice",
+      "title": "OpenRice 平台優惠：Outback 多間分店掛「指定食品 64 折 + 1% 回贈」",
+      "summary": "OpenRice 餐廳搜尋頁顯示 Outback 銅鑼灣廣場一期、沙田新城市廣場三期、奧海城二期、元朗形點、將軍澳中心、中環娛樂行、荃灣廣場、大埔超級城等分店均掛「指定食品 64 折 + 1% $回贈」訂座優惠標籤；東薈城名店倉分店只見「1% $回贈」。平台頁未列優惠生效日期，屬現行長期標籤，非限期活動。",
+      "link": "https://www.openrice.com/zh/hongkong/restaurants?what=outback",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "64折,回贈,OpenRice,優惠"
     }
   ],
   "media_records": [
@@ -4136,6 +4158,17 @@
       "sentiment": "neutral",
       "sentiment_label": "中性",
       "keywords": "Outback, 尊尚會員, 感謝折, 75折, 電子優惠券"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "OpenRice",
+      "platform": "OpenRice",
+      "title": "OpenRice 平台優惠：Outback 多間分店掛「指定食品 64 折 + 1% 回贈」",
+      "summary": "OpenRice 餐廳搜尋頁顯示 Outback 銅鑼灣廣場一期、沙田新城市廣場三期、奧海城二期、元朗形點、將軍澳中心、中環娛樂行、荃灣廣場、大埔超級城等分店均掛「指定食品 64 折 + 1% $回贈」訂座優惠標籤；東薈城名店倉分店只見「1% $回贈」。平台頁未列優惠生效日期，屬現行長期標籤，非限期活動。",
+      "link": "https://www.openrice.com/zh/hongkong/restaurants?what=outback",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "64折,回贈,OpenRice,優惠"
     }
   ],
   "social_records": [
@@ -6316,6 +6349,17 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback,香港,銅鑼灣,聖誕,節日菜單,顧客留言"
+    },
+    {
+      "date": "2026-12-12",
+      "source": "Threads (@uncle__wai)",
+      "platform": "社交媒體",
+      "title": "Threads 食客：幾鍾意食 Outback 個黑糖包（2026-12-12 帖文）",
+      "summary": "用戶 @uncle__wai 於 2026-12-12 03:37 發帖：「我幾鍾意食 outback 呢個包」，屬對招牌黑糖麥包的正面評價，未提及分店、價格或投訴。",
+      "link": "https://www.threads.com/@uncle__wai/post/Dg2Nru1kmPd",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "黑糖包,Outback,Threads"
     }
   ],
   "store_ranking": [
