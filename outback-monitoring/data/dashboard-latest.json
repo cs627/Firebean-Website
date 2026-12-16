@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-15T17:03:09.589975+00:00",
+  "generatedAt": "2026-12-16T17:03:49.073839+00:00",
   "run": {
-    "runDate": "2026-12-16",
+    "runDate": "2026-12-17",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-16"
+      "to": "2026-12-17"
     },
     "alerts": [
       {
@@ -4745,6 +4745,18 @@
       "link": "https://www.cityplaza.com/zh-hk/live-plus/year-round-offers/dan-ryans",
       "branchCount": "4",
       "expansion": "維持 4 間分店（太古城中心／尖沙咀海港城／九龍塘又一城／銅鑼灣翡翠明珠廣場），無新店或結業"
+    },
+    {
+      "date": "2026-12-17",
+      "competitor": "La Vache!",
+      "type": "活動",
+      "title": "La Vache! 蘇豪店除夕「Le Disco Brunch New Year's Eve」：12 月 31 日晚上 9 時起，任食牛扒薯條＋無限暢飲＋disco 音樂",
+      "summary": "La Vache! 官網首頁（2026-12-17 headless 瀏覽器渲染）掛出除夕活動：「Le Disco Brunch New Year's Eve — Unlimited steak frites, flowing vins and disco vibes… 31 December, 9pm, La Vache! Soho」。屬蘇豪店獨立除夕派對，與 12-12 已記錄的山頂店「Dance Above」屬兩個不同場地活動；官網未標明發佈日期或收費，故 DATE 記為抓取日（2026-12-17），收費及訂座詳情待官方公布。",
+      "sentiment": "中性",
+      "source": "官方網站（headless 瀏覽器渲染，2026-12-17 抓取）",
+      "link": "https://www.lavache.com.hk/",
+      "branchCount": "5",
+      "expansion": "維持 5 間香港分店（蘇豪／尖沙咀／金鐘太古廣場／山頂凌霄閣／中環交易廣場）＋新加坡 1 間，無新店或結業"
     }
   ],
   "trend": [
