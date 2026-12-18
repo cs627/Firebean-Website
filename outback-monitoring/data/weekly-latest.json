@@ -1,22 +1,6 @@
 {
-  "week": "2026-12-07 ~ 2026-12-16",
+  "week": "2026-12-08 ~ 2026-12-18",
   "items": [
-    {
-      "date": "2026-12-07",
-      "source": "Facebook (官方)",
-      "title": "官方 FB「節日限定」Outback 聖誕套餐：餐湯＋黑糖麥包、主菜配蒸龍蝦尾，12/20 前訂座九折",
-      "summary": "官方帖文（發佈約 2 小時前）：聖誕套餐先上餐湯＋黑糖麥包及前菜，再選主菜配蒸龍蝦尾，可加配朱古力心太軟／西班牙油條及聖誕 Cocktail／Mocktail。帖文另列 12 月 20 日或之前訂座可享聖誕套餐九折及免費指定小食一客（以官方條款為準）。",
-      "link": "https://www.facebook.com/outbacksteakhousehk/posts/1624629446368928",
-      "sentiment": "positive"
-    },
-    {
-      "date": "2026-12-07",
-      "source": "Google Maps (旺角MOKO)",
-      "title": "旺角顧客4星評價：Outback Steakhouse 滿腹大滿足！經典牛扒與惹味小食的完美配搭🥩",
-      "summary": "旺角分店 Google Maps 4星評論（Hungry Belly，本星期）：Outback Steakhouse 滿腹大滿足！經典牛扒與惹味小食的完美配搭🥩  🍴講起想大口食肉同朋友聚餐，Outback Steakhouse 絕對係唔少人嘅首選。今次同朋友嚟到，叫咗幾款經典美食，由小食到主菜都充滿驚喜，份量十足，絕對係大滿足嘅一餐！  🍄‍🟫酥炸蘑菇 (Fried Mushrooms) 先嚟一碟金黃酥脆嘅炸蘑菇打開胃口！從相片可見，外層炸粉薄脆香口，咬落去裡面嘅蘑菇依然保持多汁鮮嫩，完全唔會乾爭爭。點埋旁邊帶有微酸嘅特製沙律醬（Ranch Dressing），剛好中和咗油膩感，令人忍唔住一粒接一粒。  🥞烤雞肉芝士煎餅 (Chicken Quesadilla) 呢款芝士烤餅真係邪惡又惹味！薄餅皮烘得微焦香脆，裡面夾滿咗豐富嘅溶化芝士同嫩滑雞肉。配埋旁邊炸得金黃酥脆嘅粗身薯條，點埋酸酸甜甜嘅特製醬汁同車厘茄，口感層次豐富…",
-      "link": "https://www.google.com/maps/contrib/110634495324108948686/reviews",
-      "sentiment": "positive"
-    },
     {
       "date": "2026-12-08",
       "source": "Instagram (OpenRice 開飯仔)",
@@ -88,6 +72,14 @@
       "summary": "OpenRice 餐廳搜尋頁顯示 Outback 銅鑼灣廣場一期、沙田新城市廣場三期、奧海城二期、元朗形點、將軍澳中心、中環娛樂行、荃灣廣場、大埔超級城等分店均掛「指定食品 64 折 + 1% $回贈」訂座優惠標籤；東薈城名店倉分店只見「1% $回贈」。平台頁未列優惠生效日期，屬現行長期標籤，非限期活動。",
       "link": "https://www.openrice.com/zh/hongkong/restaurants?what=outback",
       "sentiment": "neutral"
+    },
+    {
+      "date": "2026-12-18",
+      "source": "Facebook (官方)",
+      "title": "官方 FB「Outback × OpenRice 第二輪外賣自取」：12/18–1/4 指定套餐 74 折、單點一律 9 折",
+      "summary": "官方 FB 2026-12-18 10:31 帖文：第二輪外賣自取限時優惠 18/12–4/1，自選 8 人餐由原價 $2,300 減至 $1,710、16 人餐由 $4,500 減至 $3,330（指定套餐 74 折），所有單點食品 9 折；訂購經 OpenRice 外賣自取／marketing.outback.com.hk/selfpickup。相對 12-08 第一輪（72 折、8 人餐 $1,672、16 人餐 $3,256），折扣收窄約 2 個百分點、單價上調約 2.3%，屬聖誕前最後一周的收價動作。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid02e4hzMarAHefVT4uvdAG1tzDUiMaeB8SBqSS3JaPmc3f27HFCnJsuSjE4X4QtWHJNl",
+      "sentiment": "positive"
     }
   ],
   "alerts": [],
@@ -96,7 +88,7 @@
   "coverage": {
     "target_sources": 46,
     "checked_sources": 0,
-    "new_records": 11,
+    "new_records": 10,
     "limitations": []
   }
 }

@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-16T17:03:49.073839+00:00",
+  "generatedAt": "2026-12-18T17:04:36.814091+00:00",
   "run": {
-    "runDate": "2026-12-17",
+    "runDate": "2026-12-19",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-17"
+      "to": "2026-12-19"
     },
     "alerts": [
       {
@@ -27,9 +27,9 @@
     ]
   },
   "counts": {
-    "total": 284,
+    "total": 285,
     "media": 85,
-    "social": 199,
+    "social": 200,
     "maps": 66,
     "stores": 10
   },
@@ -3157,6 +3157,17 @@
       "sentiment": "neutral",
       "sentiment_label": "中性",
       "keywords": "64折,回贈,OpenRice,優惠"
+    },
+    {
+      "date": "2026-12-18",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "官方 FB「Outback × OpenRice 第二輪外賣自取」：12/18–1/4 指定套餐 74 折、單點一律 9 折",
+      "summary": "官方 FB 2026-12-18 10:31 帖文：第二輪外賣自取限時優惠 18/12–4/1，自選 8 人餐由原價 $2,300 減至 $1,710、16 人餐由 $4,500 減至 $3,330（指定套餐 74 折），所有單點食品 9 折；訂購經 OpenRice 外賣自取／marketing.outback.com.hk/selfpickup。相對 12-08 第一輪（72 折、8 人餐 $1,672、16 人餐 $3,256），折扣收窄約 2 個百分點、單價上調約 2.3%，屬聖誕前最後一周的收價動作。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid02e4hzMarAHefVT4uvdAG1tzDUiMaeB8SBqSS3JaPmc3f27HFCnJsuSjE4X4QtWHJNl",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, OpenRice, 外賣自取, 74折, 到會套餐"
     }
   ],
   "stores": [
@@ -4757,6 +4768,18 @@
       "link": "https://www.lavache.com.hk/",
       "branchCount": "5",
       "expansion": "維持 5 間香港分店（蘇豪／尖沙咀／金鐘太古廣場／山頂凌霄閣／中環交易廣場）＋新加坡 1 間，無新店或結業"
+    },
+    {
+      "date": "2026-12-17",
+      "competitor": "Don Pedro（西營盤阿根廷扒房）",
+      "type": "推廣/優惠",
+      "title": "Don Pedro 平安夜一夜限定盛宴：每位 HK$788，1 公斤阿伯丁安格斯肉眼扒＋3 款前菜＋Rutini Malbec",
+      "summary": "etnet 經濟通 2026-12-17 文章（圖片路徑 20261216）核實：西營盤第二街 1 號東祥大廈地下 E–F 舖的阿根廷扒房 Don Pedro 於 12 月 24 日平安夜推出一夜限定 parrilla 盛宴，每位 HK$788，含 3 款前菜（肝慕斯配雪莉酒醋啫喱、薄切烤豬柳配吞拿魚醬、烤紅菜頭沙律配鮮橙核桃）、1 公斤阿伯丁安格斯 Bife Ancho 肉眼扒配 chimichurri 及黑椒汁、意大利聖誕麵包布甸；可加配 2017 Rutini Apartado Gran Malbec 3 公升裝（杯裝 $318／企鵝酒壺 $788）。餐廳 2026 年下半年新開，牛肉與布宜諾斯艾利斯 Parrilla Don Julio 同源牧場，只供應 75 天熟成 12 安士肉眼（$328）及 40 天熟成 8 安士牛柳（$298）。對 Outback 的意義：港島西精品扒房以「1 公斤分享扒＋南美酒莊」搶平安夜約會及小團體客，價位在 Outback 聖誕套餐（$488–$588/位）之上一個檔次，屬價格帶上移的替代品；其 12/24 與 Outback 12/23–27 聖誕套餐正面碰撞，中環娛樂行及銅鑼灣店最受影響。",
+      "sentiment": "中性",
+      "source": "etnet 經濟通",
+      "link": "https://www.etnet.com.hk/www/tc/lifestyle/420864/%E8%81%96%E8%AA%95%E5%A4%A7%E9%A4%902026%EF%BD%9C%E9%98%BF%E6%A0%B9%E5%BB%B7%E6%89%92%E6%88%BFDon+Pedro%E5%B9%B3%E5%AE%89%E5%A4%9C%E7%9B%9B%E5%AE%B4%EF%BC%9A1%E5%85%AC%E6%96%A4%E9%98%BF%E4%BC%AF%E4%B8%81%E5%AE%89%E6%A0%BC%E6%96%AF%E7%89%B9%E7%B4%9A%E8%82%89%E7%9C%BC%E6%89%92%EF%BC%8B3%E5%85%AC%E5%8D%87%E8%A3%9D2017%E5%B9%B4Rutini+Apartado+Gran+Malbec%E7%B4%85%E9%85%92",
+      "branchCount": "1",
+      "expansion": "單店（西營盤第二街 1 號東祥大廈地下 E–F 舖），2026 年下半年開業"
     }
   ],
   "trend": [
@@ -5230,6 +5253,10 @@
     },
     {
       "date": "2026-12-16",
+      "count": 1
+    },
+    {
+      "date": "2026-12-18",
       "count": 1
     }
   ],
