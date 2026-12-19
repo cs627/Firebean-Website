@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-18T17:04:36.814091+00:00",
+  "generatedAt": "2026-12-19T17:04:51.419902+00:00",
   "run": {
-    "runDate": "2026-12-19",
+    "runDate": "2026-12-20",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-19"
+      "to": "2026-12-20"
     },
     "alerts": [
       {
@@ -27,8 +27,8 @@
     ]
   },
   "counts": {
-    "total": 285,
-    "media": 85,
+    "total": 286,
+    "media": 86,
     "social": 200,
     "maps": 66,
     "stores": 10
@@ -3168,6 +3168,17 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback, OpenRice, 外賣自取, 74折, 到會套餐"
+    },
+    {
+      "date": "2026-12-17",
+      "source": "HKET (香港經濟日報)",
+      "platform": "新聞媒體",
+      "title": "HKET「今日消費優惠」報道 Outback 到會套餐 88 折＋送 $100 堂食券（12/31 前，優惠碼 OB1226）",
+      "summary": "香港經濟日報 2026-12-17「今日消費優惠」欄目（撰文：李詠欣）報道：Outback Steakhouse 12 月 31 日前訂購任何到會套餐，可享 $100 堂食實體優惠券、輸入優惠碼 OB1226 即享 88 折、滿 HK$3,000 免運，以及揀選指定飲料送 Coca-Cola 派對影相道具套裝。屬媒體轉載官方 12-11 FB 已公布的同一推廣，非新優惠；價值在於主流財經媒體於節日前一周再度曝光，擴大觸及非品牌粉絲受眾。",
+      "link": "https://wealth.hket.com/article/4241966/%E4%BB%8A%E6%97%A5%E6%B6%88%E8%B2%BB%E5%84%AA%E6%83%A0%EF%BD%9C%E6%BC%A2%E7%A7%91%E9%9B%BB%E8%85%A6%E9%96%8B%E5%80%89%E4%BD%8E%E8%87%B3-19%E3%80%80Outback%20Steakhouse%E5%88%B0%E6%9C%83%E5%A5%97%E9%A4%9088%E6%8A%98",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback Steakhouse 到會 88折 優惠碼 OB1226"
     }
   ],
   "stores": [
@@ -4780,6 +4791,18 @@
       "link": "https://www.etnet.com.hk/www/tc/lifestyle/420864/%E8%81%96%E8%AA%95%E5%A4%A7%E9%A4%902026%EF%BD%9C%E9%98%BF%E6%A0%B9%E5%BB%B7%E6%89%92%E6%88%BFDon+Pedro%E5%B9%B3%E5%AE%89%E5%A4%9C%E7%9B%9B%E5%AE%B4%EF%BC%9A1%E5%85%AC%E6%96%A4%E9%98%BF%E4%BC%AF%E4%B8%81%E5%AE%89%E6%A0%BC%E6%96%AF%E7%89%B9%E7%B4%9A%E8%82%89%E7%9C%BC%E6%89%92%EF%BC%8B3%E5%85%AC%E5%8D%87%E8%A3%9D2017%E5%B9%B4Rutini+Apartado+Gran+Malbec%E7%B4%85%E9%85%92",
       "branchCount": "1",
       "expansion": "單店（西營盤第二街 1 號東祥大廈地下 E–F 舖），2026 年下半年開業"
+    },
+    {
+      "date": "2026-12-01",
+      "competitor": "The Orient（海港城海運大廈現代亞洲扒房）",
+      "type": "新菜/菜單",
+      "title": "The Orient 聖誕 5 道菜節慶套餐開放預訂：西式扒房傳統×亞洲風味，配維港海景",
+      "summary": "The Orient 官方 Facebook 2026-12-01 04:46 帖文：聖誕節推出 5 道菜節慶套餐（festive menu），以「Western steakhouse tradition meets Asian culinary flair」定位，配海港城維港景觀，須預先訂購（電話 2619 9100）。帖文另於 2026-12-08 再發一次最後召集。對 Outback 的意義：海港城（尖沙咀）同區直接競爭對手在聖誕檔期以「5 道菜＋維港景」拉高儀式感，價位未公開但走中高檔路線；Outback 聖誕套餐（12/23–27，$488–$588/位）在同一節日檔期以性價比及龍蝦尾作賣點，兩者客群重疊（尖沙咀／中環上班族及情侶節日聚餐），The Orient 以景觀與套餐道數搶高消費客，Outback 則守住家庭及大夥人市場。",
+      "sentiment": "中性",
+      "source": "The Orient 官方 Facebook（2026-12-20 以 headless 瀏覽器渲染核實帖文時間 2026-12-01 04:46）",
+      "link": "https://www.facebook.com/theorienthk",
+      "branchCount": "1",
+      "expansion": "維持 1 間（尖沙咀海港城海運大廈 4 樓 OTE401），無新店或結業；2026 年 5 月開幕"
     }
   ],
   "trend": [
@@ -5253,6 +5276,10 @@
     },
     {
       "date": "2026-12-16",
+      "count": 1
+    },
+    {
+      "date": "2026-12-17",
       "count": 1
     },
     {

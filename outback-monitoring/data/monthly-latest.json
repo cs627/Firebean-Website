@@ -2280,6 +2280,14 @@
       "summary": "官方 FB 2026-12-18 10:31 帖文：第二輪外賣自取限時優惠 18/12–4/1，自選 8 人餐由原價 $2,300 減至 $1,710、16 人餐由 $4,500 減至 $3,330（指定套餐 74 折），所有單點食品 9 折；訂購經 OpenRice 外賣自取／marketing.outback.com.hk/selfpickup。相對 12-08 第一輪（72 折、8 人餐 $1,672、16 人餐 $3,256），折扣收窄約 2 個百分點、單價上調約 2.3%，屬聖誕前最後一周的收價動作。",
       "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid02e4hzMarAHefVT4uvdAG1tzDUiMaeB8SBqSS3JaPmc3f27HFCnJsuSjE4X4QtWHJNl",
       "sentiment": "positive"
+    },
+    {
+      "date": "2026-12-17",
+      "source": "HKET (香港經濟日報)",
+      "title": "HKET「今日消費優惠」報道 Outback 到會套餐 88 折＋送 $100 堂食券（12/31 前，優惠碼 OB1226）",
+      "summary": "香港經濟日報 2026-12-17「今日消費優惠」欄目（撰文：李詠欣）報道：Outback Steakhouse 12 月 31 日前訂購任何到會套餐，可享 $100 堂食實體優惠券、輸入優惠碼 OB1226 即享 88 折、滿 HK$3,000 免運，以及揀選指定飲料送 Coca-Cola 派對影相道具套裝。屬媒體轉載官方 12-11 FB 已公布的同一推廣，非新優惠；價值在於主流財經媒體於節日前一周再度曝光，擴大觸及非品牌粉絲受眾。",
+      "link": "https://wealth.hket.com/article/4241966/%E4%BB%8A%E6%97%A5%E6%B6%88%E8%B2%BB%E5%84%AA%E6%83%A0%EF%BD%9C%E6%BC%A2%E7%A7%91%E9%9B%BB%E8%85%A6%E9%96%8B%E5%80%89%E4%BD%8E%E8%87%B3-19%E3%80%80Outback%20Steakhouse%E5%88%B0%E6%9C%83%E5%A5%97%E9%A4%9088%E6%8A%98",
+      "sentiment": "positive"
     }
   ],
   "alerts": [],
@@ -2288,7 +2296,7 @@
   "coverage": {
     "target_sources": 46,
     "checked_sources": 0,
-    "new_records": 285,
+    "new_records": 286,
     "limitations": []
   }
 }
