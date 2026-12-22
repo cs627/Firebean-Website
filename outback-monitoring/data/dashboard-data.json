@@ -1,20 +1,16 @@
 {
   "meta": {
-    "last_updated": "2026-12-20 01:04",
-    "total_records": 286,
+    "last_updated": "2026-12-23 01:08",
+    "total_records": 287,
     "daily_avg": 2.4,
-    "date_range": "2025-06-09 → 2026-12-18",
+    "date_range": "2025-06-09 → 2026-12-22",
     "sources_checked": 32,
     "new_verified": 3,
     "coverage_ratio": "32/46",
     "negative_alerts": 43,
-    "positive_pct": 56
+    "positive_pct": 55
   },
   "trend": [
-    {
-      "date": "2026-12-10",
-      "count": 1
-    },
     {
       "date": "2026-12-11",
       "count": 1
@@ -37,6 +33,10 @@
     },
     {
       "date": "2026-12-18",
+      "count": 1
+    },
+    {
+      "date": "2026-12-22",
       "count": 1
     }
   ],
@@ -86,6 +86,10 @@
       "count": 2
     },
     {
+      "source": "am730",
+      "count": 2
+    },
+    {
       "source": "Yahoo Finance HK",
       "count": 2
     },
@@ -96,15 +100,11 @@
     {
       "source": "HKET",
       "count": 2
-    },
-    {
-      "source": "Jetso Today（著數媒體）",
-      "count": 2
     }
   ],
   "sentiment": {
     "positive": 159,
-    "neutral": 77,
+    "neutral": 78,
     "negative": 43,
     "mixed": 7
   },
@@ -3254,6 +3254,17 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback Steakhouse 到會 88折 優惠碼 OB1226"
+    },
+    {
+      "date": "2026-12-22",
+      "source": "am730",
+      "platform": "新聞媒體",
+      "title": "am730「網上熱話」：冬至祖父帶全家食薩莉亞引熱議，網民留言「上次做冬同阿嫲食 Outback」",
+      "summary": "am730 2026-12-22「網上熱話」報道：有網民在 Threads 發帖指祖父主動帶全家到連鎖意式餐廳薩莉亞食冬至團年飯，帖文兩小時內逾 2.4 萬次瀏覽，引發大批網民討論「過節唔一定要去酒樓」。報道末段引述多名網民分享自家做冬選擇，其中一句留言為「上次做冬同阿嫲食 outback」——Outback 被網民自發列為「非酒樓做冬」的家族選擇之一。對品牌的意義：冬至／團年這類中式節慶場景，Outback 已進入部分港人的家庭聚餐清單，屬低成本、非官方推動的口碑曝光；但同一篇報道的主角度是薩莉亞的性價比（「快靚正」、「好過去酒樓俾人劏」），Outback 只在留言層出現，聲量與論述權仍在平價對手一方。",
+      "link": "https://www.am730.com.hk/article/1070571",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback 做冬 冬至 網上熱話 家庭聚餐"
     }
   ],
   "media_records": [
@@ -4202,6 +4213,17 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback Steakhouse 到會 88折 優惠碼 OB1226"
+    },
+    {
+      "date": "2026-12-22",
+      "source": "am730",
+      "platform": "新聞媒體",
+      "title": "am730「網上熱話」：冬至祖父帶全家食薩莉亞引熱議，網民留言「上次做冬同阿嫲食 Outback」",
+      "summary": "am730 2026-12-22「網上熱話」報道：有網民在 Threads 發帖指祖父主動帶全家到連鎖意式餐廳薩莉亞食冬至團年飯，帖文兩小時內逾 2.4 萬次瀏覽，引發大批網民討論「過節唔一定要去酒樓」。報道末段引述多名網民分享自家做冬選擇，其中一句留言為「上次做冬同阿嫲食 outback」——Outback 被網民自發列為「非酒樓做冬」的家族選擇之一。對品牌的意義：冬至／團年這類中式節慶場景，Outback 已進入部分港人的家庭聚餐清單，屬低成本、非官方推動的口碑曝光；但同一篇報道的主角度是薩莉亞的性價比（「快靚正」、「好過去酒樓俾人劏」），Outback 只在留言層出現，聲量與論述權仍在平價對手一方。",
+      "link": "https://www.am730.com.hk/article/1070571",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback 做冬 冬至 網上熱話 家庭聚餐"
     }
   ],
   "social_records": [

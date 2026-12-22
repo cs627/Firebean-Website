@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-19T17:04:51.419902+00:00",
+  "generatedAt": "2026-12-22T17:08:35.989493+00:00",
   "run": {
-    "runDate": "2026-12-20",
+    "runDate": "2026-12-23",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-20"
+      "to": "2026-12-23"
     },
     "alerts": [
       {
@@ -27,8 +27,8 @@
     ]
   },
   "counts": {
-    "total": 286,
-    "media": 86,
+    "total": 287,
+    "media": 87,
     "social": 200,
     "maps": 66,
     "stores": 10
@@ -3179,6 +3179,17 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback Steakhouse 到會 88折 優惠碼 OB1226"
+    },
+    {
+      "date": "2026-12-22",
+      "source": "am730",
+      "platform": "新聞媒體",
+      "title": "am730「網上熱話」：冬至祖父帶全家食薩莉亞引熱議，網民留言「上次做冬同阿嫲食 Outback」",
+      "summary": "am730 2026-12-22「網上熱話」報道：有網民在 Threads 發帖指祖父主動帶全家到連鎖意式餐廳薩莉亞食冬至團年飯，帖文兩小時內逾 2.4 萬次瀏覽，引發大批網民討論「過節唔一定要去酒樓」。報道末段引述多名網民分享自家做冬選擇，其中一句留言為「上次做冬同阿嫲食 outback」——Outback 被網民自發列為「非酒樓做冬」的家族選擇之一。對品牌的意義：冬至／團年這類中式節慶場景，Outback 已進入部分港人的家庭聚餐清單，屬低成本、非官方推動的口碑曝光；但同一篇報道的主角度是薩莉亞的性價比（「快靚正」、「好過去酒樓俾人劏」），Outback 只在留言層出現，聲量與論述權仍在平價對手一方。",
+      "link": "https://www.am730.com.hk/article/1070571",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback 做冬 冬至 網上熱話 家庭聚餐"
     }
   ],
   "stores": [
@@ -4803,6 +4814,18 @@
       "link": "https://www.facebook.com/theorienthk",
       "branchCount": "1",
       "expansion": "維持 1 間（尖沙咀海港城海運大廈 4 樓 OTE401），無新店或結業；2026 年 5 月開幕"
+    },
+    {
+      "date": "2026-12-20",
+      "competitor": "名寶石餐廳（Tiffany Restaurant，太子花墟）",
+      "type": "結業/市場變化",
+      "title": "太子 Tiffany 餐廳結業前夕最後聖誕：生意較去年急升 7–8 成，平安夜及聖誕日訂座全滿",
+      "summary": "METROHK（轉載 The Standard）2026-12-20 17:24 報道：經營 36 年的太子「Tiffany 餐廳」將於 2027 年 3 月底結業，最後一個聖誕節吸引大批熟客及海外／內地食客專程光顧。負責人陳經理表示，自宣布結業後生意較去年急升七至八成，平安夜及聖誕日訂座已全滿，部分熟客專程從海外或內地飛來。同篇報道引述蘭桂坊協會總監張素媚：平安夜及聖誕日餐廳酒吧訂座率約七成，較去年增 5–10%，企業 10–20 人聖誕聚餐訂單重現，部分餐廳被包場辦午宴。對 Outback 的意義：(1) 「告別式消費」能在結業前把老牌扒房生意推高 7–8 成，證明港人對有集體回憶的扒房有強烈情感需求——Outback 在港 25 年，同樣具備「回憶資產」但未系統化變現；(2) 企業聚餐（10–20 人）回流，正是 Outback 到會／大夥人套餐應主攻的檔期缺口；(3) 蘭桂坊／中環節日氣氛帶動人流，中環娛樂行分店可直接受惠。",
+      "sentiment": "中性",
+      "source": "METROHK.com.hk（轉載 The Standard，記者陳嘉明）",
+      "link": "https://metrohk.com.hk/%E6%B8%AF%E8%81%9E/%E5%A4%AA%E5%AD%90%E8%80%81%E5%AD%97%E8%99%9F%E6%89%92%E6%88%BF%E7%B5%90%E6%A5%AD%E5%89%8D%E5%A4%95%E8%81%96%E8%AA%95%E8%A8%82%E5%BA%A7%E7%88%86%E6%BB%BF-0c0f4d",
+      "branchCount": "1",
+      "expansion": "維持 1 間（太子花墟），2027-03-31 結業；結業前生意急升 7–8 成、聖誕訂座全滿，屬「告別式消費」現象，非擴張"
     }
   ],
   "trend": [
@@ -5284,6 +5307,10 @@
     },
     {
       "date": "2026-12-18",
+      "count": 1
+    },
+    {
+      "date": "2026-12-22",
       "count": 1
     }
   ],

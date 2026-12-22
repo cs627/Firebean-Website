@@ -1,14 +1,6 @@
 {
-  "week": "2026-12-10 ~ 2026-12-18",
+  "week": "2026-12-11 ~ 2026-12-22",
   "items": [
-    {
-      "date": "2026-12-10",
-      "source": "Facebook (官方)",
-      "title": "【Outback × CHARGESPOT】全港 10 間分店新增共享充電器借用服務",
-      "summary": "官方帖文（Posted 2026-12-10 18:00 HKT）：Outback 與 CHARGESPOT 合作，全港 10 間分店可借用共享充電器（尿袋），主打「行街手機冇電」場景引流到店，帖文附官方分店頁連結。屬門店服務升級＋跨界品牌合作，未涉價格或折扣；帖文同時重申品牌現有 10 間分店規模。",
-      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid0zP5eW1JSbHDeW9XhpFTx1c8FZUBuAT13hgAeu6mcHDpv3fB6NuZYBh2hzaEzAytfl",
-      "sentiment": "positive"
-    },
     {
       "date": "2026-12-11",
       "source": "Facebook (官方)",
@@ -56,6 +48,14 @@
       "summary": "官方 FB 2026-12-18 10:31 帖文：第二輪外賣自取限時優惠 18/12–4/1，自選 8 人餐由原價 $2,300 減至 $1,710、16 人餐由 $4,500 減至 $3,330（指定套餐 74 折），所有單點食品 9 折；訂購經 OpenRice 外賣自取／marketing.outback.com.hk/selfpickup。相對 12-08 第一輪（72 折、8 人餐 $1,672、16 人餐 $3,256），折扣收窄約 2 個百分點、單價上調約 2.3%，屬聖誕前最後一周的收價動作。",
       "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid02e4hzMarAHefVT4uvdAG1tzDUiMaeB8SBqSS3JaPmc3f27HFCnJsuSjE4X4QtWHJNl",
       "sentiment": "positive"
+    },
+    {
+      "date": "2026-12-22",
+      "source": "am730",
+      "title": "am730「網上熱話」：冬至祖父帶全家食薩莉亞引熱議，網民留言「上次做冬同阿嫲食 Outback」",
+      "summary": "am730 2026-12-22「網上熱話」報道：有網民在 Threads 發帖指祖父主動帶全家到連鎖意式餐廳薩莉亞食冬至團年飯，帖文兩小時內逾 2.4 萬次瀏覽，引發大批網民討論「過節唔一定要去酒樓」。報道末段引述多名網民分享自家做冬選擇，其中一句留言為「上次做冬同阿嫲食 outback」——Outback 被網民自發列為「非酒樓做冬」的家族選擇之一。對品牌的意義：冬至／團年這類中式節慶場景，Outback 已進入部分港人的家庭聚餐清單，屬低成本、非官方推動的口碑曝光；但同一篇報道的主角度是薩莉亞的性價比（「快靚正」、「好過去酒樓俾人劏」），Outback 只在留言層出現，聲量與論述權仍在平價對手一方。",
+      "link": "https://www.am730.com.hk/article/1070571",
+      "sentiment": "neutral"
     }
   ],
   "alerts": [],
