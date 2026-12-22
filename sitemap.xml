@@ -51,11 +51,11 @@
     <priority>0.8</priority>
   </url>
 
-                                                                                            <!-- EDM newsletter issues — auto-generated from Google Sheets -->
-  <!-- Last updated: 2026-10-18 -->
+                                                                                              <!-- EDM newsletter issues — auto-generated from Google Sheets -->
+  <!-- Last updated: 2026-12-22 -->
   <url>
     <loc>https://firebean.net/edm/</loc>
-    <lastmod>2026-10-13</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -154,6 +154,76 @@
   <url> <!-- Mascot Magic: How Visual Identity Transforms Government Public Engagement -->
     <loc>https://firebean.net/edm/edm_EDM_014.html</loc>
     <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url> <!-- Smart Crowd Management: Enhancing Public Safety and Event Efficacy in Hong Kong -->
+    <loc>https://firebean.net/edm/edm_EDM_015.html</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url> <!-- Digital Twins: Revolutionizing Public Engagement and Heritage Preservation in Ho -->
+    <loc>https://firebean.net/edm/edm_EDM_016.html</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url> <!-- Strategic Nudges: Enhancing Public Engagement through Behavioral Economics in Ho -->
+    <loc>https://firebean.net/edm/edm_EDM_017.html</loc>
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url> <!-- Not Louder, Better Designed: Making Public Messages Felt in Hong Kong -->
+    <loc>https://firebean.net/edm/edm_EDM_018.html</loc>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url> <!-- Play as Policy: Why Gamified Civic Education Works in Hong Kong -->
+    <loc>https://firebean.net/edm/edm_EDM_019.html</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url> <!-- Better, Not Perfect: Why a Public Message Needs a Prototype, Not a Poster -->
+    <loc>https://firebean.net/edm/edm_EDM_020.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url> <!-- A City You Can Walk Into: Why Smart-City Technology Only Works as a Human Moment -->
+    <loc>https://firebean.net/edm/edm_EDM_021.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url> <!-- Nobody Shows Up Alone: Why a Public Programme Needs Partners in the Room -->
+    <loc>https://firebean.net/edm/edm_EDM_022.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url> <!-- Twenty-Seven Seconds: How Long a Public Image Actually Gets -->
+    <loc>https://firebean.net/edm/edm_EDM_023.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url> <!-- A Space Is Only as Good as Its Programme: Why the Venue Was Never the Product -->
+    <loc>https://firebean.net/edm/edm_EDM_024.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
