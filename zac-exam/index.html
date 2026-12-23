@@ -133,7 +133,7 @@ const PAPERS = [{"subject": "Biology", "code": "biology", "exam": {"date": "2027
 
 /* ============ STATE ============ */
 const KEY='zacmock_v1';
-const PARENT_PIN='4821';
+const PARENT_PIN='1110';
 let S = load();
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{subs:{}} }catch(e){ return {subs:{}} } }
 function save(){ localStorage.setItem(KEY, JSON.stringify(S)) }
