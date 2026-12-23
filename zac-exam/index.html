@@ -107,10 +107,13 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--acc)}
   max-height:60vh;overflow:auto}
 .passage h3{margin:0 0 10px;font-size:17px}
 .passage p{margin:0 0 12px;font-size:15px;line-height:1.75}
+sup{font-size:.72em;vertical-align:super;line-height:0}
 @media(max-width:820px){
   .layout{grid-template-columns:1fr}
   .sidenav{position:static;order:-1}
-  .qdots{max-height:96px;overflow:auto}
+  .qdots{max-height:112px;overflow-y:auto;overflow-x:hidden;padding-right:4px}
+  .bar-in{padding:0 14px}
+  .bar-in .btn.primary{flex:1 1 100%;margin-top:4px;text-align:center}
   .big{font-size:36px}
 }
 </style>
@@ -133,6 +136,7 @@ function st(code){
 }
 const app=document.getElementById('app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>esc(s).replace(/\^(-?\d+)/g,'<sup>$1</sup>').replace(/\b(sqrt)\(([^)]*)\)/g,'√($2)');
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 
 /* ============ ROUTER ============ */
@@ -265,7 +269,7 @@ function renderQ(q,s){
     inner=`<div class="opts">`+q.options.map((o,i)=>
       `<label class="opt ${s.ans[q.id]===i?'sel':''}" onclick="pick('${q.id}',${i})">
         <input type="radio" name="${q.id}" ${s.ans[q.id]===i?'checked':''} onclick="event.stopPropagation();pick('${q.id}',${i})">
-        <span class="lbl">${'ABCD'[i]}</span><span>${esc(o)}</span></label>`).join('')+`</div>`;
+        <span class="lbl">${'ABCD'[i]}</span><span>${fmt(o)}</span></label>`).join('')+`</div>`;
   } else if(q.type==='short'){
     inner=`<textarea placeholder="Write your answer here…" oninput="ans('${q.id}',this.value)">${esc(s.ans[q.id]||'')}</textarea>`;
   } else {
@@ -273,14 +277,14 @@ function renderQ(q,s){
     inner=`<div class="paper-note">📝 Work this out <b>on paper</b>, showing every step. Write your final answer below, then mark yourself against the scheme when you finish.</div>`;
     inner+=parts.map(pt=>`<div class="part">
       <div class="part-lbl">${esc(pt.label||'')} <span style="color:var(--dim);font-weight:500">[${pt.marks} mark${pt.marks>1?'s':''}]</span></div>
-      <div class="stem" style="font-size:15px">${esc(pt.stem||'')}</div>
+      <div class="stem" style="font-size:15px">${fmt(pt.stem||'')}</div>
       <textarea placeholder="Final answer / key steps…" oninput="ans('${q.id}:${pt.label}',this.value)">${esc(s.ans[q.id+':'+pt.label]||'')}</textarea>
     </div>`).join('');
   }
   return `<div class="q" id="q-${q.id}">
     <div class="q-head"><span class="q-id">${esc(q.id)}</span>
       <span class="q-marks">${q.marks} mark${q.marks>1?'s':''}</span></div>
-    <div class="stem">${esc(q.stem)}</div>${inner}</div>`;
+    <div class="stem">${fmt(q.stem)}</div>${inner}</div>`;
 }
 
 function pick(id,i){ const p=curPaper(); const s=st(p.code); s.ans[id]=i; save();
@@ -377,7 +381,7 @@ function renderReviewQ(q,s){
       let cls='opt';
       if(i===q.answer) cls+=' correct';
       else if(s.ans[q.id]===i) cls+=' wrong';
-      return `<div class="${cls}"><span class="lbl">${'ABCD'[i]}</span><span>${esc(o)}</span>
+      return `<div class="${cls}"><span class="lbl">${'ABCD'[i]}</span><span>${fmt(o)}</span>
         ${i===q.answer?'<span style="margin-left:auto;color:var(--ok);font-weight:700">✓</span>':''}
         ${(s.ans[q.id]===i&&i!==q.answer)?'<span style="margin-left:auto;color:var(--bad);font-weight:700">✗</span>':''}</div>`;
     }).join('')+`</div>`;
@@ -394,7 +398,7 @@ function renderReviewQ(q,s){
   }
   return `<div class="q" id="q-${q.id}">
     <div class="q-head"><span class="q-id">${esc(q.id)}</span><span class="q-marks">${q.marks} marks</span></div>
-    <div class="stem">${esc(q.stem)}</div>
+    <div class="stem">${fmt(q.stem)}</div>
     ${q.type==='mc'?inner:yourAns}
     ${q.explain?`<div class="explain"><h4>Why</h4>${esc(q.explain)}</div>`:''}
   </div>`;
