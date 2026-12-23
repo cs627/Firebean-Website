@@ -11,6 +11,17 @@
       "link": "https://wealth.hket.com/article/4241966/%E4%BB%8A%E6%97%A5%E6%B6%88%E8%B2%BB%E5%84%AA%E6%83%A0%EF%BD%9C%E6%BC%A2%E7%A7%91%E9%9B%BB%E8%85%A6%E9%96%8B%E5%80%89%E4%BD%8E%E8%87%B3-19%E3%80%80Outback%20Steakhouse%E5%88%B0%E6%9C%83%E5%A5%97%E9%A4%9088%E6%8A%98",
       "sentiment": "positive",
       "tags": ""
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Olympian City 奧海城（商場官方 Facebook）",
+      "platform": "社交媒體",
+      "author": "Olympian City 奧海城（商場官方專頁）",
+      "title": "奧海城商場 FB 推 Outback 聖誕大餐「HK$468 起」：四款主菜配龍蝦尾，羊架／豬扒報價較官方低 $20",
+      "summary": "奧海城商場官方 Facebook 專頁 2026-12-17 18:00（HKT）發帖推商場內 Outback（2 期 G76-77 號舖，訂座 2157 0668）的聖誕大餐：只限 12 月 23–27 日，四款主菜全部配龍蝦尾——燒日本宮崎 A5 和牛西冷 HK$578、香煎爆谷挪威三文魚 HK$498、燒澳洲羊架 HK$468、燒加拿大黑毛豬扒 HK$468，每份包括是日餐湯、黑糖麥包及前菜沙律二選一（香煎黑椒日式黃鰭吞拿魚／燒法國鴨胸悉尼沙律），另收加一服務費；帖文錄得 69 個反應、0 留言。價格與 Outback 官方公布（每位 $488 起、A5 和牛 $588、三文魚 $498）有出入：羊架及豬扒低 HK$20、和牛低 HK$10、三文魚一致，屬商場方沿用舊價或該分店差異，未經 Outback 官方確認。對品牌的意義：(1) 商場專頁主動為場內租戶做節日推廣，等於免費借用奧海城 8.3 萬粉絲的流量，是低成本的地區性曝光，值得主動向其他 9 間分店所屬商場複製同一做法；(2) 但同一套餐在商場渠道與官方渠道出現兩個價，會令消費者質疑定價透明度，亦削弱官方 App 訂座的",
+      "link": "https://www.facebook.com/OlympianCity",
+      "sentiment": "positive",
+      "tags": ""
     }
   ],
   "alerts": [],
@@ -18,8 +29,8 @@
   "recommendations": [],
   "coverage": {
     "target_sources": 46,
-    "checked_sources": 1,
-    "new_records": 1,
+    "checked_sources": 2,
+    "new_records": 2,
     "limitations": []
   }
 }

@@ -11,6 +11,17 @@
       "link": "https://www.facebook.com/outbacksteakhousehk",
       "sentiment": "positive",
       "tags": ""
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Outback 官方網站",
+      "platform": "新聞媒體",
+      "author": "Outback Steakhouse Hong Kong 官方網站編輯部",
+      "title": "【官網 12-14 更新版】聖誕到會多重禮遇：滿 $3,000 免運、送可口可樂分享歡樂派對套裝＋$100 現金券、加購 6 罐汽水多送 2 罐",
+      "summary": "Outback 官方網站「最新消息及推廣」頁 2026-12-14 更新版：聖誕到會多重禮遇，優惠期 2026-12-11 至 12-31——(1) 網上訂購滿 HK$3,000 即享免運費直送府上；(2) 惠顧任何到會套餐即送「可口可樂™ 分享歡樂派對套裝」乙份及 Outback $100 現金優惠券乙張；(3) 加購可口可樂或無糖可口可樂（6 罐裝）額外多送 2 罐；官網另註明節日派對訂單「每日限量供應，數量有限，送完即止」。與 2026-12-11 官方 FB 帖文版本比較：官網版把贈品由「可口可樂派對影相道具」升級為「分享歡樂派對套裝」，並新增「6 罐裝加購多送 2 罐」的加購誘因，同時保留 $100 現金券及滿 $3,000 免運。對品牌的意義：(1) 到會是 Outback 12 月唯一能與酒店自助餐正面搶家庭／公司派對預算的產品線，官網把優惠由「單次折扣」改成「加購階梯」，用可口可樂聯乘拉高每單件數與客單價，比直接減價更保護堂食價格體系；(2) 但官網版本完全未提 OB1226 全單 88 折碼（該碼只在 FB 及 HKET 報道出現），同一檔優惠在官網／社交／媒體三個渠",
+      "link": "https://www.outback.com.hk/news-and-promotions/page/1?lang=tc",
+      "sentiment": "positive",
+      "tags": ""
     }
   ],
   "alerts": [],
@@ -18,8 +29,8 @@
   "recommendations": [],
   "coverage": {
     "target_sources": 46,
-    "checked_sources": 1,
-    "new_records": 1,
+    "checked_sources": 2,
+    "new_records": 2,
     "limitations": []
   }
 }
