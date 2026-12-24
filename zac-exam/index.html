@@ -140,6 +140,8 @@ sup{font-size:.72em;vertical-align:super;line-height:0}
   a{text-decoration:none;color:#000}
 }
 
+.lnav{display:flex;gap:6px;flex:none}
+.bar-in .lnav .btn{flex:none;width:auto}
 .lhead{display:flex;align-items:center;gap:14px;margin:18px 0 14px;flex-wrap:wrap}
 .lcount{color:var(--dim);font-size:14px}
 .pill.go{background:rgba(31,111,235,.16);color:#8ec2ff;cursor:pointer;margin-left:8px}
@@ -729,8 +731,10 @@ function learn(code,idx){
     <button class="btn sm ghost" onclick="location.hash='/exam/${code}'">←</button>
     <b style="font-size:15px">${esc(p.subject)} — go through</b>
     <div class="spacer"></div>
-    <button class="btn sm ghost" onclick="location.hash='/learn/${code}/${n-1}'" ${n===0?'disabled':''}>◀ Prev</button>
-    <button class="btn sm primary" onclick="location.hash='/learn/${code}/${n+1}'" ${n===list.length-1?'disabled':''}>Next ▶</button>
+    <div class="lnav">
+      <button class="btn sm" onclick="location.hash='/learn/${code}/${n-1}'" ${n===0?'disabled':''}>◀ Prev</button>
+      <button class="btn sm primary" onclick="location.hash='/learn/${code}/${n+1}'" ${n===list.length-1?'disabled':''}>Next ▶</button>
+    </div>
   </div></div>
   <div class="wrap">
     <div class="lhead">
