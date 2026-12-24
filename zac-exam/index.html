@@ -698,10 +698,9 @@ function learn(code,idx){
       return `<div class="${cls}"><span class="lbl">${'ABCD'[i]}</span>
         <div style="flex:1"><div>${fmt(o)}</div>${why}</div>${tag}</div>`;
     }).join('')+`</div>`;
-    if(chose!==q.answer && q.why && q.why[q.answer]){
-      body+=`<div class="teach"><h4>Why ${'ABCD'[q.answer]} is right</h4>${esc(q.why[q.answer])}</div>`;
-      if(chose!==undefined && q.why[chose])
-        body+=`<div class="teach bad"><h4>What went wrong with ${'ABCD'[chose]}</h4>${esc(q.why[chose])}</div>`;
+    if(chose!==q.answer && chose!==undefined){
+      body+=`<div class="teach bad"><h4>Your mistake in one line</h4>
+        You picked <b>${'ABCD'[chose]}</b>. ${esc((q.why&&q.why[chose])?q.why[chose].replace(/^Wrong — /,''):'That option does not answer the question.')}</div>`;
     }
   } else if(q.type==='short'){
     const got=qStatus(q,ans,s.marked).got||0, max=q.marks;
