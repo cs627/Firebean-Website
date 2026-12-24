@@ -191,6 +191,7 @@ const CONCEPTS = {"foodtests": {"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\
 /* ============ STATE ============ */
 const KEY='zacmock_v1';
 const PARENT_PIN='1110';
+const CLOUD='https://script.google.com/macros/s/AKfycbxxYkhToAa2ERt3IYnbQK3Fc6Ml8ywqTIEiD4w-vc3yM81f6Rc4TomkXbA8Co0Z7ldh8w/exec';
 let S = load();
 function load(){ try{ const d=JSON.parse(localStorage.getItem(KEY))||{}; d.subs=d.subs||{}; d.records=d.records||[]; return d }catch(e){ return {subs:{},records:[]} } }
 function save(){ localStorage.setItem(KEY, JSON.stringify(S)) }
@@ -222,6 +223,51 @@ const fmt=s=>esc(s).replace(/\^(-?\d+)/g,'<sup>$1</sup>').replace(/\b(sqrt)\(([^
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 
 
+/* ============ CLOUD SYNC ============ */
+let cloudTimer=null, cloudState='idle';
+function cloudPush(rec){
+  if(!CLOUD) return;
+  clearTimeout(cloudTimer);
+  cloudTimer=setTimeout(()=>{
+    try{
+      cloudState='sending';
+      fetch(CLOUD,{method:'POST',mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({subject:rec.subject, record:rec})})
+        .then(()=>{ cloudState='sent'; paintCloud() })
+        .catch(()=>{ cloudState='offline'; paintCloud() });
+    }catch(e){ cloudState='offline'; paintCloud() }
+  },2500);
+}
+function paintCloud(){
+  const el=document.getElementById('cloudstat'); if(!el) return;
+  const map={idle:'',sending:'☁️ Saving…',sent:'☁️ Saved to cloud',offline:'⚠️ Offline — saved on this device'};
+  el.textContent=map[cloudState]||'';
+}
+function cloudPull(done){
+  if(!CLOUD) return done&&done(0);
+  const name='__zaccloud'+Date.now();
+  window[name]=function(d){
+    let n=0;
+    try{
+      (d.records||[]).forEach(r=>{
+        if(!r||!r.id) return;
+        S.records=S.records||[];
+        const i=S.records.findIndex(x=>x.id===r.id);
+        if(i<0){ S.records.push(r); n++ }
+        else if((r.at||'')>(S.records[i].at||'')){ S.records[i]=r; n++ }
+      });
+      if(n) save();
+    }catch(e){}
+    done&&done(n);
+  };
+  const s=document.createElement('script');
+  s.src=CLOUD+'?callback='+name+'&t='+Date.now();
+  s.onerror=()=>{ done&&done(0) };
+  document.head.appendChild(s);
+  setTimeout(()=>{ try{ delete window[name] }catch(e){} },15000);
+}
+
 /* ============ RESULT RECORDS ============ */
 function snapshot(p,s){
   const m=autoMark(p,s);
@@ -242,6 +288,7 @@ function currentRec(p,s){
   r.marked=JSON.parse(JSON.stringify(s.marked||{}));
   r.at=new Date().toISOString();
   save();
+  cloudPush(r);
   return r;
 }
 function earned(rec,key,sch){
@@ -551,6 +598,7 @@ function review(p,s){
     <b style="font-size:15px">${esc(p.subject)} — review</b>
     <div class="spacer"></div>
     <div class="timer" id="live">0</div>
+    <span id="cloudstat" style="font-size:11.5px;color:var(--dim);margin-right:8px"></span>
     <button class="btn sm primary" onclick="location.hash='/learn/${p.code}/0'">Go through ▶</button>
     <button class="btn sm" onclick="exportResults()">Send to parent</button>
     <button class="btn sm" onclick="redo('${p.code}')">Retake</button>
@@ -844,16 +892,37 @@ function parent(){
   });
   app.innerHTML=`<div class="wrap">
     <header><h1>Parent view</h1><div class="spacer"></div>
+      <button class="btn sm ghost" onclick="syncNow()">☁️ Sync</button>
       <button class="btn sm ghost" onclick="exportResults()">Export results</button>
       <label class="btn sm ghost" style="cursor:pointer;margin:0">Import
         <input type="file" accept=".json,application/json" style="display:none" onchange="importResults(this)"></label>
       <button class="btn sm ghost" onclick="printReport()">Print</button>
       <button class="btn sm ghost" onclick="sessionStorage.removeItem('pin');location.hash='/'">Lock</button>
     </header>
-    <h2 style="margin:26px 0 10px">Results</h2>
+    <h2 style="margin:26px 0 10px">Results <span id="cloudnote" style="font-size:12px;color:var(--dim);font-weight:400"></span></h2>
     ${recRows()}
     <h2 style="margin:34px 0 10px">Answer key — every question</h2>
     ${body}</div>`;
+  if(!window.__cloudPulled){
+    window.__cloudPulled=1;
+    const note=document.getElementById('cloudnote');
+    if(note) note.textContent='· checking cloud…';
+    cloudPull(n=>{
+      const el=document.getElementById('cloudnote');
+      if(el) el.textContent = n? `· ☁️ ${n} new from cloud` : '· ☁️ up to date';
+      if(n) parent();
+    });
+  }
+}
+function syncNow(){
+  const el=document.getElementById('cloudnote');
+  if(el) el.textContent='· syncing…';
+  window.__cloudPulled=1;
+  cloudPull(n=>{
+    const e2=document.getElementById('cloudnote');
+    if(e2) e2.textContent = n? `· ☁️ ${n} new record${n>1?'s':''}` : '· ☁️ already up to date';
+    if(n) parent();
+  });
 }
 
 function parentRec(id){
