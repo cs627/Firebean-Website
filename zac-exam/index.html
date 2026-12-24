@@ -1197,6 +1197,7 @@ function recScheme(obj,key,rec){
   return `<div class="scheme"><h4>${a?`AI marking — ${got}/${obj.marks} awarded`:(blank?`Not answered — 0/${obj.marks}`:'Not yet marked')}</h4>
     <ul style="list-style:none;padding:0;margin:0 0 10px">${pts}</ul>
     ${obj.answer?`<div style="font-size:14px"><b>Model answer:</b> ${esc(obj.answer)}</div>`:''}
+    ${a&&a.note?`<div class="ainote">🤖 ${esc(a.note)}</div>`:''}
     ${obj.accept&&obj.accept.length?`<div style="font-size:13px;color:var(--dim);margin-top:6px">Also accept: ${obj.accept.map(esc).join(' · ')}</div>`:''}</div>`;
 }
 
