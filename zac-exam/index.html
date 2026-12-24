@@ -340,9 +340,10 @@ function hlText(text,a){
   });
   return out;
 }
-function aiScheme(obj,key,s){
+function aiScheme(obj,key,s,ansText){
   const sch=obj.scheme||[]; if(!sch.length) return '';
   const a=aiEntry(s,key);
+  const blank=!String(ansText||'').trim();
   const max=sch.reduce((n,x)=>n+x.mark,0);
   const got=sch.reduce((n,x,i)=>n+((a&&a.pts&&a.pts[i])?x.mark:0),0);
   const pts=sch.map((x,i)=>{
@@ -351,11 +352,11 @@ function aiScheme(obj,key,s){
       <span>${esc(x.point)}</span><b>[${x.mark}]</b></li>`;
   }).join('');
   const note=a&&a.note?`<div class="ainote">🤖 ${esc(a.note)}</div>`:'';
-  const head = a ? `AI marking — ${got} of ${max}` : 'Marking scheme';
-  const cls  = a ? (got>=max?'good':(got>0?'part':'bad')) : 'pending';
+  const head = a ? `AI marking — ${got} of ${max}` : (blank ? `Not answered — 0 of ${max}` : 'Marking scheme');
+  const cls  = a ? (got>=max?'good':(got>0?'part':'bad')) : (blank?'blank':'pending');
+  const wait = (!a && !blank) ? `<div class="ainote">🤖 AI 正在批改…</div>` : '';
   return `<div class="teach ${cls}"><h4>${head}</h4><ul class="mlist">${pts}</ul>
-    ${obj.answer?`<div class="model"><b>Model answer:</b> ${esc(obj.answer)}</div>`:''}
-    ${a?'':`<div class="ainote">🤖 AI 正在批改…</div>`}${note}</div>`;
+    ${obj.answer?`<div class="model"><b>Model answer:</b> ${esc(obj.answer)}</div>`:''}${wait}${note}</div>`;
 }
 
 /* ============ RESULT RECORDS ============ */
@@ -792,13 +793,13 @@ function renderReviewQ(q,s){
     }).join('')+`</div>`;
   } else if(q.type==='short'){
     yourAns=`<div class="teach"><h4>Your answer</h4><div class="zans">${hlText(s.ans[q.id]||'(blank)',aiEntry(s,q.id))}</div></div>`;
-    yourAns+=aiScheme(q,q.id,s);
+    yourAns+=aiScheme(q,q.id,s,s.ans[q.id]);
   } else {
     const parts=q.parts||[];
     yourAns=parts.map(pt=>{ const k=q.id+':'+pt.label;
       return `<div class="part"><div class="part-lbl">${esc(pt.label)}</div>${figHtml(pt.figure)}
       <div class="teach"><h4>Your answer</h4><div class="zans">${hlText(s.ans[k]||'(blank)',aiEntry(s,k))}</div></div>
-      ${aiScheme(pt,k,s)}</div>`; }).join('');
+      ${aiScheme(pt,k,s,s.ans[k])}</div>`; }).join('');
     inner=yourAns;
   }
   return `<div class="q" id="q-${q.id}">
@@ -919,14 +920,14 @@ function learn(code,idx){
     }
   } else if(q.type==='short'){
     body=`<div class="teach"><h4>Your answer</h4><div class="zans">${hlText(ans[q.id]||'(blank)',aiEntry(s,q.id))}</div></div>`;
-    body+=aiScheme(q,q.id,s);
+    body+=aiScheme(q,q.id,s,s.ans[q.id]);
   } else {
     body=(q.parts||[]).map(pt=>{
       const key=q.id+':'+pt.label;
       return `<div class="part"><div class="part-lbl">${esc(pt.label)} · ${pt.marks} marks</div>
         <div class="stem" style="font-size:15px">${fmt(pt.stem||'')}</div>${figHtml(pt.figure)}
         <div class="teach"><h4>Your answer</h4><div class="zans">${hlText(ans[key]||'(blank)',aiEntry(s,key))}</div></div>
-        ${aiScheme(pt,key,s)}</div>`;
+        ${aiScheme(pt,key,s,s.ans[key])}</div>`;
     }).join('');
   }
 
@@ -1187,12 +1188,13 @@ function renderRecQ(q,rec){
 function recScheme(obj,key,rec){
   const sch=obj.scheme||[]; if(!sch.length) return '';
   const a=(rec.ai||{})[key];
+  const blank=!String((rec.ans||{})[key]||'').trim();
   const got=sch.reduce((n,x,i)=>n+((a&&a.pts&&a.pts[i])?x.mark:0),0);
   const pts=sch.map((x,i)=>{
     const ok=!!(a&&a.pts&&a.pts[i]);
     return `<li style="color:${ok?'var(--ok)':'var(--dim)'}">${ok?'✓':'○'} ${esc(x.point)} <b>[${x.mark}]</b></li>`;
   }).join('');
-  return `<div class="scheme"><h4>AI marking — ${got}/${obj.marks} awarded</h4>
+  return `<div class="scheme"><h4>${a?`AI marking — ${got}/${obj.marks} awarded`:(blank?`Not answered — 0/${obj.marks}`:'Not yet marked')}</h4>
     <ul style="list-style:none;padding:0;margin:0 0 10px">${pts}</ul>
     ${obj.answer?`<div style="font-size:14px"><b>Model answer:</b> ${esc(obj.answer)}</div>`:''}
     ${obj.accept&&obj.accept.length?`<div style="font-size:13px;color:var(--dim);margin-top:6px">Also accept: ${obj.accept.map(esc).join(' · ')}</div>`:''}</div>`;
