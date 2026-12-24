@@ -139,6 +139,44 @@ sup{font-size:.72em;vertical-align:super;line-height:0}
   .wrap{max-width:none;padding:0}
   a{text-decoration:none;color:#000}
 }
+
+.lhead{display:flex;align-items:center;gap:14px;margin:18px 0 14px;flex-wrap:wrap}
+.lcount{color:var(--dim);font-size:14px}
+.pill.go{background:rgba(31,111,235,.16);color:#8ec2ff;cursor:pointer;margin-left:8px}
+.pill.ok{background:rgba(51,196,122,.16);color:#5fe3a1}
+.pill.bad{background:rgba(240,90,90,.16);color:#ff8f8f}
+.pill.part{background:rgba(240,180,60,.16);color:#ffcf6b}
+.pill.blank{background:rgba(150,160,175,.16);color:#a9b6c6}
+.qbig{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+.big-stem{font-size:19px;line-height:1.55;margin-bottom:16px}
+.opt-why{font-size:13.5px;color:var(--dim);margin-top:4px;line-height:1.5}
+.tag{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+     padding:3px 8px;border-radius:20px;white-space:nowrap}
+.tag.ok{background:rgba(51,196,122,.18);color:#5fe3a1}
+.tag.bad{background:rgba(240,90,90,.18);color:#ff8f8f}
+.teach{margin-top:16px;border-radius:12px;padding:16px 18px;background:var(--panel2);
+       border-left:3px solid var(--line)}
+.teach h4{margin:0 0 8px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+.teach.good{border-left-color:#33c47a}
+.teach.part{border-left-color:#f0b43c}
+.teach.bad{border-left-color:#f05a5a}
+.teach.plain{border-left-color:#1f6feb}
+ul.mlist{list-style:none;padding:0;margin:0 0 12px}
+ul.mlist li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+ul.mlist li:last-child{border-bottom:0}
+ul.mlist .mk{font-weight:700;width:16px;flex:none}
+ul.mlist li.on .mk{color:#33c47a}
+ul.mlist li.off{color:var(--dim)}
+ul.mlist li b{margin-left:auto;color:var(--dim);font-weight:600;font-size:12.5px}
+.model{margin-top:10px;font-size:14.5px;background:rgba(51,196,122,.08);padding:12px;border-radius:10px}
+.also{font-size:13px;color:var(--dim);margin-top:8px}
+.lmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin:18px 0 40px}
+.ldot{padding:9px 4px;text-align:center;border-radius:8px;font-size:12px;cursor:pointer;
+      background:var(--panel2);border:1px solid var(--line);color:var(--dim)}
+.ldot.ok{border-color:rgba(51,196,122,.5);color:#5fe3a1}
+.ldot.bad{border-color:rgba(240,90,90,.5);color:#ff8f8f}
+.ldot.part{border-color:rgba(240,180,60,.5);color:#ffcf6b}
+.ldot.now{outline:2px solid #1f6feb;outline-offset:1px;color:#fff;font-weight:700}
 </style>
 </head>
 <body>
@@ -275,6 +313,7 @@ function route(){
   const h=location.hash.replace('#','')||'/';
   if(h==='/') return home();
   if(h.startsWith('/exam/')) return exam(h.split('/')[2]);
+  if(h.startsWith('/learn/')){ const a=h.split('/'); return learn(a[2], parseInt(a[3]||'0',10)) }
   if(h.startsWith('/parent/rec/')) return parentRec(h.split('/')[3]);
   if(h==='/parent') return parent();
   home();
@@ -293,6 +332,7 @@ function home(){
     const nice=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
     cards+=`<div class="card" onclick="location.hash='/exam/${p.code}'">
       <span class="pill ${done?'done':''}">${done?'✓ '+s.score+'/'+max:'Not started'}</span>
+      ${done?`<span class="pill go" onclick="event.stopPropagation();location.hash='/learn/${p.code}/0'">Go through ▶</span>`:''}
       <h3>${esc(p.subject)}</h3>
       <div class="meta">
         📅 ${day}, ${nice} · ${p.exam.start}<br>
@@ -503,6 +543,7 @@ function review(p,s){
     <b style="font-size:15px">${esc(p.subject)} — review</b>
     <div class="spacer"></div>
     <div class="timer" id="live">0</div>
+    <button class="btn sm primary" onclick="location.hash='/learn/${p.code}/0'">Go through ▶</button>
     <button class="btn sm" onclick="exportResults()">Send to parent</button>
     <button class="btn sm" onclick="redo('${p.code}')">Retake</button>
   </div></div>
@@ -599,6 +640,129 @@ function redo(code){
 function resetAll(){
   if(!confirm('Reset ALL papers and clear every answer?')) return;
   S={subs:{}}; save(); location.hash='/'; route();
+}
+
+
+/* ============ GO THROUGH (teacher mode) ============ */
+function learnList(p){
+  const out=[]; p.sections.forEach(sec=>sec.questions.forEach(q=>out.push({sec,q})));
+  return out;
+}
+function qStatus(q,ans,marked){
+  if(q.type==='mc'){
+    const c=ans[q.id];
+    if(c===undefined) return {key:'blank',label:'Not answered',icon:'○'};
+    return c===q.answer ? {key:'ok',label:'Correct',icon:'✓'}
+                        : {key:'bad',label:'Wrong',icon:'✗'};
+  }
+  let got=0,max=0;
+  if(q.type==='short'){
+    (q.scheme||[]).forEach((x,i)=>{ max+=x.mark; if(marked&&marked[q.id+'_'+i]) got+=x.mark });
+  } else {
+    (q.parts||[]).forEach(pt=>{
+      const k=q.id+':'+pt.label;
+      (pt.scheme||[]).forEach((x,i)=>{ max+=x.mark; if(marked&&marked[k+'_'+i]) got+=x.mark });
+    });
+  }
+  if(!max) return {key:'blank',label:'Not marked',icon:'○'};
+  if(got>=max) return {key:'ok',label:'Full marks '+got+'/'+max,icon:'✓',got,max};
+  if(got>0) return {key:'part',label:'Partly '+got+'/'+max,icon:'◐',got,max};
+  return {key:'bad',label:'No marks 0/'+max,icon:'✗',got:0,max};
+}
+
+function learn(code,idx){
+  const p=PAPERS.find(x=>x.code===code); if(!p){ location.hash='/'; return }
+  const s=st(code), list=learnList(p);
+  if(!s.submitted){ location.hash='/exam/'+code; return }
+  const n=Math.max(0,Math.min(list.length-1,idx||0));
+  const {sec,q}=list[n];
+  const stt=qStatus(q,s.ans||{},s.marked||{});
+  const ans=s.ans||{};
+
+  let body='';
+  if(q.type==='mc'){
+    const chose=ans[q.id];
+    body=`<div class="opts">`+q.options.map((o,i)=>{
+      let cls='opt';
+      if(i===q.answer) cls+=' correct';
+      else if(chose===i) cls+=' wrong';
+      const tag = i===q.answer ? '<span class="tag ok">correct answer</span>'
+                : (chose===i ? '<span class="tag bad">you chose this</span>' : '');
+      const why=(q.why&&q.why[i])?`<div class="opt-why">${esc(q.why[i])}</div>`:'';
+      return `<div class="${cls}"><span class="lbl">${'ABCD'[i]}</span>
+        <div style="flex:1"><div>${fmt(o)}</div>${why}</div>${tag}</div>`;
+    }).join('')+`</div>`;
+    if(chose!==q.answer && q.why && q.why[q.answer]){
+      body+=`<div class="teach"><h4>Why ${'ABCD'[q.answer]} is right</h4>${esc(q.why[q.answer])}</div>`;
+      if(chose!==undefined && q.why[chose])
+        body+=`<div class="teach bad"><h4>What went wrong with ${'ABCD'[chose]}</h4>${esc(q.why[chose])}</div>`;
+    }
+  } else if(q.type==='short'){
+    const got=qStatus(q,ans,s.marked).got||0, max=q.marks;
+    body=`<div class="teach"><h4>Your answer</h4><div class="zans">${esc(ans[q.id]||'(blank)')}</div></div>`;
+    body+=learnScheme(q,q.id,q.scheme,s.marked,got,max);
+  } else {
+    body=(q.parts||[]).map(pt=>{
+      const key=q.id+':'+pt.label;
+      let got=0,max=0;
+      (pt.scheme||[]).forEach((x,i)=>{ max+=x.mark; if(s.marked&&s.marked[key+'_'+i]) got+=x.mark });
+      return `<div class="part"><div class="part-lbl">${esc(pt.label)} · ${pt.marks} marks</div>
+        <div class="stem" style="font-size:15px">${fmt(pt.stem||'')}</div>${figHtml(pt.figure)}
+        <div class="teach"><h4>Your answer</h4><div class="zans">${esc(ans[key]||'(blank)')}</div></div>
+        ${learnScheme(pt,key,pt.scheme,s.marked,got,max)}</div>`;
+    }).join('');
+  }
+
+  const dots=list.map((it,i)=>{
+    const st2=qStatus(it.q,ans,s.marked);
+    return `<div class="ldot ${st2.key} ${i===n?'now':''}" onclick="location.hash='/learn/${code}/${i}'"
+      title="${esc(it.q.id)} — ${esc(st2.label)}">${esc(it.q.id)}</div>`;
+  }).join('');
+
+  app.innerHTML=`
+  <div class="bar"><div class="bar-in">
+    <button class="btn sm ghost" onclick="location.hash='/exam/${code}'">←</button>
+    <b style="font-size:15px">${esc(p.subject)} — go through</b>
+    <div class="spacer"></div>
+    <button class="btn sm ghost" onclick="location.hash='/learn/${code}/${n-1}'" ${n===0?'disabled':''}>◀ Prev</button>
+    <button class="btn sm primary" onclick="location.hash='/learn/${code}/${n+1}'" ${n===list.length-1?'disabled':''}>Next ▶</button>
+  </div></div>
+  <div class="wrap">
+    <div class="lhead">
+      <div><span class="pill ${stt.key}">${stt.icon} ${esc(stt.label)}</span></div>
+      <div class="lcount">Question <b>${n+1}</b> of ${list.length} · ${esc(sec.title)}</div>
+    </div>
+    <div class="qbig">
+      <div class="q-head"><span class="q-id">${esc(q.id)}</span>
+        <span class="q-marks">${q.marks} mark${q.marks>1?'s':''}</span></div>
+      <div class="stem big-stem">${fmt(q.stem)}</div>
+      ${figHtml(q.figure)}
+      ${body}
+      ${q.explain?`<div class="explain"><h4>Why this matters</h4>${esc(q.explain)}</div>`:''}
+    </div>
+    <div class="lmap">${dots}</div>
+  </div>`;
+  window.scrollTo(0,0);
+  document.onkeydown=e=>{
+    if(e.key==='ArrowRight'&&n<list.length-1) location.hash='/learn/${code}/'+(n+1);
+    if(e.key==='ArrowLeft'&&n>0) location.hash='/learn/${code}/'+(n-1);
+  };
+}
+
+function learnScheme(obj,key,sch,marked,got,max){
+  if(!sch||!sch.length) return '';
+  const pts=sch.map((x,i)=>{
+    const ok=marked&&marked[key+'_'+i];
+    return `<li class="${ok?'on':'off'}"><span class="mk">${ok?'✓':'○'}</span>
+      <span>${esc(x.point)}</span><b>[${x.mark}]</b></li>`;
+  }).join('');
+  const missed=sch.filter((x,i)=>!(marked&&marked[key+'_'+i])).length;
+  return `<div class="teach ${got>=max?'good':(got>0?'part':'bad')}">
+    <h4>Marking scheme — you got ${got} of ${max}${missed?` · ${missed} point${missed>1?'s':''} missed`:''}</h4>
+    <ul class="mlist">${pts}</ul>
+    ${obj.answer?`<div class="model"><b>Model answer:</b> ${esc(obj.answer)}</div>`:''}
+    ${obj.accept&&obj.accept.length?`<div class="also">Also accept: ${obj.accept.map(esc).join(' · ')}</div>`:''}
+  </div>`;
 }
 
 /* ============ PARENT ============ */
