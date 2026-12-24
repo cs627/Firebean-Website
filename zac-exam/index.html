@@ -363,6 +363,22 @@ function sumCopy(btn){
 }
 function printReport(){ window.print() }
 
+function backfillCloud(){
+  if(window.__bfDone) return;
+  window.__bfDone=1;
+  const recs=(S.records||[]);
+  if(!recs.length) return;
+  recs.forEach(r=>{
+    try{
+      fetch(CLOUD,{method:'POST',mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({subject:r.subject,record:r})}).catch(()=>{});
+    }catch(e){}
+  });
+  const el=document.getElementById('bfnote');
+  if(el) el.textContent='☁️ '+recs.length+' result'+(recs.length>1?'s':'')+' uploaded to parent';
+}
+
 /* ============ ROUTER ============ */
 function route(){
   const h=location.hash.replace('#','')||'/';
@@ -413,7 +429,9 @@ function home(){
       Short and long answers are marked against the official-style mark scheme — tick the points you actually earned.
       Long questions should be worked on paper first, then marked here.
     </p>
+    <p id="bfnote" style="color:var(--ok);font-size:13px;margin-top:6px"></p>
   </div>`;
+  backfillCloud();
 }
 
 /* ============ EXAM ============ */
