@@ -168,6 +168,8 @@ ul.mlist li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--l
 ul.mlist li:last-child{border-bottom:0}
 ul.mlist .mk{font-weight:700;width:16px;flex:none}
 ul.mlist li.on .mk{color:#33c47a}
+ul.mlist li.part .mk{color:#f0b43c}
+ul.mlist li.part{color:#e8d5a8}
 ul.mlist li.off{color:var(--dim)}
 ul.mlist li b{margin-left:auto;color:var(--dim);font-weight:600;font-size:12.5px}
 .model{margin-top:10px;font-size:14.5px;background:rgba(51,196,122,.08);padding:12px;border-radius:10px}
@@ -314,9 +316,14 @@ function cloudPull(done){
 
 /* ============ AI MARKING ============ */
 function aiEntry(s,key){ return (s.ai||{})[key] }
+function ptMark(v,x){
+  if(v===true) return x.mark;
+  if(typeof v==='number') return Math.max(0,Math.min(v,x.mark));
+  return 0;
+}
 function aiEarned(s,key,sch){
   const a=aiEntry(s,key); let n=0;
-  if(a&&a.pts) (sch||[]).forEach((x,i)=>{ if(a.pts[i]) n+=x.mark });
+  if(a&&a.pts) (sch||[]).forEach((x,i)=>{ n+=ptMark(a.pts[i],x) });
   return n;
 }
 function aiPending(p,s){
@@ -345,11 +352,13 @@ function aiScheme(obj,key,s,ansText){
   const a=aiEntry(s,key);
   const blank=!String(ansText||'').trim();
   const max=sch.reduce((n,x)=>n+x.mark,0);
-  const got=sch.reduce((n,x,i)=>n+((a&&a.pts&&a.pts[i])?x.mark:0),0);
+  const got=sch.reduce((n,x,i)=>n+ptMark(a&&a.pts&&a.pts[i],x),0);
   const pts=sch.map((x,i)=>{
-    const ok=!!(a&&a.pts&&a.pts[i]);
-    return `<li class="${ok?'on':'off'}"><span class="mk">${ok?'✓':'○'}</span>
-      <span>${esc(x.point)}</span><b>[${x.mark}]</b></li>`;
+    const m=ptMark(a&&a.pts&&a.pts[i],x);
+    const cls=m>=x.mark?'on':(m>0?'part':'off');
+    const icon=m>=x.mark?'✓':(m>0?'◐':'○');
+    return `<li class="${cls}"><span class="mk">${icon}</span>
+      <span>${esc(x.point)}</span><b>[${m}/${x.mark}]</b></li>`;
   }).join('');
   const note=a&&a.note?`<div class="ainote">🤖 ${esc(a.note)}</div>`:'';
   const head = a ? `AI marking — ${got} of ${max}` : (blank ? `Not answered — 0 of ${max}` : 'Marking scheme');
@@ -384,7 +393,7 @@ function currentRec(p,s){
 }
 function earned(rec,key,sch){
   const a=(rec.ai||{})[key]; let n=0;
-  if(a&&a.pts) (sch||[]).forEach((x,i)=>{ if(a.pts[i]) n+=x.mark });
+  if(a&&a.pts) (sch||[]).forEach((x,i)=>{ n+=ptMark(a.pts[i],x) });
   return n;
 }
 function recTotals(rec){
@@ -878,11 +887,11 @@ function qStatus(q,ans,marked){
   let got=0,max=0;
   const ai=(S.subs[window.__qc]||{}).ai||{};
   if(q.type==='short'){
-    (q.scheme||[]).forEach((x,i)=>{ max+=x.mark; const a=ai[q.id]; if(a&&a.pts&&a.pts[i]) got+=x.mark });
+    (q.scheme||[]).forEach((x,i)=>{ max+=x.mark; const a=ai[q.id]; got+=ptMark(a&&a.pts&&a.pts[i],x) });
   } else {
     (q.parts||[]).forEach(pt=>{
       const k=q.id+':'+pt.label, a=ai[k];
-      (pt.scheme||[]).forEach((x,i)=>{ max+=x.mark; if(a&&a.pts&&a.pts[i]) got+=x.mark });
+      (pt.scheme||[]).forEach((x,i)=>{ max+=x.mark; got+=ptMark(a&&a.pts&&a.pts[i],x) });
     });
   }
   if(!max) return {key:'blank',label:'Not marked',icon:'○'};
@@ -1189,10 +1198,11 @@ function recScheme(obj,key,rec){
   const sch=obj.scheme||[]; if(!sch.length) return '';
   const a=(rec.ai||{})[key];
   const blank=!String((rec.ans||{})[key]||'').trim();
-  const got=sch.reduce((n,x,i)=>n+((a&&a.pts&&a.pts[i])?x.mark:0),0);
+  const got=sch.reduce((n,x,i)=>n+ptMark(a&&a.pts&&a.pts[i],x),0);
   const pts=sch.map((x,i)=>{
-    const ok=!!(a&&a.pts&&a.pts[i]);
-    return `<li style="color:${ok?'var(--ok)':'var(--dim)'}">${ok?'✓':'○'} ${esc(x.point)} <b>[${x.mark}]</b></li>`;
+    const m=ptMark(a&&a.pts&&a.pts[i],x);
+    const col=m>=x.mark?'var(--ok)':(m>0?'#ffcf6b':'var(--dim)');
+    return `<li style="color:${col}">${m>=x.mark?'✓':(m>0?'◐':'○')} ${esc(x.point)} <b>[${m}/${x.mark}]</b></li>`;
   }).join('');
   return `<div class="scheme"><h4>${a?`AI marking — ${got}/${obj.marks} awarded`:(blank?`Not answered — 0/${obj.marks}`:'Not yet marked')}</h4>
     <ul style="list-style:none;padding:0;margin:0 0 10px">${pts}</ul>
