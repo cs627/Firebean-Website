@@ -22,6 +22,17 @@
       "link": "https://www.facebook.com/OlympianCity",
       "sentiment": "positive",
       "tags": ""
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Instagram (官方 @outbacksteakhousehk)",
+      "platform": "社交媒體",
+      "author": "Outback Steakhouse HK 官方 Instagram",
+      "title": "官方 IG「開箱 Outback 聖誕限定套餐」短片（2026-12-17）：逐項展示餐湯黑糖麥包、龍蝦尾主菜、加購甜品及節日特飲",
+      "summary": "Outback 香港官方 Instagram（@outbacksteakhousehk）2026-12-17 發佈「開箱」短片，以開箱形式逐項展示 12-23 至 12-27 聖誕限定套餐內容：是日餐湯＋黑糖麥包、前菜二選一（香煎吞拿魚沙律／燒法國鴨胸沙律）、主菜四選一全部配蒸龍蝦尾（燒加拿大黑毛豬扒、燒澳洲羊架、燒日本宮崎 A5 和牛西冷、香煎爆谷挪威三文魚）、需額外加購的甜品（朱古力心太軟／西班牙油條配雲呢拿雪糕）及節日特飲（Golden Noel、Cranberry Rose Fizz），帖文並以中英雙語呼籲致電分店訂座。對品牌的意義：(1) 官方在套餐開賣前 6 日（12-17）先出「開箱」短片，屬典型的內容預熱節奏，比 12-07 的靜態圖文帖更適合短片平台，值得作為下次節慶檔期的固定模板；(2) 短片文案把甜品與特飲標明「需額外加購」，與 12-07 FB 帖「加配」寫法一致，屬清楚的價格披露，減低現場爭議；(3) 但同一檔期官方在 FB（12-07、12-18）、IG（12-17）、官網（12-08、12-14）共發 5 個版本，賣點分散在「九折訂座／74 折外賣自取／8",
+      "link": "https://www.instagram.com/outbacksteakhousehk",
+      "sentiment": "positive",
+      "tags": ""
     }
   ],
   "alerts": [],
@@ -29,8 +40,8 @@
   "recommendations": [],
   "coverage": {
     "target_sources": 46,
-    "checked_sources": 2,
-    "new_records": 2,
+    "checked_sources": 3,
+    "new_records": 3,
     "limitations": []
   }
 }
