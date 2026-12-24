@@ -424,6 +424,23 @@ function importResults(inp){
   };
   rd.readAsText(f);
 }
+function shareRec(code){
+  const rec=(S.records||[]).filter(r=>r.code===code).sort((a,b)=>b.at.localeCompare(a.at))[0];
+  if(!rec) return alert('No saved result yet.');
+  const url=location.origin+location.pathname+'#/view/'+rec.id;
+  const box=document.createElement('div');
+  box.style.cssText='position:fixed;inset:0;background:rgba(6,10,16,.72);display:flex;align-items:center;justify-content:center;padding:20px;z-index:999';
+  box.innerHTML=`<div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:520px;width:100%">
+    <h3 style="margin:0 0 10px;font-size:17px">Share this result</h3>
+    <p style="color:var(--dim);font-size:13px;margin:0 0 10px">Send this link to a parent — it opens the marked paper on any device.</p>
+    <textarea readonly style="min-height:90px;font-size:13px">${esc(url)}</textarea>
+    <div class="row" style="gap:8px;margin-top:12px">
+      <button class="btn primary" style="flex:1" onclick="sumCopy(this)">Copy</button>
+      <button class="btn ghost" onclick="this.closest('div[style*=fixed]').remove()">Close</button>
+    </div></div>`;
+  document.body.appendChild(box);
+  box.querySelector('textarea').select();
+}
 function copySummary(id){
   const rec=(S.records||[]).find(r=>r.id===id); if(!rec) return;
   const t=recTotals(rec);
@@ -477,6 +494,7 @@ function route(){
   if(h==='/') return home();
   if(h.startsWith('/exam/')) return exam(h.split('/')[2]);
   if(h.startsWith('/learn/')){ const a=h.split('/'); return learn(a[2], parseInt(a[3]||'0',10)) }
+  if(h.startsWith('/view/')) return viewRec(h.split('/')[2]);
   if(h.startsWith('/parent/rec/')) return parentRec(h.split('/')[3]);
   if(h==='/parent') return parent();
   home();
@@ -743,6 +761,7 @@ function review(p,s){
     <div class="spacer"></div>
     <div class="timer" id="live">0</div>
     <span id="cloudstat" style="font-size:11.5px;color:var(--dim);margin-right:8px"></span>
+    <button class="btn sm" onclick="shareRec('${p.code}')">Copy link</button>
     <button class="btn sm primary" onclick="location.hash='/learn/${p.code}/0'">Go through ▶</button>
     <button class="btn sm" onclick="exportResults()">Send to parent</button>
     <button class="btn sm" onclick="redo('${p.code}')">Retake</button>
@@ -1066,6 +1085,43 @@ function syncNow(){
     if(e2) e2.textContent = n? `· ☁️ ${n} new record${n>1?'s':''}` : '· ☁️ already up to date';
     if(n) parent();
   });
+}
+
+function viewRec(id){
+  const rec=(S.records||[]).find(r=>r.id===id);
+  if(!rec){
+    app.innerHTML=`<div class="wrap"><div class="result center"><h2 style="margin-top:0">Loading result…</h2>
+      <p style="color:var(--dim)">Fetching from the cloud.</p></div></div>`;
+    cloudPull(n=>{
+      const r2=(S.records||[]).find(x=>x.id===id);
+      if(r2) viewRec(id);
+      else app.innerHTML=`<div class="wrap"><div class="result center"><h2 style="margin-top:0">Result not found</h2>
+        <p style="color:var(--dim)">This link may have expired, or the paper was not uploaded.</p>
+        <button class="btn" onclick="location.hash='/'">← Home</button></div></div>`;
+    });
+    return;
+  }
+  const p=PAPERS.find(x=>x.code===rec.code); if(!p){ location.hash='/'; return }
+  const t=recTotals(rec);
+  let body='';
+  p.sections.forEach(sec=>{
+    body+=`<div class="section-head"><h2>${esc(sec.title)}</h2></div>`;
+    sec.questions.forEach(q=>{ body+=renderRecQ(q,rec) });
+  });
+  app.innerHTML=`<div class="wrap">
+    <header><h1>${esc(rec.subject)}</h1><div class="spacer"></div>
+      <button class="btn sm ghost" onclick="printReport()">Print</button>
+      <button class="btn sm ghost" onclick="location.hash='/'">← Home</button></header>
+    <div class="result">
+      <div class="row" style="gap:26px">
+        <div><div class="big">${t.total}<span style="font-size:22px;color:var(--dim)">/${t.max}</span></div><div class="grade">Total</div></div>
+        <div><div class="big">${pct(t.total,t.max)}%</div><div class="grade">Percentage</div></div>
+        <div><div class="big">${rec.mc}<span style="font-size:22px;color:var(--dim)">/${rec.mcMax}</span></div><div class="grade">Multiple choice</div></div>
+        <div><div class="big">${t.self}</div><div class="grade">AI-marked</div></div>
+      </div>
+      <div class="grade" style="margin-top:10px">${new Date(rec.at).toLocaleString('en-GB')} · ${esc(p.exam.date)} · ${fmtDur(p.exam.duration_min)}</div>
+    </div>
+    ${body}</div>`;
 }
 
 function parentRec(id){
