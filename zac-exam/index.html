@@ -179,6 +179,13 @@ ul.mlist li b{margin-left:auto;color:var(--dim);font-weight:600;font-size:12.5px
 .ldot.bad{border-color:rgba(240,90,90,.5);color:#ff8f8f}
 .ldot.part{border-color:rgba(240,180,60,.5);color:#ffcf6b}
 .ldot.now{outline:2px solid #1f6feb;outline-offset:1px;color:#fff;font-weight:700}
+
+mark.hl{background:rgba(240,70,70,.22);color:#ff9a9a;padding:0 2px;border-radius:3px;
+        box-shadow:inset 0 -2px 0 rgba(240,70,70,.55)}
+.ainote{margin-top:10px;font-size:13.5px;color:#8ec2ff;background:rgba(31,111,235,.10);
+        border-radius:8px;padding:10px 12px;line-height:1.5}
+.teach.pending{border-left-color:#f0b43c}
+.teach.pending .ainote{color:#ffcf6b;background:rgba(240,180,60,.10)}
 </style>
 </head>
 <body>
@@ -196,7 +203,8 @@ let S = load();
 function load(){ try{ const d=JSON.parse(localStorage.getItem(KEY))||{}; d.subs=d.subs||{}; d.records=d.records||[]; return d }catch(e){ return {subs:{},records:[]} } }
 function save(){ localStorage.setItem(KEY, JSON.stringify(S)) }
 function st(code){
-  S.subs[code] = S.subs[code] || {ans:{},flag:{},marked:{},submitted:false,endsAt:null,startedAt:null,score:null,max:null};
+  S.subs[code] = S.subs[code] || {ans:{},flag:{},marked:{},ai:{},submitted:false,endsAt:null,startedAt:null,score:null,max:null};
+  S.subs[code].ai = S.subs[code].ai || {};
   return S.subs[code];
 }
 const app=document.getElementById('app');
@@ -244,6 +252,41 @@ function paintCloud(){
   const map={idle:'',sending:'☁️ Saving…',sent:'☁️ Saved to cloud',offline:'⚠️ Offline — saved on this device'};
   el.textContent=map[cloudState]||'';
 }
+function syncAiFromCloud(){
+  let changed=false;
+  (S.records||[]).forEach(r=>{
+    if(!r.ai||!r.code) return;
+    const sub=S.subs[r.code]; if(!sub) return;
+    const cur=sub.ai||{}, next=r.ai||{};
+    Object.keys(next).forEach(k=>{
+      const a=next[k];
+      if(!a) return;
+      const same=cur[k]&&cur[k].src===a.src&&JSON.stringify(cur[k].pts)===JSON.stringify(a.pts);
+      if(!same){ cur[k]=a; changed=true }
+    });
+    sub.ai=cur;
+  });
+  if(changed){ save(); }
+  return changed;
+}
+function startAiPoll(paper){
+  clearInterval(window.__aiPoll);
+  let tries=0;
+  window.__aiPoll=setInterval(()=>{
+    tries++;
+    if(tries>40){ clearInterval(window.__aiPoll); return }
+    cloudPull(()=>{
+      if(syncAiFromCloud()){
+        const p=PAPERS.find(x=>x.code===paper.code);
+        if(p){ const sub=st(p.code); recalc(p,sub);
+          if(location.hash==='/exam/'+p.code) review(p,sub);
+          else if(location.hash.startsWith('/learn/'+p.code)) learn(p.code, parseInt(location.hash.split('/')[3]||'0',10));
+        }
+        if(!aiPending(p||{sections:[]},st(paper.code))) clearInterval(window.__aiPoll);
+      }
+    });
+  },6000);
+}
 function cloudPull(done){
   if(!CLOUD) return done&&done(0);
   const name='__zaccloud'+Date.now();
@@ -266,6 +309,53 @@ function cloudPull(done){
   s.onerror=()=>{ done&&done(0) };
   document.head.appendChild(s);
   setTimeout(()=>{ try{ delete window[name] }catch(e){} },15000);
+}
+
+
+/* ============ AI MARKING ============ */
+function aiEntry(s,key){ return (s.ai||{})[key] }
+function aiEarned(s,key,sch){
+  const a=aiEntry(s,key); let n=0;
+  if(a&&a.pts) (sch||[]).forEach((x,i)=>{ if(a.pts[i]) n+=x.mark });
+  return n;
+}
+function aiPending(p,s){
+  let pending=false;
+  p.sections.forEach(sec=>sec.questions.forEach(q=>{
+    if(q.type==='mc') return;
+    if(q.type==='short'){ if(((s.ans||{})[q.id]||'').trim() && !aiEntry(s,q.id)) pending=true }
+    else (q.parts||[]).forEach(pt=>{ const k=q.id+':'+pt.label;
+      if(((s.ans||{})[k]||'').trim() && !aiEntry(s,k)) pending=true });
+  }));
+  return pending;
+}
+function hlText(text,a){
+  let out=esc(text||'');
+  if(!a||!a.hl||!a.hl.length) return out;
+  const quotes=a.hl.map(h=>h&&h.t).filter(Boolean).sort((x,y)=>y.length-x.length);
+  quotes.forEach(q=>{
+    const e=esc(q);
+    if(!e||out.indexOf(e)<0) return;
+    out=out.split(e).join('<mark class="hl">'+e+'</mark>');
+  });
+  return out;
+}
+function aiScheme(obj,key,s){
+  const sch=obj.scheme||[]; if(!sch.length) return '';
+  const a=aiEntry(s,key);
+  const max=sch.reduce((n,x)=>n+x.mark,0);
+  const got=sch.reduce((n,x,i)=>n+((a&&a.pts&&a.pts[i])?x.mark:0),0);
+  const pts=sch.map((x,i)=>{
+    const ok=!!(a&&a.pts&&a.pts[i]);
+    return `<li class="${ok?'on':'off'}"><span class="mk">${ok?'✓':'○'}</span>
+      <span>${esc(x.point)}</span><b>[${x.mark}]</b></li>`;
+  }).join('');
+  const note=a&&a.note?`<div class="ainote">🤖 ${esc(a.note)}</div>`:'';
+  const head = a ? `AI marking — ${got} of ${max}` : 'Marking scheme';
+  const cls  = a ? (got>=max?'good':(got>0?'part':'bad')) : 'pending';
+  return `<div class="teach ${cls}"><h4>${head}</h4><ul class="mlist">${pts}</ul>
+    ${obj.answer?`<div class="model"><b>Model answer:</b> ${esc(obj.answer)}</div>`:''}
+    ${a?'':`<div class="ainote">🤖 AI 正在批改…</div>`}${note}</div>`;
 }
 
 /* ============ RESULT RECORDS ============ */
@@ -292,7 +382,9 @@ function currentRec(p,s){
   return r;
 }
 function earned(rec,key,sch){
-  let n=0; (sch||[]).forEach((x,i)=>{ if(rec.marked&&rec.marked[key+'_'+i]) n+=x.mark }); return n;
+  const a=(rec.ai||{})[key]; let n=0;
+  if(a&&a.pts) (sch||[]).forEach((x,i)=>{ if(a.pts[i]) n+=x.mark });
+  return n;
 }
 function recTotals(rec){
   let self=0;
@@ -491,6 +583,7 @@ function renderExam(p){
     <button class="btn sm ghost" onclick="if(confirm('Leave? Your answers are saved.'))location.hash='/'">←</button>
     <b style="font-size:15px">${esc(p.subject)}</b>
     <div class="spacer"></div>
+    <button class="btn sm ghost" id="mutebtn" onclick="toggleMute(this)" title="Sound">🔊</button>
     <div class="timer" id="timer">--:--</div>
     <button class="btn sm primary" onclick="submitExam('${p.code}')">Finish &amp; mark</button>
   </div></div>
@@ -563,8 +656,33 @@ function updateProgress(p){
   const el=document.getElementById('progress'); if(el) el.textContent=`${done} / ${all} answered`;
 }
 
+let audioCtx=null, muted=false;
+function ensureAudio(){
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+  }catch(e){}
+}
+function beep(freq,dur,vol){
+  if(!audioCtx||muted) return;
+  const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.type='square'; o.frequency.value=freq;
+  const t=audioCtx.currentTime;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t+dur+0.02);
+}
+function toggleMute(btn){
+  muted=!muted;
+  btn.textContent = muted ? '🔇' : '🔊';
+  if(!muted) ensureAudio();
+}
 function startTimer(p){
   clearInterval(tick);
+  ensureAudio();
+  let lastSec=-1;
   const s=st(p.code);
   function frame(){
     const left=Math.max(0,s.endsAt-Date.now());
@@ -573,6 +691,13 @@ function startTimer(p){
     if(!t) return clearInterval(tick);
     t.textContent=`${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
     t.className='timer'+(left<300000?' crit':left<600000?' warn':'');
+    if(left<=60000 && left>0){
+      const s2=Math.ceil(left/1000);
+      if(s2!==lastSec){
+        lastSec=s2;
+        beep(s2<=10?1400:980, s2<=10?0.09:0.05, s2<=10?0.13:0.07);
+      }
+    }
     if(left<=0){ clearInterval(tick); submitExam(p.code,true) }
   }
   frame(); tick=setInterval(frame,1000);
@@ -586,6 +711,7 @@ function submitExam(code,auto){
   s.submitted=true; save();
   currentRec(p,s);
   location.hash='/exam/'+code; renderReviewTop(p,s);
+  startAiPoll(p);
 }
 
 function paperMax(p){ return p.sections.reduce((n,s)=>n+s.questions.reduce((m,q)=>m+q.marks,0),0) }
@@ -627,7 +753,7 @@ function review(p,s){
   </div></div>
   <div class="score">
     <div>MC auto-marked: <b>${mcGot}/${mcMax}</b></div>
-    <div>Self-marked: <b id="selfmark">0</b></div>
+    <div id="aistat">🤖 AI-marked: <b id="selfmark">0</b></div>
     <div class="spacer"></div>
     <div>TOTAL <b id="total">0</b> / ${paperMax(p)} <span id="pctv" class="grade"></span></div>
   </div>`;
@@ -646,14 +772,14 @@ function renderReviewQ(q,s){
         ${(s.ans[q.id]===i&&i!==q.answer)?'<span style="margin-left:auto;color:var(--bad);font-weight:700">✗</span>':''}</div>`;
     }).join('')+`</div>`;
   } else if(q.type==='short'){
-    yourAns=`<div style="margin-bottom:10px"><div class="grp" style="font-size:11px;color:var(--dim)">YOUR ANSWER</div>
-      <div style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:14px">${esc(s.ans[q.id]||'(blank)')}</div></div>`;
-    yourAns+=schemeBlock(q,s,q.id);
+    yourAns=`<div class="teach"><h4>Your answer</h4><div class="zans">${hlText(s.ans[q.id]||'(blank)',aiEntry(s,q.id))}</div></div>`;
+    yourAns+=aiScheme(q,q.id,s);
   } else {
     const parts=q.parts||[];
-    yourAns=parts.map(pt=>`<div class="part"><div class="part-lbl">${esc(pt.label)}</div>${figHtml(pt.figure)}
-      <div style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:14px">${esc(s.ans[q.id+':'+pt.label]||'(blank)')}</div>
-      ${schemeBlock(pt,s,q.id+':'+pt.label,true)}</div>`).join('');
+    yourAns=parts.map(pt=>{ const k=q.id+':'+pt.label;
+      return `<div class="part"><div class="part-lbl">${esc(pt.label)}</div>${figHtml(pt.figure)}
+      <div class="teach"><h4>Your answer</h4><div class="zans">${hlText(s.ans[k]||'(blank)',aiEntry(s,k))}</div></div>
+      ${aiScheme(pt,k,s)}</div>`; }).join('');
     inner=yourAns;
   }
   return `<div class="q" id="q-${q.id}">
@@ -690,8 +816,8 @@ function recalc(p,s){
   let self=0;
   p.sections.forEach(sec=>sec.questions.forEach(q=>{
     if(q.type==='mc') return;
-    if(q.type==='short'){ (q.scheme||[]).forEach((x,i)=>{ if(s.marked&&s.marked[q.id+'_'+i]) self+=x.mark }) }
-    else (q.parts||[]).forEach(pt=>{ (pt.scheme||[]).forEach((x,i)=>{ if(s.marked&&s.marked[q.id+':'+pt.label+'_'+i]) self+=x.mark }) });
+    if(q.type==='short') self+=aiEarned(s,q.id,q.scheme||[]);
+    else (q.parts||[]).forEach(pt=>{ self+=aiEarned(s,q.id+':'+pt.label,pt.scheme||[]) });
   }));
   const tot=mcGot+self, max=paperMax(p);
   s.score=tot; s.max=max; save();
@@ -708,7 +834,7 @@ function renderReviewTop(p,s){ review(p,s) }
 
 function redo(code){
   if(!confirm('Clear this paper and start again?')) return;
-  S.subs[code]={ans:{},flag:{},marked:{},submitted:false,endsAt:null,startedAt:null,score:null,max:null};
+  S.subs[code]={ans:{},flag:{},marked:{},ai:{},submitted:false,endsAt:null,startedAt:null,score:null,max:null};
   save(); location.hash='/exam/'+code;
 }
 function resetAll(){
@@ -730,12 +856,13 @@ function qStatus(q,ans,marked){
                         : {key:'bad',label:'Wrong',icon:'✗'};
   }
   let got=0,max=0;
+  const ai=(S.subs[window.__qc]||{}).ai||{};
   if(q.type==='short'){
-    (q.scheme||[]).forEach((x,i)=>{ max+=x.mark; if(marked&&marked[q.id+'_'+i]) got+=x.mark });
+    (q.scheme||[]).forEach((x,i)=>{ max+=x.mark; const a=ai[q.id]; if(a&&a.pts&&a.pts[i]) got+=x.mark });
   } else {
     (q.parts||[]).forEach(pt=>{
-      const k=q.id+':'+pt.label;
-      (pt.scheme||[]).forEach((x,i)=>{ max+=x.mark; if(marked&&marked[k+'_'+i]) got+=x.mark });
+      const k=q.id+':'+pt.label, a=ai[k];
+      (pt.scheme||[]).forEach((x,i)=>{ max+=x.mark; if(a&&a.pts&&a.pts[i]) got+=x.mark });
     });
   }
   if(!max) return {key:'blank',label:'Not marked',icon:'○'};
@@ -746,6 +873,7 @@ function qStatus(q,ans,marked){
 
 function learn(code,idx){
   const p=PAPERS.find(x=>x.code===code); if(!p){ location.hash='/'; return }
+  window.__qc=code;
   const s=st(code), list=learnList(p);
   if(!s.submitted){ location.hash='/exam/'+code; return }
   const n=Math.max(0,Math.min(list.length-1,idx||0));
@@ -771,18 +899,15 @@ function learn(code,idx){
         You picked <b>${'ABCD'[chose]}</b>. ${esc((q.why&&q.why[chose])?q.why[chose].replace(/^Wrong — /,''):'That option does not answer the question.')}</div>`;
     }
   } else if(q.type==='short'){
-    const got=qStatus(q,ans,s.marked).got||0, max=q.marks;
-    body=`<div class="teach"><h4>Your answer</h4><div class="zans">${esc(ans[q.id]||'(blank)')}</div></div>`;
-    body+=learnScheme(q,q.id,q.scheme,s.marked,got,max);
+    body=`<div class="teach"><h4>Your answer</h4><div class="zans">${hlText(ans[q.id]||'(blank)',aiEntry(s,q.id))}</div></div>`;
+    body+=aiScheme(q,q.id,s);
   } else {
     body=(q.parts||[]).map(pt=>{
       const key=q.id+':'+pt.label;
-      let got=0,max=0;
-      (pt.scheme||[]).forEach((x,i)=>{ max+=x.mark; if(s.marked&&s.marked[key+'_'+i]) got+=x.mark });
       return `<div class="part"><div class="part-lbl">${esc(pt.label)} · ${pt.marks} marks</div>
         <div class="stem" style="font-size:15px">${fmt(pt.stem||'')}</div>${figHtml(pt.figure)}
-        <div class="teach"><h4>Your answer</h4><div class="zans">${esc(ans[key]||'(blank)')}</div></div>
-        ${learnScheme(pt,key,pt.scheme,s.marked,got,max)}</div>`;
+        <div class="teach"><h4>Your answer</h4><div class="zans">${hlText(ans[key]||'(blank)',aiEntry(s,key))}</div></div>
+        ${aiScheme(pt,key,s)}</div>`;
     }).join('');
   }
 
@@ -987,15 +1112,14 @@ function renderRecQ(q,rec){
     <div class="explain"><h4>Zac's answer</h4>${chose===undefined?'<i>blank</i>':('<b>'+'ABCD'[chose]+'</b> — '+esc(q.options[chose]))}
       ${chose===q.answer?'<b style="color:var(--ok)"> · correct (+'+q.marks+')</b>':'<b style="color:var(--bad)"> · incorrect (0)</b>'}</div>`;
   } else if(q.type==='short'){
-    const got=earned(rec,q.id,q.scheme);
-    inner=`<div class="explain"><h4>Zac's answer</h4><div class="zans">${esc(ans[q.id]||'(blank)')}</div></div>`+
-      recScheme(q,q.id,rec,got);
+    inner=`<div class="explain"><h4>Zac's answer</h4><div class="zans">${hlText(ans[q.id]||'(blank)',(rec.ai||{})[q.id])}</div></div>`+
+      recScheme(q,q.id,rec);
   } else {
     inner=(q.parts||[]).map(pt=>{
-      const key=q.id+':'+pt.label, got=earned(rec,key,pt.scheme);
+      const key=q.id+':'+pt.label;
       return `<div class="part"><div class="part-lbl">${esc(pt.label)}</div>${figHtml(pt.figure)}
-        <div class="explain"><h4>Zac's answer</h4><div class="zans">${esc(ans[key]||'(blank)')}</div></div>
-        ${recScheme(pt,key,rec,got)}</div>`;
+        <div class="explain"><h4>Zac's answer</h4><div class="zans">${hlText(ans[key]||'(blank)',(rec.ai||{})[key])}</div></div>
+        ${recScheme(pt,key,rec)}</div>`;
     }).join('');
   }
   return `<div class="q" id="q-${q.id}"><div class="q-head"><span class="q-id">${esc(q.id)}</span>
@@ -1004,13 +1128,15 @@ function renderRecQ(q,rec){
     ${q.explain?`<div class="explain"><h4>Why</h4>${esc(q.explain)}</div>`:''}${conceptHtml(q)}</div>`;
 }
 
-function recScheme(obj,key,rec,got){
+function recScheme(obj,key,rec){
   const sch=obj.scheme||[]; if(!sch.length) return '';
+  const a=(rec.ai||{})[key];
+  const got=sch.reduce((n,x,i)=>n+((a&&a.pts&&a.pts[i])?x.mark:0),0);
   const pts=sch.map((x,i)=>{
-    const ok=rec.marked&&rec.marked[key+'_'+i];
+    const ok=!!(a&&a.pts&&a.pts[i]);
     return `<li style="color:${ok?'var(--ok)':'var(--dim)'}">${ok?'✓':'○'} ${esc(x.point)} <b>[${x.mark}]</b></li>`;
   }).join('');
-  return `<div class="scheme"><h4>Mark scheme — ${got}/${obj.marks} awarded</h4>
+  return `<div class="scheme"><h4>AI marking — ${got}/${obj.marks} awarded</h4>
     <ul style="list-style:none;padding:0;margin:0 0 10px">${pts}</ul>
     ${obj.answer?`<div style="font-size:14px"><b>Model answer:</b> ${esc(obj.answer)}</div>`:''}
     ${obj.accept&&obj.accept.length?`<div style="font-size:13px;color:var(--dim);margin-top:6px">Also accept: ${obj.accept.map(esc).join(' · ')}</div>`:''}</div>`;
