@@ -243,9 +243,30 @@ function copySummary(id){
   const rec=(S.records||[]).find(r=>r.id===id); if(!rec) return;
   const t=recTotals(rec);
   const txt=`${rec.subject} — mock exam result\nScore: ${t.total}/${t.max} (${pct(t.total,t.max)}%)\n`+
-            `Multiple choice: ${rec.mc}/${rec.mcMax}\nTaken: ${new Date(rec.at).toLocaleString('en-GB')}`;
-  navigator.clipboard?.writeText(txt).then(()=>alert('Summary copied — paste it into WhatsApp.'))
-    .catch(()=>prompt('Copy this summary:',txt));
+            `Multiple choice: ${rec.mc}/${rec.mcMax}\nSelf-marked: ${t.self}\n`+
+            `Taken: ${new Date(rec.at).toLocaleString('en-GB')}`;
+  const box=document.createElement('div');
+  box.style.cssText='position:fixed;inset:0;background:rgba(6,10,16,.72);display:flex;align-items:center;'+
+    'justify-content:center;padding:20px;z-index:999';
+  box.innerHTML=`<div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;
+      padding:22px;max-width:520px;width:100%">
+    <h3 style="margin:0 0 10px;font-size:17px">Result summary</h3>
+    <textarea readonly style="min-height:130px;font-size:14px">${esc(txt)}</textarea>
+    <div class="row" style="gap:8px;margin-top:12px">
+      <button class="btn primary" style="flex:1" onclick="sumCopy(this)">Copy</button>
+      <button class="btn ghost" onclick="this.closest('div[style*=fixed]').remove()">Close</button>
+    </div></div>`;
+  document.body.appendChild(box);
+  box.querySelector('textarea').select();
+}
+function sumCopy(btn){
+  const ta=btn.closest('div').parentElement.querySelector('textarea');
+  ta.select();
+  let ok=false;
+  try{ ok=document.execCommand('copy') }catch(e){}
+  if(!ok && navigator.clipboard){ navigator.clipboard.writeText(ta.value).catch(()=>{}) }
+  btn.textContent='Copied ✓';
+  setTimeout(()=>btn.textContent='Copy',1600);
 }
 function printReport(){ window.print() }
 
