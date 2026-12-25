@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-24T17:05:27.335758+00:00",
+  "generatedAt": "2026-12-25T17:04:18.140569+00:00",
   "run": {
-    "runDate": "2026-12-25",
+    "runDate": "2026-12-26",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-25"
+      "to": "2026-12-26"
     },
     "alerts": [
       {
@@ -27,9 +27,9 @@
     ]
   },
   "counts": {
-    "total": 291,
+    "total": 293,
     "media": 88,
-    "social": 203,
+    "social": 205,
     "maps": 66,
     "stores": 10
   },
@@ -3234,6 +3234,28 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback 聖誕套餐 開箱 IG 短片 龍蝦尾 12月23日至27日"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "Facebook (官方)",
+      "platform": "社交媒體",
+      "title": "官方 FB「聖誕『折』到會最後召集」：31/12 前訂到會套餐送 $100 堂食券、優惠碼 OB1226 享 88 折、滿 $3,000 免運",
+      "summary": "2026-12-24 官方 FB 以「Outback 重大機密／聖誕老人」橋段推聖誕到會最後召集：31/12 前落單可享 HK$100 堂食優惠券、輸入優惠碼 OB1226 享 88 折、滿 HK$3,000 免運費、送可口可樂派對道具套裝。帖文 7 個反應、0 留言、0 分享，屬本日新發佈。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid025Uq4y4dwjAN8AkbPJWU4D8PtHA8NQ75jXawC2xFK4LRvfTFSpeREyRZu4YexEWaAl",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, Outback Steakhouse HK, 聖誕到會, OB1226, 88折, Facebook 官方"
+    },
+    {
+      "date": "2026-12-13",
+      "source": "Threads (@recruit.com.hk)",
+      "platform": "社交媒體",
+      "title": "Threads 媒體帳號 @recruit.com.hk 以「打工仔餓底搵食團」角度介紹 Outback 四款新菜（爆谷三文魚／鴨胸沙律／海鮮意粉／牛肋條）",
+      "summary": "Recruit（招聘媒體）Threads「聖誕美食」帖文介紹 Outback 11 月起四款期間限定新菜，並提黑糖麥包可免費添；帖文 722 讚。屬本日補獲（2026-12-13 發佈），非本日新發佈。",
+      "link": "https://www.threads.com/@recruit.com.hk/post/Dg6S6-vEoCB",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 香煎爆谷挪威三文魚, 黑糖麥包, 新菜式, Threads"
     }
   ],
   "stores": [
@@ -5350,6 +5372,10 @@
       "count": 1
     },
     {
+      "date": "2026-12-13",
+      "count": 1
+    },
+    {
       "date": "2026-12-14",
       "count": 2
     },
@@ -5371,6 +5397,10 @@
     },
     {
       "date": "2026-12-23",
+      "count": 1
+    },
+    {
+      "date": "2026-12-24",
       "count": 1
     }
   ],

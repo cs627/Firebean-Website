@@ -2328,6 +2328,22 @@
       "summary": "Outback 香港官方 Instagram（@outbacksteakhousehk）2026-12-17 發佈「開箱」短片，以開箱形式逐項展示 12-23 至 12-27 聖誕限定套餐內容：是日餐湯＋黑糖麥包、前菜二選一（香煎吞拿魚沙律／燒法國鴨胸沙律）、主菜四選一全部配蒸龍蝦尾（燒加拿大黑毛豬扒、燒澳洲羊架、燒日本宮崎 A5 和牛西冷、香煎爆谷挪威三文魚）、需額外加購的甜品（朱古力心太軟／西班牙油條配雲呢拿雪糕）及節日特飲（Golden Noel、Cranberry Rose Fizz），帖文並以中英雙語呼籲致電分店訂座。對品牌的意義：(1) 官方在套餐開賣前 6 日（12-17）先出「開箱」短片，屬典型的內容預熱節奏，比 12-07 的靜態圖文帖更適合短片平台，值得作為下次節慶檔期的固定模板；(2) 短片文案把甜品與特飲標明「需額外加購」，與 12-07 FB 帖「加配」寫法一致，屬清楚的價格披露，減低現場爭議；(3) 但同一檔期官方在 FB（12-07、12-18）、IG（12-17）、官網（12-08、12-14）共發 5 個版本，賣點分散在「九折訂座／74 折外賣自取／8",
       "link": "https://www.instagram.com/outbacksteakhousehk",
       "sentiment": "positive"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "Facebook (官方)",
+      "title": "官方 FB「聖誕『折』到會最後召集」：31/12 前訂到會套餐送 $100 堂食券、優惠碼 OB1226 享 88 折、滿 $3,000 免運",
+      "summary": "2026-12-24 官方 FB 以「Outback 重大機密／聖誕老人」橋段推聖誕到會最後召集：31/12 前落單可享 HK$100 堂食優惠券、輸入優惠碼 OB1226 享 88 折、滿 HK$3,000 免運費、送可口可樂派對道具套裝。帖文 7 個反應、0 留言、0 分享，屬本日新發佈。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid025Uq4y4dwjAN8AkbPJWU4D8PtHA8NQ75jXawC2xFK4LRvfTFSpeREyRZu4YexEWaAl",
+      "sentiment": "positive"
+    },
+    {
+      "date": "2026-12-13",
+      "source": "Threads (@recruit.com.hk)",
+      "title": "Threads 媒體帳號 @recruit.com.hk 以「打工仔餓底搵食團」角度介紹 Outback 四款新菜（爆谷三文魚／鴨胸沙律／海鮮意粉／牛肋條）",
+      "summary": "Recruit（招聘媒體）Threads「聖誕美食」帖文介紹 Outback 11 月起四款期間限定新菜，並提黑糖麥包可免費添；帖文 722 讚。屬本日補獲（2026-12-13 發佈），非本日新發佈。",
+      "link": "https://www.threads.com/@recruit.com.hk/post/Dg6S6-vEoCB",
+      "sentiment": "positive"
     }
   ],
   "alerts": [],
@@ -2336,7 +2352,7 @@
   "coverage": {
     "target_sources": 46,
     "checked_sources": 0,
-    "new_records": 291,
+    "new_records": 293,
     "limitations": []
   }
 }

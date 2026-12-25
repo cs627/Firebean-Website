@@ -1,14 +1,6 @@
 {
-  "week": "2026-12-12 ~ 2026-12-23",
+  "week": "2026-12-14 ~ 2026-12-24",
   "items": [
-    {
-      "date": "2026-12-12",
-      "source": "Threads (@uncle__wai)",
-      "title": "Threads 食客：幾鍾意食 Outback 個黑糖包（2026-12-12 帖文）",
-      "summary": "用戶 @uncle__wai 於 2026-12-12 03:37 發帖：「我幾鍾意食 outback 呢個包」，屬對招牌黑糖麥包的正面評價，未提及分店、價格或投訴。",
-      "link": "https://www.threads.com/@uncle__wai/post/Dg2Nru1kmPd",
-      "sentiment": "positive"
-    },
     {
       "date": "2026-12-14",
       "source": "Facebook (官方)",
@@ -80,6 +72,14 @@
       "summary": "香港著數／生活平台「Guru Lifestyle」（facebook.com/jetsoguru）2026-12-23 09:34（HKT）發帖，完整轉述 Outback 香港 2026-12-23 至 12-27 的聖誕限定堂食套餐：每位 HK$488 起、另收加一，包是日餐湯及黑糖麥包，前菜二選一（香煎黑椒日式黃鰭吞拿魚／燒法國鴨胸悉尼沙律），主菜四選一全部配鮮蒸龍蝦尾——燒加拿大黑毛豬扒 HK$488、燒澳洲羊架 HK$488、香煎爆谷挪威三文魚 HK$498、燒日本宮崎 A5 和牛西冷 HK$588；可加 HK$58 配朱古力心太軟或西班牙油條，節日飲品 Golden Noel HK$58、無酒精 Cranberry Rose Fizz HK$48。帖文同時列 8 人及 16 人自選到會套餐，並寫明 2026-12-11 至 12-31 網上訂購輸入 OB1226 享 88 折、送 HK$100 堂食現金券、滿 HK$3,000 免運、指定飲品送可口可樂派對拍照道具套裝，最後列出全部 10 間分店（中環娛樂行、銅鑼灣廣場一期、旺角 MOKO、奧海城二期、東薈城名店倉、沙田新城市",
       "link": "https://www.facebook.com/jetsoguru/posts/1810893457702475",
       "sentiment": "neutral"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "Facebook (官方)",
+      "title": "官方 FB「聖誕『折』到會最後召集」：31/12 前訂到會套餐送 $100 堂食券、優惠碼 OB1226 享 88 折、滿 $3,000 免運",
+      "summary": "2026-12-24 官方 FB 以「Outback 重大機密／聖誕老人」橋段推聖誕到會最後召集：31/12 前落單可享 HK$100 堂食優惠券、輸入優惠碼 OB1226 享 88 折、滿 HK$3,000 免運費、送可口可樂派對道具套裝。帖文 7 個反應、0 留言、0 分享，屬本日新發佈。",
+      "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid025Uq4y4dwjAN8AkbPJWU4D8PtHA8NQ75jXawC2xFK4LRvfTFSpeREyRZu4YexEWaAl",
+      "sentiment": "positive"
     }
   ],
   "alerts": [],
