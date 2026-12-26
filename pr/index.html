@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firebean PR Portal · 媒體邀請</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#0b0b0d;--card:#151519;--line:#26262e;--txt:#e8e8ee;--dim:#9a9aa8;
+      --red:#e23b2e;--grn:#2ea86b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+     font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans TC",sans-serif;
+     padding:0 0 70px}
+header{background:#111114;border-bottom:1px solid var(--line);padding:15px 24px;
+       display:flex;align-items:center;gap:13px;position:sticky;top:0;z-index:20}
+header h1{font-size:16.5px;margin:0;letter-spacing:-.2px}
+header .sub{font-size:11.5px;color:var(--dim);margin-left:auto}
+.wrap{max-width:1060px;margin:0 auto;padding:24px 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+      margin-bottom:16px}
+.card h2{font-size:15.5px;margin:0 0 3px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.why{color:var(--dim);font-size:12.5px;margin:0 0 15px}
+input[type=text],input[type=password],textarea{
+  width:100%;background:#0d0d10;border:1px solid var(--line);border-radius:9px;color:var(--txt);
+  padding:10px 12px;font:inherit;font-size:14px}
+textarea{min-height:140px;resize:vertical;font-size:13px;line-height:1.6}
+input[type=file]{color:var(--dim);font-size:13px}
+button{background:var(--red);color:#fff;border:0;border-radius:9px;padding:10px 20px;
+       font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+button.ghost{background:#26262e;color:#c9c9d4}
+button:disabled{opacity:.45;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:14px 0}
+.stat div{background:#0d0d10;border:1px solid var(--line);border-radius:11px;padding:13px}
+.stat .n{font-size:23px;font-weight:700;letter-spacing:-.5px;display:block}
+.stat .l{font-size:11px;color:var(--dim)}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;
+      background:#26262e;color:#b9b9c6;margin:0 4px 4px 0}
+.pill.hot{background:var(--red);color:#fff;font-weight:600}
+pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:13px;
+    font:12px/1.6 ui-monospace,Menlo,monospace;color:#cfcfd8;white-space:pre-wrap;
+    word-break:break-word;max-height:320px;overflow:auto}
+.row{display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.err{background:#1a1414;border-left:3px solid var(--red);padding:11px 15px;
+     border-radius:0 8px 8px 0;font-size:13px;margin-bottom:14px}
+.ok{background:#141a14;border-left:3px solid var(--grn);padding:11px 15px;
+    border-radius:0 8px 8px 0;font-size:13px;margin-bottom:14px}
+.hide{display:none!important}
+#gate{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;
+      align-items:center;justify-content:center;padding:20px}
+.gbox{background:var(--card);border:1px solid var(--line);border-radius:18px;
+      padding:38px 34px;max-width:380px;width:100%;text-align:center}
+.gbox h2{font-size:19px;margin:0 0 7px}
+.gbox p{color:var(--dim);font-size:13px;margin:0 0 22px}
+#gpw{text-align:center;font-size:22px;letter-spacing:11px;padding:13px;font-weight:700}
+#gerr{color:#ff8b80;font-size:12.5px;min-height:20px;margin-top:11px}
+#glockbtn{position:fixed;bottom:16px;right:16px;background:#26262e;color:#c9c9d4;
+          padding:8px 13px;border-radius:9px;font-size:13px;z-index:50;border:0;cursor:pointer}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #fff4;
+     border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:700px){.stat{grid-template-columns:repeat(2,1fr)}.wrap{padding:16px}
+  header{padding:13px 16px} header h1{font-size:14.5px} .card{padding:16px}}
+</style>
+</head>
+<body>
+
+<div id="gate"><div class="gbox">
+  <h2>媒體邀請系統</h2>
+  <p>請輸入存取密碼<br>Enter passcode</p>
+  <input id="gpw" type="password" inputmode="numeric" autocomplete="off" maxlength="8"
+         placeholder="••••" aria-label="Passcode">
+  <div id="gerr"></div>
+  <button id="gbtn" type="button">進入 / Enter</button>
+</div></div>
+
+<header><h1>Firebean PR Portal</h1><span class="sub">媒體邀請自動化</span></header>
+
+<div class="wrap">
+  <div class="err hide" id="errbox"></div>
+  <div class="ok hide" id="okbox"></div>
+
+  <div class="card" id="c1">
+    <h2>① 提交新聞稿 / 活動資料</h2>
+    <p class="why">支援 PDF、Word (.docx)、純文字。AI 會讀取內容、抽取活動資料，並配對相關媒體。</p>
+    <div class="row" style="margin-bottom:12px">
+      <input type="file" id="file" accept=".pdf,.docx,.txt,.md">
+      <span style="color:var(--dim);font-size:12.5px" id="fstat"></span>
+    </div>
+    <textarea id="text" placeholder="或者直接貼上新聞稿內容…"></textarea>
+    <div class="row" style="margin-top:14px">
+      <button id="go">開始 AI 分析 →</button>
+      <span style="color:var(--dim);font-size:12px">約需 10-25 秒</span>
+    </div>
+  </div>
+
+  <div class="card" id="cstat">
+    <h2>系統現況</h2>
+    <div class="stat">
+      <div><span class="n" id="s-contacts">—</span><span class="l">聯絡人</span></div>
+      <div><span class="n" id="s-emails">—</span><span class="l">可發 Email</span></div>
+      <div><span class="n" id="s-outlets">—</span><span class="l">媒體</span></div>
+      <div><span class="n">1110</span><span class="l">存取密碼</span></div>
+    </div>
+    <p class="why" style="margin:0">發件人：<strong>pr@firebean.net</strong> ·
+      每封按記者 Beat 自動調整角度 · 中英文自動切換</p>
+  </div>
+
+  <div id="c2" class="hide">
+    <div class="card">
+      <h2>② AI 分析結果</h2>
+      <p class="why">請核對 —— 錯資料會令所有邀請出錯。</p>
+      <table id="atab"></table>
+    </div>
+    <div class="card">
+      <h2>③ 配對媒體與觸及人數</h2>
+      <div class="stat">
+        <div><span class="n" id="r-total">—</span><span class="l">配對記者</span></div>
+        <div><span class="n" id="r-email">—</span><span class="l">可發 Email</span></div>
+        <div><span class="n" id="r-outlets">—</span><span class="l">覆蓋媒體</span></div>
+        <div><span class="n" id="r-lang">—</span><span class="l">英文 / 中文</span></div>
+      </div>
+      <div style="max-height:420px;overflow:auto">
+        <table id="mtab">
+          <thead><tr><th>分</th><th>姓名</th><th>媒體</th><th>Beat</th><th>Email</th><th>語言</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>④ 預覽草稿</h2>
+      <p class="why">最高分記者會收到以下內容（其他按同一邏輯自動調整）。</p>
+      <pre id="draft"></pre>
+    </div>
+    <div class="card">
+      <h2>⑤ 確認發送</h2>
+      <p class="why">發送無法撤回。建議先用測試模式發一封給自己。</p>
+      <div class="row">
+        <label style="font-size:13px;color:var(--dim)">數量上限
+          <input type="text" id="limit" value="20" style="width:76px;display:inline-block"></label>
+        <label style="font-size:13px;color:var(--dim)">每小時
+          <input type="text" id="perhour" value="20" style="width:70px;display:inline-block"> 封</label>
+        <label style="font-size:13px;color:var(--dim)">測試收件人
+          <input type="text" id="testto" placeholder="（留空＝真發送）"
+                 style="width:230px;display:inline-block"></label>
+      </div>
+      <div class="row" style="margin-top:15px">
+        <button id="send">確認發送</button>
+        <button class="ghost" id="again" type="button">重新開始</button>
+      </div>
+    </div>
+    <div class="card hide" id="cresult">
+      <h2>發送結果</h2>
+      <div class="stat">
+        <div><span class="n" id="sr-sent">—</span><span class="l">成功</span></div>
+        <div><span class="n" id="sr-fail">—</span><span class="l">失敗</span></div>
+      </div>
+      <pre id="sr-log"></pre>
+    </div>
+  </div>
+</div>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbxrRHfzdUL0zYlDY0gnGceoAVcXq_3QoavbIHp4eCUEQdme1FcRLpfEZ2qltDgFuAbkwQ/exec';
+var PIN = '1110';
+var SALT = 'firebean-pr-portal';
+var HASH = '3a8ce56a13886c0da772a91744159cdfca527273ca1822262e954e1291d83ee9';
+var GKEY = 'firebean_pr_gate_v1';
+var TTL = 7 * 24 * 60 * 60 * 1000;
+var state = null;
+
+function $(s){ return document.querySelector(s); }
+function sha256(s){
+  if(!(window.crypto && crypto.subtle)) return Promise.reject(new Error('nosubtle'));
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){
+    return Array.prototype.map.call(new Uint8Array(b), function(x){
+      return ('0'+x.toString(16)).slice(-2); }).join('');
+  });
+}
+function unlocked(){
+  var g = $('#gate'); if(g) g.remove();
+  if(!document.getElementById('glockbtn')){
+    var b = document.createElement('button');
+    b.id='glockbtn'; b.textContent='🔒 鎖定';
+    b.onclick=function(){ try{localStorage.removeItem(GKEY);}catch(e){} location.reload(); };
+    document.body.appendChild(b);
+  }
+  loadStats();
+}
+function gateAttempt(){
+  var v = $('#gpw').value.trim(); if(!v) return;
+  sha256(SALT+':'+v).then(function(h){
+    if(h === HASH){ try{localStorage.setItem(GKEY, String(Date.now()+TTL));}catch(e){} unlocked(); }
+    else { $('#gerr').textContent='密碼不正確，請再試。'; $('#gpw').value=''; $('#gpw').focus(); }
+  }).catch(function(){ $('#gerr').textContent='瀏覽器不支援，請更新。'; });
+}
+$('#gbtn').onclick = gateAttempt;
+$('#gpw').addEventListener('keydown', function(e){ if(e.key==='Enter') gateAttempt(); });
+$('#gpw').addEventListener('input', function(){ if(this.value.length>=4) gateAttempt(); });
+try{ if((+localStorage.getItem(GKEY)||0) > Date.now()){ unlocked(); } else { $('#gpw').focus(); } }
+catch(e){ $('#gpw').focus(); }
+
+function api(method, payload){
+  if(method === 'GET'){
+    return fetch(API + '?action=stats&pin=' + encodeURIComponent(PIN))
+      .then(function(r){ return r.json(); });
+  }
+  // POST must be text/plain — CORS-safelisted so no preflight; Apps Script does not
+  // answer OPTIONS with the required headers, so application/json would fail.
+  return fetch(API, {
+    method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body: JSON.stringify(payload), redirect:'follow'
+  }).then(function(r){ return r.json(); });
+}
+function showErr(m){ var b=$('#errbox'); b.textContent=m; b.classList.remove('hide'); }
+function showOk(m){ var b=$('#okbox'); b.textContent=m; b.classList.remove('hide');
+  setTimeout(function(){ b.classList.add('hide'); }, 6000); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+function loadStats(){
+  api('GET').then(function(d){
+    if(d && d.ok){
+      $('#s-contacts').textContent = d.contacts;
+      $('#s-emails').textContent   = d.emails;
+      $('#s-outlets').textContent  = d.outlets;
+    } else {
+      showErr('後端未授權。請用 dickson@firebean.net 開啟本頁一次，按「Advanced → Go to … → Allow」。'
+              + (d && d.error ? ' (' + d.error + ')' : ''));
+    }
+  }).catch(function(){
+    showErr('未能連接後端。如從未啟用，請用 dickson@firebean.net 開一次授權。');
+  });
+}
+
+function readPdf(file){
+  return file.arrayBuffer().then(function(buf){
+    return pdfjsLib.getDocument({data: buf}).promise;
+  }).then(function(pdf){
+    var jobs = [];
+    for(var i=1;i<=pdf.numPages;i++){
+      jobs.push(pdf.getPage(i).then(function(p){
+        return p.getTextContent().then(function(tc){
+          return tc.items.map(function(it){ return it.str; }).join(' ');
+        });
+      }));
+    }
+    return Promise.all(jobs).then(function(pages){ return pages.join('\n'); });
+  });
+}
+function readDocx(file){
+  return file.arrayBuffer().then(function(buf){
+    return mammoth.extractRawText({arrayBuffer: buf});
+  }).then(function(r){ return r.value; });
+}
+$('#file').addEventListener('change', function(){
+  var f = this.files[0]; if(!f) return;
+  $('#fstat').textContent = '讀取中…';
+  var p;
+  if(/\.pdf$/i.test(f.name))       p = readPdf(f);
+  else if(/\.docx$/i.test(f.name)) p = readDocx(f);
+  else                             p = f.text();
+  p.then(function(t){
+    $('#text').value = t.trim();
+    $('#fstat').textContent = '已讀取 ' + t.trim().length + ' 字元';
+  }).catch(function(e){
+    $('#fstat').textContent = '讀取失敗，請直接貼上內容';
+    console.error(e);
+  });
+});
+
+$('#go').onclick = function(){
+  var t = $('#text').value.trim();
+  if(t.length < 40){ showErr('請先上載檔案或貼上最少 40 字內容。'); return; }
+  $('#errbox').classList.add('hide');
+  var btn = this; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 分析中…';
+  api('POST', {action:'analyse', pin:PIN, text:t}).then(function(d){
+    btn.disabled = false; btn.textContent = '開始 AI 分析 →';
+    if(!d || !d.ok){ showErr('分析失敗：' + ((d && d.error) || '未知錯誤')); return; }
+    state = d; render(d);
+    $('#c2').classList.remove('hide');
+    $('#c1').classList.add('hide'); $('#cstat').classList.add('hide');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }).catch(function(e){
+    btn.disabled = false; btn.textContent = '開始 AI 分析 →';
+    showErr('連接後端失敗：' + e.message + '（如首次使用，請先用 dickson@firebean.net 授權）');
+  });
+};
+
+var ANGLE = {'飲食':'味道與性價比：招牌菜、食材來源、抵食程度',
+  '生活消費':'讀者實際得益：價錢、選擇、方便程度',
+  '時尚美容':'設計與美感：視覺、材質、潮流定位',
+  '親子家庭':'家長角度：小朋友是否喜歡、安全性',
+  '旅遊':'值不值得去：交通、時間安排、獨特體驗',
+  '財經商業':'商業意義：市場定位、行業趨勢',
+  '科技數碼':'實用性：規格、價位、比較',
+  '娛樂名人':'話題性與可觀賞度','新聞時事':'社會意義與公共影響',
+  '教育':'教育價值','設計藝術':'創作理念與視覺語言',
+  '生活品牌':'品牌故事與讀者共鳴'};
+var DESK = ['編輯部','编辑部','編輯'];
+
+function render(d){
+  var a = d.analysis, r = d.reach, m = d.recipients || [];
+  function row(k, v){ return '<tr><td style="width:110px;color:var(--dim)">'+k+'</td><td>'+v+'</td></tr>'; }
+  $('#atab').innerHTML =
+      row('主題', '<strong>'+esc(a.event_name)+'</strong>')
+    + row('日期 / 時間', esc(a.date)+' '+esc(a.time))
+    + row('地點', esc(a.venue))
+    + row('回覆截止', esc(a.rsvp_deadline) || '（未提供）')
+    + row('簡介', esc(a.summary))
+    + row('重點事實', (a.key_facts||[]).map(function(f){ return '<span class="pill">'+esc(f)+'</span>'; }).join(''))
+    + row('主 Beat', '<span class="pill hot">'+esc(a.primary_beat)+'</span>'
+        + (a.secondary_beats||[]).map(function(b){ return '<span class="pill">'+esc(b)+'</span>'; }).join(''))
+    + row('活動邀請', a.is_invitation ? '是' : '否（當新聞稿處理）');
+
+  $('#r-total').textContent  = r.total;
+  $('#r-email').textContent  = r.email;
+  $('#r-outlets').textContent= r.outlets;
+  $('#r-lang').textContent   = r.english + ' / ' + r.chinese;
+
+  $('#mtab tbody').innerHTML = m.slice(0, 120).map(function(c){
+    var nm = (c.name && DESK.indexOf(c.name.trim())<0) ? c.name : '編輯部';
+    return '<tr><td><strong>'+c.score+'</strong></td><td>'+esc(nm)+'</td><td>'+esc(c.outlet)
+      +'</td><td>'+esc(c.beat)+'</td><td style="font-size:11.5px;color:var(--dim)">'
+      +esc(c.email||'—')+'</td><td>'+esc(c.lang)+'</td></tr>';
+  }).join('');
+
+  if(m.length){
+    var c = m[0], en = (c.lang === '英文');
+    var angle = ANGLE[c.beat] || '';
+    var nm2 = (c.name && DESK.indexOf(c.name.trim())<0) ? c.name : '';
+    var t;
+    if(en){
+      t = (nm2?'Hi '+nm2+',':'Hi there,') + '\n\nWe would like to invite '+c.outlet
+        + ' to '+a.event_name+'.\n\nDate: '+a.date+' '+a.time+'\nVenue: '+a.venue
+        + (a.rsvp_deadline?'\nRSVP by: '+a.rsvp_deadline:'')
+        + '\n\nAbout: '+a.summary+'\n\nSuggested angle: '+angle
+        + '\n\nBest regards,\n\nFirebean PR Team\npr@firebean.net'
+        + '\nPlease reply to pr@firebean.net — our whole PR team monitors this inbox.'
+        + '\n\nIf you would rather not receive our press releases, reply "STOP" and we will remove you immediately.';
+    } else {
+      t = (nm2?nm2+' 你好，':'編輯部 你好，') + '\n\n誠意邀請 '+c.outlet+' 出席採訪「'+a.event_name+'」。\n\n'
+        + '日期：'+a.date+'　時間：'+a.time+'\n地點：'+a.venue
+        + (a.rsvp_deadline?'\n回覆截止：'+a.rsvp_deadline:'')
+        + '\n\n【活動簡介】'+a.summary+'\n\n【建議報導角度】'+angle
+        + '\n\n謝謝。\n\nFirebean 公關部\npr@firebean.net'
+        + '\n請直接回覆至 pr@firebean.net，公關部全體同事均會收到。'
+        + '\n\n如不想再收到 Firebean 新聞稿，回覆「STOP」即可，我們會即時移除。';
+    }
+    $('#draft').textContent = t;
+  }
+}
+
+$('#send').onclick = function(){
+  if(!state){ showErr('請先分析文件。'); return; }
+  var testTo = $('#testto').value.trim();
+  var msg = testTo ? ('發送測試郵件到 ' + testTo + '？') :
+    ('確定向 ' + Math.min(+$('#limit').value||20, state.recipients.length)
+     + ' 位記者發送？此操作無法撤回。');
+  if(!confirm(msg)) return;
+  var btn = this; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 發送中…';
+  api('POST', {action:'send', pin:PIN, analysis:state.analysis,
+    recipients:state.recipients, mode: state.analysis.is_invitation?'invite':'release',
+    limit:+$('#limit').value||20, per_hour:+$('#perhour').value||20,
+    test_to:testTo}).then(function(d){
+    btn.disabled = false; btn.textContent = '確認發送';
+    if(!d || !d.ok){ showErr('發送失敗：' + ((d && d.error) || '未知')); return; }
+    $('#sr-sent').textContent = d.sent;
+    $('#sr-fail').textContent = d.failed;
+    $('#sr-log').textContent  = (d.log || []).join('\n');
+    $('#cresult').classList.remove('hide');
+    $('#cresult').scrollIntoView({behavior:'smooth'});
+    showOk('已發送 ' + d.sent + ' 封。');
+  }).catch(function(e){
+    btn.disabled = false; btn.textContent = '確認發送';
+    showErr('發送失敗：' + e.message);
+  });
+};
+$('#again').onclick = function(){ location.reload(); };
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script>
+if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+</script>
+</body>
+</html>
