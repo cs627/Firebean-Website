@@ -91,6 +91,12 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
       <span style="color:var(--dim);font-size:12.5px" id="fstat"></span>
     </div>
     <textarea id="text" placeholder="或者直接貼上新聞稿內容…"></textarea>
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+      <div style="font-size:12.5px;color:var(--dim);margin-bottom:9px">
+        媒體類型（可選多個；留空＝由 AI 判斷）
+      </div>
+      <div class="row" id="beatpick" style="gap:7px"></div>
+    </div>
     <div class="row" style="margin-top:14px">
       <button id="go">開始 AI 分析 →</button>
       <span style="color:var(--dim);font-size:12px">約需 10-25 秒</span>
@@ -129,6 +135,18 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
           <tbody></tbody>
         </table>
       </div>
+    </div>
+    <div class="card">
+      <h2>③b 渠道分佈</h2>
+      <p class="why">同一批記者可能有 email 同社交帳號。Meta 唔允許 API 主動發冷私訊，
+        所以社交渠道會列成「人手 DM 清單」，同事按連結即可開啟對方專頁。</p>
+      <div class="stat">
+        <div><span class="n" id="ch-email">—</span><span class="l">Email</span></div>
+        <div><span class="n" id="ch-ig">—</span><span class="l">Instagram</span></div>
+        <div><span class="n" id="ch-fb">—</span><span class="l">Facebook</span></div>
+        <div><span class="n" id="ch-th">—</span><span class="l">Threads</span></div>
+      </div>
+      <div id="socialwrap"></div>
     </div>
     <div class="card">
       <h2>④ 預覽草稿</h2>
@@ -188,7 +206,33 @@ function unlocked(){
     b.onclick=function(){ try{localStorage.removeItem(GKEY);}catch(e){} location.reload(); };
     document.body.appendChild(b);
   }
+  buildBeats();
   loadStats();
+}
+var ALL_BEATS = ['飲食','生活消費','時尚美容','親子家庭','旅遊','財經商業','科技數碼',
+                 '娛樂名人','新聞時事','教育','設計藝術','生活品牌','KOL／個人'];
+function buildBeats(){
+  var box = document.getElementById('beatpick'); if(!box) return;
+  box.innerHTML = ALL_BEATS.map(function(b){
+    return '<button type="button" class="pill beat" data-beat="'+b+'" '
+      + 'style="cursor:pointer;border:1px solid var(--line);background:#0d0d10;'
+      + 'color:#b9b9c6;padding:5px 12px;font-size:12.5px">'+b+'</button>';
+  }).join('');
+  box.querySelectorAll('.beat').forEach(function(el){
+    el.onclick = function(){
+      this.classList.toggle('on');
+      var on = this.classList.contains('on');
+      this.style.background = on ? 'var(--red)' : '#0d0d10';
+      this.style.color = on ? '#fff' : '#b9b9c6';
+      this.style.borderColor = on ? 'var(--red)' : 'var(--line)';
+      this.style.fontWeight = on ? '600' : '400';
+    };
+  });
+}
+function chosenBeats(){
+  var out = [];
+  document.querySelectorAll('.beat.on').forEach(function(e){ out.push(e.dataset.beat); });
+  return out;
 }
 function gateAttempt(){
   var v = $('#gpw').value.trim(); if(!v) return;
@@ -277,7 +321,7 @@ $('#go').onclick = function(){
   if(t.length < 40){ showErr('請先上載檔案或貼上最少 40 字內容。'); return; }
   $('#errbox').classList.add('hide');
   var btn = this; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 分析中…';
-  api('POST', {action:'analyse', pin:PIN, text:t}).then(function(d){
+  api('POST', {action:'analyse', pin:PIN, text:t, beats:chosenBeats()}).then(function(d){
     btn.disabled = false; btn.textContent = '開始 AI 分析 →';
     if(!d || !d.ok){ showErr('分析失敗：' + ((d && d.error) || '未知錯誤')); return; }
     state = d; render(d);
@@ -327,6 +371,38 @@ function render(d){
       +'</td><td>'+esc(c.beat)+'</td><td style="font-size:11.5px;color:var(--dim)">'
       +esc(c.email||'—')+'</td><td>'+esc(c.lang)+'</td></tr>';
   }).join('');
+
+  var ch = d.channels || {};
+  $('#ch-email').textContent = ch.email != null ? ch.email : r.email;
+  $('#ch-ig').textContent    = ch.ig != null ? ch.ig : r.ig;
+  $('#ch-fb').textContent    = ch.fb != null ? ch.fb : (r.fb || 0);
+  $('#ch-th').textContent    = ch.threads != null ? ch.threads : (r.threads || 0);
+
+  // social-only recipients: Meta forbids API cold-DMs, so give staff a two-click manual route
+  var social = m.filter(function(c){ return c.ig || c.fb || c.threads; });
+  var sw = $('#socialwrap');
+  if(!social.length){
+    sw.innerHTML = '<p class="why" style="margin:12px 0 0">呢批記者未有社交帳號資料 —— '
+      + '資料庫只有少量 IG/FB handle，需要用「社交媒體發現」工具補充。</p>';
+  } else {
+    sw.innerHTML = '<p class="why" style="margin:14px 0 8px">人手 DM 清單（'
+      + social.length + ' 位）—— 點擊直接開啟對方專頁：</p>'
+      + '<div style="max-height:320px;overflow:auto"><table><thead><tr>'
+      + '<th>媒體</th><th>Beat</th><th>Instagram</th><th>Facebook</th><th>Threads</th>'
+      + '</tr></thead><tbody>'
+      + social.map(function(c){
+          function link(h, base){
+            if(!h) return '<span style="color:var(--dim)">—</span>';
+            var u = h.indexOf('http')===0 ? h : base + h.replace(/^@/,'');
+            return '<a href="'+esc(u)+'" target="_blank" rel="noopener" '
+                 + 'style="color:#7fb8ff">'+esc(h)+'</a>';
+          }
+          return '<tr><td>'+esc(c.outlet)+'</td><td>'+esc(c.beat)+'</td>'
+            + '<td>'+link(c.ig,'https://instagram.com/')+'</td>'
+            + '<td>'+link(c.fb,'https://facebook.com/')+'</td>'
+            + '<td>'+link(c.threads,'https://threads.net/@')+'</td></tr>';
+        }).join('') + '</tbody></table></div>';
+  }
 
   if(m.length){
     var c = m[0], en = (c.lang === '英文');
