@@ -11,6 +11,17 @@
       "link": "https://www.facebook.com/outbacksteakhousehk",
       "sentiment": "positive",
       "tags": ""
+    },
+    {
+      "date": "2026-12-11",
+      "source": "Instagram (JobMarket 求職廣場)",
+      "platform": "社交媒體",
+      "author": "@jobmarket.com.hk（JobMarket 求職廣場官方 IG）",
+      "title": "JobMarket 求職廣場 IG 轉載 Outback 聖誕到會 88 折（OB1226），同帖下半段刊登 Outback 招聘申請表",
+      "summary": "JobMarket 求職廣場官方 IG（@jobmarket.com.hk）2026-12-11 18:14（HKT）發帖，全文轉述 Outback 香港 2026-12-11 至 12-31 的聖誕到會多重禮遇：網上訂購輸入優惠碼 OB1226 享全單 88 折、消費滿 HK$3,000 免運費、惠顧到會套餐送可口可樂「分享歡樂派對套裝」乙份及 HK$100 堂食現金券、加購 6 罐裝可口可樂或無糖可口可樂額外多送 2 罐。帖文下半段同時刊登 Outback 招聘廣告：提供團結快樂團隊環境、全面培訓及良好職業發展機會，全職或兼職均附 Google Form 申請連結。帖文只有 1 個讚、0 留言，屬低觸及轉載。對品牌的意義：(1) 這是本月唯一把「到會優惠」與「招聘」併在同一篇發佈的第三方帖，反映 Outback 一邊推節日生意、一邊補前線人手——招聘訊息落在求職平台而非官方渠道，與 12 月旺季的人手壓力直接相關，值得納入營運觀察；(2) 優惠條款與 2026-12-11 官方 FB 帖及 2026-12-14 官網到會頁逐項一致，屬轉載而非新優惠；(3) 觸及極低（1 讚），求職",
+      "link": "https://www.instagram.com/p/DgzfV4CzcEy",
+      "sentiment": "neutral",
+      "tags": ""
     }
   ],
   "alerts": [],
@@ -18,8 +29,8 @@
   "recommendations": [],
   "coverage": {
     "target_sources": 46,
-    "checked_sources": 1,
-    "new_records": 1,
+    "checked_sources": 2,
+    "new_records": 2,
     "limitations": []
   }
 }
