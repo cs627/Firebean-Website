@@ -56,8 +56,8 @@ body{margin:0;font-family:var(--sans);color:var(--ink);overscroll-behavior:none;
 /* ── top strip ────────────────────────────────────────────────────────── */
 .strip{position:relative;display:flex;align-items:center;justify-content:center;
   padding:calc(14px + env(safe-area-inset-top)) 18px 6px;flex:0 0 auto;z-index:6}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand::after{content:"";flex:0 0 auto;width:51px}   /* 平衡左邊 icon，令「公務員事務局」字眼中間對正 */
+.brand{display:flex;align-items:center;justify-content:center;min-width:0}
+
 .mark{width:40px;height:40px;border-radius:13px;flex:0 0 auto;
   background:linear-gradient(150deg,var(--mint) 0%,#7C81CC 100%);
   box-shadow:0 6px 14px rgba(124,129,204,.30);position:relative}
@@ -392,7 +392,6 @@ h1 .em{display:block;color:var(--mint-d)}
     <div class="app">
       <div class="strip">
         <div class="brand">
-          <span class="mark" aria-hidden="true"></span>
           <b>公務員事務局</b>
         </div>
         <span class="grow"></span>
@@ -510,7 +509,7 @@ if (staging) {
   if (fb) { fb.remove(); document.body.style.setProperty("padding-top","0","important"); }
 }
 document.getElementById("buildNote").textContent =
-  "build " + new Date(1798283077201).toISOString().slice(0,16).replace("T"," ") + " UTC · " + QS.length + " 題";
+  "build " + new Date(1798283168012).toISOString().slice(0,16).replace("T"," ") + " UTC · " + QS.length + " 題";
 
 /* ── sound (synth, no files) ──────────────────────────────────────────── */
 var SND = (function(){
