@@ -21,21 +21,29 @@
   --sh-lg:0 26px 64px rgba(52,48,74,.18);
 }
 /* ── 展板色系：七塊展板各自一個主色（取自 CSB 展板原文用色）── */
-body[data-panel="1"]{--p:#8B90D6;--p-d:#5A5FA8;--p-l:#ECECF8}
-body[data-panel="2"]{--p:#D79A72;--p-d:#9C5F3C;--p-l:#F8EEE3}
-body[data-panel="3"]{--p:#8C86C0;--p-d:#625C9C;--p-l:#EDEAF7}
-body[data-panel="4"]{--p:#93A0D0;--p-d:#5F6FA8;--p-l:#EAEEF9}
-body[data-panel="5"]{--p:#6FAFA8;--p-d:#3F7A73;--p-l:#E7F2F0}
-body[data-panel="6"]{--p:#C08FA8;--p-d:#8E5D75;--p-l:#F7EAF0}
-body[data-panel="7"]{--p:#93A783;--p-d:#61754F;--p-l:#EEF2E7}
+body[data-panel="1"]{--p:#8B90D6;--p-d:#5A5FA8;--p-l:#EAEAF8;--p-w:#E4EEEF}
+body[data-panel="2"]{--p:#D79A72;--p-d:#9C5F3C;--p-l:#F7E7D8;--p-w:#F8E3E9}
+body[data-panel="3"]{--p:#8C86C0;--p-d:#625C9C;--p-l:#E7ECF9;--p-w:#F7E1E9}
+body[data-panel="4"]{--p:#93A0D0;--p-d:#5F6FA8;--p-l:#E3EAF8;--p-w:#EFE7F3}
+body[data-panel="5"]{--p:#6FAFA8;--p-d:#3F7A73;--p-l:#E2F0EE;--p-w:#EEE8F6}
+body[data-panel="6"]{--p:#C08FA8;--p-d:#8E5D75;--p-l:#F1E5EC;--p-w:#E7EFEE}
+body[data-panel="7"]{--p:#8FC0C4;--p-d:#4F868D;--p-l:#E6F0F1;--p-w:#EDEAE2}
+
+/* 展板式背景：米底 + 斜角色塊 + 大圓（2–3 色，硬邊） */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle 34vmax at 86% 8%, var(--p-w,#E7EBF7) 0 99.6%, rgba(255,255,255,0) 99.7%),
+    linear-gradient(118deg, rgba(255,255,255,0) 0 41%, var(--p-l,#EAEAF8) 41.15% 100%),
+    radial-gradient(circle 24vmax at -8% 96%, var(--p-l,#EAEAF8) 0 99.6%, rgba(255,255,255,0) 99.7%),
+    #F5F3E7;
+}
+.shell{position:relative;z-index:1}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;font-family:var(--sans);color:var(--ink);overscroll-behavior:none;
-  background:
-    radial-gradient(125% 80% at 88% -14%, var(--p-l,#E6E7F5) 0%, rgba(255,255,255,0) 58%),
-    radial-gradient(115% 76% at -12% 4%, #F0EFDF 0%, rgba(255,255,255,0) 62%),
-    linear-gradient(168deg,#F5F3E7 0%,#F1F1E5 46%,#FCFBF5 100%);
+  background:#F5F3E7;
+  --p-l:#EAEAF8; --p-w:#E0EFEB;   /* 首頁（未抽到展板）＝展板一色組：米 + 紫藍 + 薄荷 */
   background-attachment:fixed;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 
@@ -502,7 +510,7 @@ if (staging) {
   if (fb) { fb.remove(); document.body.style.setProperty("padding-top","0","important"); }
 }
 document.getElementById("buildNote").textContent =
-  "build " + new Date(1798282682939).toISOString().slice(0,16).replace("T"," ") + " UTC · " + QS.length + " 題";
+  "build " + new Date(1798283077201).toISOString().slice(0,16).replace("T"," ") + " UTC · " + QS.length + " 題";
 
 /* ── sound (synth, no files) ──────────────────────────────────────────── */
 var SND = (function(){
