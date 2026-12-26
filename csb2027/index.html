@@ -508,7 +508,7 @@ if (staging) {
   if (fb) { fb.remove(); document.body.style.setProperty("padding-top","0","important"); }
 }
 document.getElementById("buildNote").textContent =
-  "build " + new Date(1798283797058).toISOString().slice(0,16).replace("T"," ") + " UTC · " + QS.length + " 題";
+  "build " + new Date(1798284088763).toISOString().slice(0,16).replace("T"," ") + " UTC · " + QS.length + " 題";
 
 /* ── sound (synth, no files) ──────────────────────────────────────────── */
 var SND = (function(){
@@ -966,7 +966,8 @@ function runPlinko(){
   var SLOT_Y = Math.min(FLOOR - 96, Math.max(PLK_TOP + 26, Math.round(H * 0.5)));
   var ROWS = 9, PY0 = Math.round(H * 0.08), PY1 = SLOT_Y - 24;
   var PR = 5.2, BR = 25.8, CR = 15.5;   /* BR=畫出嚟嘅大細（×3） CR=碰撞半徑 */
-  var COLS = ["#16A67C","#4FB6DE","#EFA93C","#E4695B","#7C8FE0","#25BD97","#F2A0B5"];
+  /* 波子顏色＝展板四個分類圓圈色（生理／情緒／行為／認知）＋插畫上衣嘅淺藍紫 */
+  var COLS = ["#7ABBB2","#E5B799","#E0ACCB","#899488","#A4B8EA"];
 
   var pegs = [];
   for(var r=0; r<ROWS; r++){
