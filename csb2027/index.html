@@ -502,7 +502,7 @@ if (staging) {
   if (fb) { fb.remove(); document.body.style.setProperty("padding-top","0","important"); }
 }
 document.getElementById("buildNote").textContent =
-  "build " + new Date(1798282394477).toISOString().slice(0,16).replace("T"," ") + " UTC · " + QS.length + " 題";
+  "build " + new Date(1798282682939).toISOString().slice(0,16).replace("T"," ") + " UTC · " + QS.length + " 題";
 
 /* ── sound (synth, no files) ──────────────────────────────────────────── */
 var SND = (function(){
@@ -831,12 +831,8 @@ function feedback(ok){
   b.type="button";
   var last = ok && S.score>=NEED;
   b.textContent = last ? "領取遊戲編號" : (ok ? "下一張卡" : "換一張新卡，再試");
-  var cue=document.createElement("span");
-  cue.className="tapcue";
-  cue.innerHTML='<img alt="" src="'+CUESRC+'">';
-  b.addEventListener("click",function(){ cue.remove(); proceed(ok); });
+  b.addEventListener("click",function(){ proceed(ok); });
   bar.appendChild(b);
-  bar.appendChild(cue);
   wrap.appendChild(bar);
   el.fbBox.appendChild(wrap);
   var qb=document.getElementById("qbody");
