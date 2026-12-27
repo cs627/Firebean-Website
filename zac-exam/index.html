@@ -487,10 +487,11 @@ function sumCopy(btn){
 }
 function printReport(){ window.print() }
 
+function isTestRec(r){ return /^r(TEST|AI|TESTQ)/i.test(String((r&&r.id)||'')) }
 function backfillCloud(){
   if(window.__bfDone) return;
   window.__bfDone=1;
-  const recs=(S.records||[]);
+  const recs=(S.records||[]).filter(r=>!isTestRec(r));
   if(!recs.length) return;
   recs.forEach(r=>{
     try{
