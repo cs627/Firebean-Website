@@ -15,31 +15,31 @@ body{margin:0;background:var(--bg);color:var(--txt);
 header{background:#111114;border-bottom:1px solid var(--line);padding:15px 24px;
        display:flex;align-items:center;gap:13px;position:sticky;top:0;z-index:20}
 header h1{font-size:16.5px;margin:0;letter-spacing:-.2px}
-header .sub{font-size:11.5px;color:var(--dim);margin-left:auto}
+header .sub{font-size:18.0px;color:var(--dim);margin-left:auto}
 .wrap{max-width:1060px;margin:0 auto;padding:24px 20px}
 @media(min-width:1100px){.wrap{max-width:1320px}}
 @media(min-width:1500px){.wrap{max-width:1600px;padding:24px 28px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;
       margin-bottom:16px}
 .card h2{font-size:15.5px;margin:0 0 3px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.why{color:var(--dim);font-size:12.5px;margin:0 0 15px}
+.why{color:var(--dim);font-size:15.6px;margin:0 0 15px}
 input[type=text],input[type=password],textarea{
   width:100%;background:#0d0d10;border:1px solid var(--line);border-radius:9px;color:var(--txt);
-  padding:10px 12px;font:inherit;font-size:14px}
-textarea{min-height:140px;resize:vertical;font-size:13px;line-height:1.6}
-input[type=file]{color:var(--dim);font-size:13px}
+  padding:10px 12px;font:inherit;font-size:17.5px}
+textarea{min-height:140px;resize:vertical;font-size:16.2px;line-height:1.6}
+input[type=file]{color:var(--dim);font-size:16.2px}
 button{background:var(--red);color:#fff;border:0;border-radius:9px;padding:10px 20px;
-       font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+       font-size:17.5px;font-weight:600;cursor:pointer;font-family:inherit}
 button.ghost{background:#26262e;color:#c9c9d4}
 button:disabled{opacity:.45;cursor:not-allowed}
-table{width:100%;border-collapse:collapse;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:16.2px}
 th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+th{color:var(--dim);font-size:17.2px;text-transform:uppercase;letter-spacing:.5px}
 .stat{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:14px 0}
 .stat div{background:#0d0d10;border:1px solid var(--line);border-radius:11px;padding:13px}
 .stat .n{font-size:23px;font-weight:700;letter-spacing:-.5px;display:block}
-.stat .l{font-size:11px;color:var(--dim)}
-.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;
+.stat .l{font-size:17.2px;color:var(--dim)}
+.pill{display:inline-block;font-size:17.2px;padding:2px 9px;border-radius:999px;
       background:#26262e;color:#b9b9c6;margin:0 4px 4px 0}
 .pill.hot{background:var(--red);color:#fff;font-weight:600}
 pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:13px;
@@ -47,56 +47,56 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
     word-break:break-word;max-height:320px;overflow:auto}
 .row{display:flex;gap:11px;align-items:center;flex-wrap:wrap}
 .err{background:#1a1414;border-left:3px solid var(--red);padding:11px 15px;
-     border-radius:0 8px 8px 0;font-size:13px;margin-bottom:14px}
+     border-radius:0 8px 8px 0;font-size:16.2px;margin-bottom:14px}
 .ok{background:#141a14;border-left:3px solid var(--grn);padding:11px 15px;
-    border-radius:0 8px 8px 0;font-size:13px;margin-bottom:14px}
+    border-radius:0 8px 8px 0;font-size:16.2px;margin-bottom:14px}
 .hide{display:none!important}
 #gate{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;
       align-items:center;justify-content:center;padding:20px}
 .gbox{background:var(--card);border:1px solid var(--line);border-radius:18px;
       padding:38px 34px;max-width:380px;width:100%;text-align:center}
 .gbox h2{font-size:19px;margin:0 0 7px}
-.gbox p{color:var(--dim);font-size:13px;margin:0 0 22px}
+.gbox p{color:var(--dim);font-size:16.2px;margin:0 0 22px}
 #gpw{text-align:center;font-size:22px;letter-spacing:11px;padding:13px;font-weight:700}
-#gerr{color:#ff8b80;font-size:12.5px;min-height:20px;margin-top:11px}
+#gerr{color:#ff8b80;font-size:15.6px;min-height:20px;margin-top:11px}
 #glockbtn{position:fixed;bottom:16px;right:16px;background:#26262e;color:#c9c9d4;
-          padding:8px 13px;border-radius:9px;font-size:13px;z-index:50;border:0;cursor:pointer}
+          padding:8px 13px;border-radius:9px;font-size:16.2px;z-index:50;border:0;cursor:pointer}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid #fff4;
      border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(max-width:700px){.stat{grid-template-columns:repeat(2,1fr)}.wrap{padding:16px}
-  header{padding:13px 16px} header h1{font-size:14.5px} .card{padding:16px}}
+  header{padding:13px 16px} header h1{font-size:18.1px} .card{padding:16px}}
   #catalog{margin-top:14px}
   .catbox{border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#0f1216}
   .catnum{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:11px}
   @media(min-width:1100px){.catnum{gap:38px}}
-  .catnum div{font-size:12px;color:var(--dim)}
+  .catnum div{font-size:15.0px;color:var(--dim)}
   .catnum b{display:block;font-size:21px;color:var(--fg);font-weight:600;line-height:1.15}
-  .catrow{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:12.5px;
+  .catrow{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:15.6px;
           border-bottom:1px solid #171b21}
   .catrow:last-child{border-bottom:0}
   .catrow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .ch{font-size:10px;padding:1.5px 5px;border-radius:4px;background:#1d2430;color:#8fa4c0;
+  .ch{font-size:15.6px;padding:1.5px 5px;border-radius:4px;background:#1d2430;color:#8fa4c0;
       border:1px solid #28313d;flex:none}
   .ch.e{background:#16291c;color:#7fd39b;border-color:#22512f}
   .ch.i{background:#2a1626;color:#e79bd1;border-color:#4d2440}
   .ch.f{background:#16213a;color:#8fb0f0;border-color:#243a63}
   .ch.t{background:#241f14;color:#dcc08a;border-color:#463a22}
-  .catmore{font-size:11.5px;color:var(--dim);padding-top:8px;cursor:pointer;user-select:none}
+  .catmore{font-size:18.0px;color:var(--dim);padding-top:8px;cursor:pointer;user-select:none}
   .catmore:hover{color:var(--fg)}
 
   .dmstat{display:flex;gap:24px;flex-wrap:wrap;padding:11px 0 0}
-  .dmstat div{font-size:11.5px;color:var(--dim)}
+  .dmstat div{font-size:18.0px;color:var(--dim)}
   .dmstat b{display:block;font-size:20px;color:var(--fg);font-weight:600}
   .dmstat b.good{color:#7fd39b} .dmstat b.money{color:#f0c674}
   .dmtab{width:100%} .dmtab th{position:sticky;top:0;background:#15171c;z-index:1}
-  .dmgo{font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid #2b3a52;
+  .dmgo{font-size:17.2px;padding:3px 8px;border-radius:6px;border:1px solid #2b3a52;
         background:#16213a;color:#8fb0f0;cursor:pointer;margin-right:5px}
   .dmgo:hover{background:#1d2c4d}
-  .dmmk{font-size:11px;width:24px;height:22px;border-radius:5px;border:1px solid var(--line);
+  .dmmk{font-size:17.2px;width:24px;height:22px;border-radius:5px;border:1px solid var(--line);
         background:#141418;color:#9a9aa8;cursor:pointer;margin-right:3px}
   .dmmk:hover{background:#22222a;color:#fff}
-  .st{font-size:9.5px;padding:1px 4px;border-radius:3px;margin-left:2px;color:var(--dim)}
+  .st{font-size:14.9px;padding:1px 4px;border-radius:3px;margin-left:2px;color:var(--dim)}
   .st.sent{background:#1d2430;color:#8fa4c0}
   .st.reply{background:#16291c;color:#7fd39b}
   .st.ads{background:#2a2414;color:#f0c674}
@@ -107,7 +107,7 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
   }
 
   .sortbar{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 12px}
-  .sortbtn{font-size:12px;padding:4px 11px;border-radius:7px;border:1px solid var(--line);
+  .sortbtn{font-size:15.0px;padding:4px 11px;border-radius:7px;border:1px solid var(--line);
            background:#141418;color:#9a9aa8;cursor:pointer}
   .sortbtn:hover{background:#1c1c22;color:#fff}
   .sortbtn.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
@@ -120,30 +120,30 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
          min-width:0;transition:border-color .12s}
   .mcard:hover{border-color:#33405a}
   .mc-top{display:flex;align-items:baseline;gap:6px}
-  .mc-nm{font-size:13px;font-weight:600;color:var(--fg);line-height:1.32;
+  .mc-nm{font-size:16.2px;font-weight:600;color:var(--fg);line-height:1.32;
          overflow:hidden;text-overflow:ellipsis;display:-webkit-box;
          -webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .mc-meta{font-size:10.5px;color:var(--dim);margin-top:3px}
+  .mc-meta{font-size:16.4px;color:var(--dim);margin-top:3px}
   .mc-ch{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
   .ch.none{background:#1a1a1f;color:#6b6b78;border-color:#26262e}
 
   .cattip{position:absolute;display:none;z-index:90;min-width:250px;max-width:390px;
           background:#111419;border:1px solid #2b3444;border-radius:10px;padding:11px 13px;
           box-shadow:0 12px 34px rgba(0,0,0,.62);pointer-events:none}
-  .tiphead{font-size:12.5px;font-weight:700;color:var(--fg);margin-bottom:7px;
+  .tiphead{font-size:15.6px;font-weight:700;color:var(--fg);margin-bottom:7px;
            display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-  .tipbeat{font-size:10px;font-weight:400;color:#6b7c93;background:#1a202b;
+  .tipbeat{font-size:15.6px;font-weight:400;color:#6b7c93;background:#1a202b;
            border-radius:4px;padding:1px 6px;flex:none}
-  .tiprow{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;
+  .tiprow{display:flex;justify-content:space-between;gap:12px;font-size:18.0px;
           padding:3.5px 0;border-bottom:1px solid #171c24}
   .tiprow:last-child{border-bottom:0}
   .tipnm{color:#d3d3de;flex:none;max-width:130px;overflow:hidden;text-overflow:ellipsis;
          white-space:nowrap}
-  .tipem{color:#8fa4c0;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;
+  .tipem{color:#8fa4c0;font-family:ui-monospace,Menlo,monospace;font-size:16.4px;
          overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
   .tipem.dim{color:#5c5c68;font-family:inherit}
   .tiprow.dim{color:#5c5c68;justify-content:center}
-  .tipmore{font-size:10px;color:#6b6b78;text-align:center;padding-top:6px}
+  .tipmore{font-size:15.6px;color:#6b6b78;text-align:center;padding-top:6px}
 </style>
 </head>
 <body>
@@ -165,10 +165,10 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
 .fblogo{font-family:'Anton','Arial Black',sans-serif;font-size:clamp(38px,7vw,74px);
   letter-spacing:.04em;line-height:1;color:#fff;text-transform:uppercase}
 .fblogo span{color:#e8462c}
-.fbtag{margin-top:10px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;
+.fbtag{margin-top:10px;font-size:16.2px;letter-spacing:.28em;text-transform:uppercase;
   color:#8a90a2;font-weight:600}
 @media(max-width:640px){
- .fbtag{letter-spacing:.16em;font-size:11.5px} }
+ .fbtag{letter-spacing:.16em;font-size:18.0px} }
 
 /* ============ 步驟卡 ============ */
 .step{margin:20px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;
@@ -179,14 +179,14 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
   align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#fff;
   background:linear-gradient(135deg,#e8462c,#ff7a45);letter-spacing:.02em}
 .stephead h2{margin:0 0 4px;font-size:19px;color:#fff;font-weight:800;letter-spacing:.01em}
-.stepsub{margin:0;font-size:12.8px;color:#8a90a2;line-height:1.65}
+.stepsub{margin:0;font-size:16.0px;color:#8a90a2;line-height:1.65}
 .stepbody{padding:20px 22px}
 .step .card.inner{margin:0 0 0;padding:18px 22px;border:0;border-top:1px solid var(--line);
   background:transparent;border-radius:0}
-.step .card.inner h3{margin:0 0 8px;font-size:14.5px;color:#e8eaf0;font-weight:700}
+.step .card.inner h3{margin:0 0 8px;font-size:18.1px;color:#e8eaf0;font-weight:700}
 .stepfoot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;
   padding:18px 22px;border-top:1px solid var(--line);background:#131722}
-.footnote{font-size:12.3px;color:#7d8399}
+.footnote{font-size:15.4px;color:#7d8399}
 
 /* ============ 三欄 ============ */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px 22px 6px}
@@ -206,58 +206,58 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
 .drop:hover,.drop.hot{border-color:#e8462c;background:#15100e}
 .drop.done{border-style:solid;border-color:#2f6b46;background:#0f1a14}
 .dropico{font-size:26px;margin-bottom:7px;opacity:.85}
-.droptxt{font-size:13px;color:#b8bece;line-height:1.55;font-weight:600}
-.droptxt span{font-size:11.6px;color:#7d8399;font-weight:400}
-.dropext{margin-top:8px;font-size:10.6px;color:#5d6478;letter-spacing:.06em}
+.droptxt{font-size:16.2px;color:#b8bece;line-height:1.55;font-weight:600}
+.droptxt span{font-size:18.1px;color:#7d8399;font-weight:400}
+.dropext{margin-top:8px;font-size:16.5px;color:#5d6478;letter-spacing:.06em}
 .dropimg{min-height:150px}
 
-.filelist{margin-top:9px;font-size:11.8px;color:#9aa2b4;line-height:1.7;word-break:break-all}
-.filemeta{margin-top:6px;font-size:11.4px;color:#6f778c}
+.filelist{margin-top:9px;font-size:18.5px;color:#9aa2b4;line-height:1.7;word-break:break-all}
+.filemeta{margin-top:6px;font-size:17.8px;color:#6f778c}
 .preview{margin-top:10px}
 .preview img{max-width:100%;border-radius:9px;border:1px solid var(--line);display:block}
-.preview .doctxt{max-height:120px;overflow:auto;font-size:11.4px;color:#8f97ab;
+.preview .doctxt{max-height:120px;overflow:auto;font-size:17.8px;color:#8f97ab;
   background:#0b0e15;border:1px solid var(--line);border-radius:8px;padding:9px 11px;
   line-height:1.65;white-space:pre-wrap;word-break:break-word}
 
 /* 文字框 */
-.bigtext{width:100%;min-height:196px;box-sizing:border-box;font-size:13.2px;line-height:1.75;
+.bigtext{width:100%;min-height:196px;box-sizing:border-box;font-size:16.5px;line-height:1.75;
   padding:13px 14px;border-radius:11px;border:1px solid var(--line);background:#0b0e15;
   color:#e8eaf0;font-family:inherit;resize:vertical}
 .bigtext:focus{outline:0;border-color:#e8462c}
-.counter{text-align:right;font-size:11.4px;color:#6f778c;margin-top:5px}
-.hint{font-size:11.3px;color:#6f778c;margin-top:7px}
+.counter{text-align:right;font-size:17.8px;color:#6f778c;margin-top:5px}
+.hint{font-size:17.6px;color:#6f778c;margin-top:7px}
 
 /* ============ AI 改寫列 ============ */
 .airow{margin:14px 22px 6px;padding:15px 16px;border:1px solid #2e3550;border-radius:12px;
   background:linear-gradient(135deg,#141b2e,#101420)}
 .airowhead{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:11px}
-.airowhead strong{font-size:13.4px;color:#e8eaf0}
-.aibadge{background:linear-gradient(135deg,#7c5cff,#4a7dff);color:#fff;font-size:10.5px;
+.airowhead strong{font-size:16.8px;color:#e8eaf0}
+.aibadge{background:linear-gradient(135deg,#7c5cff,#4a7dff);color:#fff;font-size:16.4px;
   font-weight:800;padding:3px 8px;border-radius:5px;letter-spacing:.08em}
-.aihint{font-size:11.4px;color:#7d8399;line-height:1.5}
+.aihint{font-size:17.8px;color:#7d8399;line-height:1.5}
 .aibtnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.ai-btn{font-size:12.4px!important;padding:8px 14px!important}
+.ai-btn{font-size:15.5px!important;padding:8px 14px!important}
 .ai-btn:disabled{opacity:.45;cursor:wait}
 .aiinstr{margin-bottom:11px}
-.aiinstr label{display:block;font-size:11.8px;color:#8f97ab;margin-bottom:5px;font-weight:600}
+.aiinstr label{display:block;font-size:18.5px;color:#8f97ab;margin-bottom:5px;font-weight:600}
 .aiinstr textarea{width:100%;box-sizing:border-box;background:#0b0e15;border:1px solid #2e3550;
-  color:#e8eaf0;border-radius:9px;padding:9px 11px;font-size:12.6px;font-family:inherit;
+  color:#e8eaf0;border-radius:9px;padding:9px 11px;font-size:15.8px;font-family:inherit;
   line-height:1.6;resize:vertical}
 .aiinstr textarea:focus{outline:0;border-color:#4a7dff}
 .aiout{margin-top:12px;border:1px solid #2e3550;border-radius:10px;overflow:hidden;background:#0b0e15}
 .aiouthead{display:flex;gap:9px;align-items:center;padding:9px 12px;background:#151b2c;
-  font-size:11.8px;color:#a8b4d0;border-bottom:1px solid #2e3550}
-.aiout pre{margin:0;padding:13px 14px;font-size:12.6px;line-height:1.75;color:#dfe3ee;
+  font-size:18.5px;color:#a8b4d0;border-bottom:1px solid #2e3550}
+.aiout pre{margin:0;padding:13px 14px;font-size:15.8px;line-height:1.75;color:#dfe3ee;
   white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto;font-family:inherit}
 
 /* ============ Beat 選擇 ============ */
 .beatrow{padding:14px 22px 4px}
-.bigbtn{font-size:14.5px!important;padding:13px 30px!important;font-weight:800!important}
+.bigbtn{font-size:18.1px!important;padding:13px 30px!important;font-weight:800!important}
 
 /* ============ 手機 ============ */
 @media(max-width:640px){
   .stephead{padding:16px 15px 13px;gap:11px}
-  .stepnum{width:38px;height:38px;font-size:14.5px;border-radius:10px}
+  .stepnum{width:38px;height:38px;font-size:18.1px;border-radius:10px}
   .stephead h2{font-size:16px}
   .grid3{padding:15px 15px 4px;gap:14px}
   .airow{margin:12px 15px 4px;padding:13px 13px}
@@ -347,8 +347,8 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
         <div class="aiouthead">
           <span id="aioutnote"></span>
           <span style="flex:1"></span>
-          <button class="ghost" id="aiuse" type="button" style="font-size:12px;padding:6px 12px">↩ 套用到新聞稿</button>
-          <button class="ghost" id="aiclear" type="button" style="font-size:12px;padding:6px 12px">✕ 關閉</button>
+          <button class="ghost" id="aiuse" type="button" style="font-size:15.0px;padding:6px 12px">↩ 套用到新聞稿</button>
+          <button class="ghost" id="aiclear" type="button" style="font-size:15.0px;padding:6px 12px">✕ 關閉</button>
         </div>
         <pre id="aitext"></pre>
       </div>
@@ -434,11 +434,11 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
       </div>
       <div class="card inner">
         <div class="row">
-          <label style="font-size:13px;color:var(--dim)">數量上限
+          <label style="font-size:16.2px;color:var(--dim)">數量上限
             <input type="text" id="limit" value="20" style="width:76px;display:inline-block"></label>
-          <label style="font-size:13px;color:var(--dim)">每小時
+          <label style="font-size:16.2px;color:var(--dim)">每小時
             <input type="text" id="perhour" value="20" style="width:70px;display:inline-block"> 封</label>
-          <label style="font-size:13px;color:var(--dim)">測試收件人
+          <label style="font-size:16.2px;color:var(--dim)">測試收件人
             <input type="text" id="testto" placeholder="（留空＝真發送）"
                    style="width:230px;display:inline-block"></label>
         </div>
@@ -521,7 +521,7 @@ function buildBeats(){
     box.innerHTML = ALL_BEATS.map(function(b){
       return '<button type="button" class="pill beat" data-beat="'+b+'" data-box="'+id+'" '
         + 'style="cursor:pointer;border:1px solid var(--line);background:#0d0d10;'
-        + 'color:#b9b9c6;padding:5px 12px;font-size:12.5px">'+b+'</button>';
+        + 'color:#b9b9c6;padding:5px 12px;font-size:15.6px">'+b+'</button>';
     }).join('');
     box.querySelectorAll('.beat').forEach(function(el){
       el.onclick = function(){
@@ -959,7 +959,7 @@ function renderDm(){
         + '<span class="'+cls+'">'+(s==='ads'?'要廣':s==='reply'?'回覆'
         :s==='sent'?'已發':s==='no'?'婉拒':'')+'</span></td>';
     }
-    return '<tr><td>'+esc(c.outlet)+'</td><td style="font-size:11.5px;color:var(--dim)">'
+    return '<tr><td>'+esc(c.outlet)+'</td><td style="font-size:14.4px;color:var(--dim)">'
       + esc(c.beat)+'</td>' + cell('ig','IG DM') + cell('fb','FB DM') + cell('threads','TH')
       + '<td style="white-space:nowrap">'
       + '<button class="dmmk" data-o="'+esc(c.outlet)+'" data-st="reply" title="有回覆">✓</button>'
@@ -1032,7 +1032,7 @@ function render(d){
   $('#mtab tbody').innerHTML = m.slice(0, 120).map(function(c){
     var nm = (c.name && DESK.indexOf(c.name.trim())<0) ? c.name : '編輯部';
     return '<tr><td><strong>'+c.score+'</strong></td><td>'+esc(nm)+'</td><td>'+esc(c.outlet)
-      +'</td><td>'+esc(c.beat)+'</td><td style="font-size:11.5px;color:var(--dim)">'
+      +'</td><td>'+esc(c.beat)+'</td><td style="font-size:14.4px;color:var(--dim)">'
       +esc(c.email||'—')+'</td><td>'+esc(c.lang)+'</td></tr>';
   }).join('');
 
@@ -1125,7 +1125,7 @@ $('#again').onclick = function(){ location.reload(); };
 /* 聯絡人名錄：置於頁頭右上角（原本係右下角浮動 pill） */
 #cdbtn{position:fixed;top:16px;right:20px;z-index:1100;
   background:rgba(20,23,33,.92);backdrop-filter:blur(10px);
-  border:1px solid #333a4a;color:#e8eaf0;font-weight:700;font-size:13px;
+  border:1px solid #333a4a;color:#e8eaf0;font-weight:700;font-size:16.2px;
   padding:10px 16px;border-radius:10px;cursor:pointer;user-select:none;
   letter-spacing:.02em;display:flex;align-items:center;gap:7px;
   box-shadow:0 4px 18px rgba(0,0,0,.45);transition:.16s}
@@ -1134,7 +1134,7 @@ $('#again').onclick = function(){ location.reload(); };
 #cdbtn .cddot{width:7px;height:7px;border-radius:50%;background:#4ade80;flex:0 0 auto}
 #cdbtn:hover .cddot{background:#fff}
 @media(max-width:640px){
-  #cdbtn{top:10px;right:10px;font-size:11.5px;padding:8px 12px;gap:5px}
+  #cdbtn{top:10px;right:10px;font-size:18.0px;padding:8px 12px;gap:5px}
 }
 /* 面板打開時把浮動按鈕收起來 —— 它原本浮在面板之上，蓋住了「+ 新增聯絡人」同「↻ 重載」 */
 body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(-4px)!important}
@@ -1150,16 +1150,18 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
 #cdfilters input,#cdfilters select{background:#0d0f16;border:1px solid #2f3342;color:#e8eaf0;
   border-radius:8px;padding:11px 13px;font-size:15px;font-family:inherit}
 #cdfilters input{flex:1;min-width:200px}
-#cdmeta{font-size:14px;color:#8a90a2;margin-bottom:11px}
+#cdmeta{font-size:17.5px;color:#8a90a2;margin-bottom:11px}
 #cdtable{width:100%;border-collapse:collapse;font-size:15px;color:#d6dae6}
 #cdtable th{text-align:left;padding:11px 8px;border-bottom:1px solid #2a2d3a;color:#8a90a2;
-  font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.5px;position:sticky;top:0;background:#12141c}
+  font-weight:600;font-size:16.2px;text-transform:uppercase;letter-spacing:.5px;position:sticky;top:0;background:#12141c}
 #cdtable td{padding:11px 8px;border-bottom:1px solid #1d2029;vertical-align:middle}
+#cdtable td:last-child{white-space:nowrap}
+#cdtable td:first-child{color:#8a90a2;font-family:ui-monospace,monospace}
 #cdtable tr:hover td{background:#171a23}
 #cdtable .nm{color:#fff;font-weight:600}
 #cdtable .md{color:#b8bece}
-#cdtable .em{font-family:ui-monospace,monospace;font-size:13.5px;color:#7fb2ff}
-.cdtag{display:inline-block;padding:4px 9px;border-radius:6px;font-size:12.5px;font-weight:600}
+#cdtable .em{font-family:ui-monospace,monospace;font-size:16.9px;color:#7fb2ff}
+.cdtag{display:inline-block;padding:4px 9px;border-radius:6px;font-size:15.6px;font-weight:600}
 .st-待聯絡{background:#2b3040;color:#a8b0c4}.st-已發送{background:#1e3a5f;color:#7fb2ff}
 .st-已回覆{background:#1e4a3a;color:#6fd6a0}.st-已確認{background:#14432c;color:#4ade80}
 .st-已出席{background:#3d3410;color:#f0c060}.st-需跟進{background:#4a2a10;color:#ffa060}
@@ -1192,18 +1194,18 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
 #cdfrm{display:none;padding:16px 20px 22px;border-top:1px solid #2a2d3a;background:#0f1119}
 #cdfrm.on{display:block}
 #cdfrm .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px}
-#cdfrm label{display:block;font-size:13.5px;color:#9aa4bc;margin-bottom:6px;font-weight:600}
+#cdfrm label{display:block;font-size:16.9px;color:#9aa4bc;margin-bottom:6px;font-weight:600}
 #cdfrm input,#cdfrm select,#cdfrm textarea{width:100%;background:#0d0f16;border:1px solid #2f3342;
-  color:#e8eaf0;border-radius:7px;padding:8px 10px;font-size:14.5px;font-family:inherit;box-sizing:border-box}
+  color:#e8eaf0;border-radius:7px;padding:8px 10px;font-size:18.1px;font-family:inherit;box-sizing:border-box}
 #cdfrm textarea{min-height:62px;resize:vertical}
 #cdfrm .req{color:#ff7a45}
 #cdfrm .acts{margin-top:14px;display:flex;gap:9px}
 #cdtoast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:1200;
-  background:#14432c;color:#4ade80;padding:11px 20px;border-radius:9px;font-size:13px;
+  background:#14432c;color:#4ade80;padding:11px 20px;border-radius:9px;font-size:16.2px;
   font-weight:600;display:none;box-shadow:0 8px 26px rgba(0,0,0,.5)}
 #cdtoast.err{background:#4a1e1e;color:#ff9090}
 #cdtoast.on{display:block}
-.lt{display:inline-block;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.lt{display:inline-block;padding:4px 8px;border-radius:6px;font-size:15.0px;font-weight:600;white-space:nowrap}
 .lt-具名-個人信箱{background:#14432c;color:#4ade80}
 .lt-具名-部門信箱{background:#1e4a3a;color:#6fd6a0}
 .lt-具名-無信箱{background:#3a3a10;color:#d0d060}
@@ -1219,10 +1221,10 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
  <div id="cdwrap">
   <div id="cdhead">
     <h2>📇 媒體聯絡人名錄</h2>
-    <span style="font-size:11.5px;color:#8a90a2">PT 可直接新增／編輯，會即時寫入 Google Sheet</span>
+    <span style="font-size:14.4px;color:#8a90a2">PT 可直接新增／編輯，會即時寫入 Google Sheet</span>
     <span class="sp"></span>
-    <button class="ghost" id="cdadd" type="button" style="font-size:13px">＋ 新增聯絡人</button>
-    <button class="ghost" id="cdclose" type="button" style="font-size:13px">✕ 關閉</button>
+    <button class="ghost" id="cdadd" type="button" style="font-size:16.2px">＋ 新增聯絡人</button>
+    <button class="ghost" id="cdclose" type="button" style="font-size:16.2px">✕ 關閉</button>
   </div>
   <div id="cdbody">
     <div id="cdfilters">
@@ -1244,22 +1246,22 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
         <option>只有社交</option>
         <option>缺聯絡</option>
       </select>
-      <button class="ghost" id="cdreload" type="button" style="font-size:13px">↻ 重載</button>
+      <button class="ghost" id="cdreload" type="button" style="font-size:16.2px">↻ 重載</button>
     </div>
     <div id="cdmeta">載入中…</div>
     <div style="max-height:56vh;overflow:auto;border:1px solid #22262f;border-radius:9px">
       <table id="cdtable">
         <thead><tr>
-          <th style="width:62px">ID</th><th style="width:170px">媒體</th><th style="width:110px">姓名</th>
-          <th style="width:100px">職位</th><th style="width:180px">Email</th><th style="width:100px">電話</th>
-          <th style="width:74px">狀態</th><th style="width:104px">聯絡類型</th><th style="width:88px">最後接觸</th><th style="width:190px">動作</th>
+          <th style="width:76px">ID</th><th style="width:215px">媒體</th><th style="width:140px">姓名</th>
+          <th style="width:130px">職位</th><th style="width:235px">Email</th><th style="width:130px">電話</th>
+          <th style="width:100px">狀態</th><th style="width:145px">聯絡類型</th><th style="width:120px">最後接觸</th><th style="width:300px">動作</th>
         </tr></thead>
         <tbody id="cdrows"></tbody>
       </table>
     </div>
   </div>
   <div id="cdfrm">
-    <div style="font-size:13.5px;color:#fff;font-weight:700;margin-bottom:12px" id="cdfrmttl">新增聯絡人</div>
+    <div style="font-size:16.9px;color:#fff;font-weight:700;margin-bottom:12px" id="cdfrmttl">新增聯絡人</div>
     <div class="grid">
       <div><label>媒體 <span class="req">*</span></label><input id="f_媒體" placeholder="例：U Magazine"></div>
       <div><label>姓名</label><input id="f_姓名" placeholder="例：陳小明"></div>
@@ -1291,7 +1293,7 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
     <div class="acts">
       <button id="cdsave">儲存</button>
       <button class="ghost" id="cdcancel" type="button">取消</button>
-      <span style="font-size:11.5px;color:#8a90a2;align-self:center" id="cdfrmhint"></span>
+      <span style="font-size:14.4px;color:#8a90a2;align-self:center" id="cdfrmhint"></span>
     </div>
   </div>
  </div>
@@ -1348,10 +1350,19 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
       + 'c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Z'
       + 'M7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45'
       + 'c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>',
-    th: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
-      + 'stroke-linecap="round" stroke-linejoin="round">'
-      + '<circle cx="12" cy="12" r="9.5"/>'
-      + '<path d="M8 12a4 4 0 1 0 4 4V9.5c0-1.6 1-2.6 2.2-2.6 1.2 0 2.1.9 2.1 2.1"/></svg>',
+    th: '<svg viewBox="0 0 24 24" fill="currentColor">'
+      + '<path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017'
+      + 'c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098'
+      + ' 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717'
+      + 'C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717'
+      + ' 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75'
+      + '-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801'
+      + '-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291'
+      + 'a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029'
+      + 'c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388'
+      + '.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158'
+      + '-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143'
+      + '.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>',
     edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
       + 'stroke-linecap="round" stroke-linejoin="round">'
       + '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
@@ -1417,15 +1428,15 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
     var html = rows.map(function(r){
       var cls = 'st-' + (r.狀態 || '待聯絡');
       return '<tr data-id="' + e(r.id) + '">'
-        + '<td style="font-family:ui-monospace,monospace;font-size:11px;color:#6b7285">' + e(r.id) + '</td>'
+        + '<td style="font-family:ui-monospace,monospace;font-size:13.8px;color:#6b7285">' + e(r.id) + '</td>'
         + '<td class="md">' + e(r.媒體) + '</td>'
         + '<td class="nm">' + e(r.姓名 || '—') + '</td>'
-        + '<td style="font-size:13.5px;color:#9aa2b4">' + e((r.職位 || '').substring(0,22)) + '</td>'
+        + '<td style="font-size:16.9px;color:#9aa2b4">' + e((r.職位 || '').substring(0,22)) + '</td>'
         + '<td class="em">' + e((r.Email || '').substring(0,32)) + '</td>'
-        + '<td style="font-size:13.5px">' + e(r.電話 || '') + '</td>'
+        + '<td style="font-size:16.9px">' + e(r.電話 || '') + '</td>'
         + '<td><span class="cdtag ' + cls + '">' + e(r.狀態 || '') + '</span></td>'
         + '<td><span class="lt lt-' + (r.聯絡類型 || '缺聯絡') + '">' + e(r.聯絡類型 || '—') + '</span></td>'
-        + '<td style="font-size:13px;color:#8a90a2">' + e(r.最後接觸 || '') + '</td>'
+        + '<td style="font-size:16.2px;color:#8a90a2">' + e(r.最後接觸 || '') + '</td>'
         + '<td>' + actionLinks(r) + '</td></tr>';
     }).join('');
     $('#cdrows').innerHTML = html || '<tr><td colspan="9" style="padding:26px;text-align:center;color:#6b7285">冇符合嘅聯絡人</td></tr>';
