@@ -1671,7 +1671,12 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
         }
         lastAI = d.text || '';
         if (stat) stat.textContent = '';
-        if ($('#aioutnote')) $('#aioutnote').textContent = d.note || '';
+        if ($('#aioutnote')){
+          var n = d.note || '';
+          if (d.saved && d.version) n += '  ·  ✅ 已存入 GSheet（' + d.version + '）';
+          else if (d.savedError) n += '  ·  ⚠️ 存檔失敗：' + d.savedError;
+          $('#aioutnote').textContent = n;
+        }
         if ($('#aitext')) $('#aitext').textContent = lastAI;
         if (out) out.classList.remove('hide');
       })
