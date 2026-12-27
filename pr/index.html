@@ -458,7 +458,9 @@ function render(d){
   // listing them repeatedly makes the DM list look longer than the actual work.
   var byOutlet = {}, socialDedup = [];
   social.forEach(function(c){
-    var k = (c.outlet || '').trim().toLowerCase();
+    // Normalise away spaces/punctuation/case: the same outlet appears as both
+    // "Play Eat Easy" and "playeateasy", which a plain lowercase compare misses.
+    var k = (c.outlet || '').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, '');
     if(!byOutlet[k]){ byOutlet[k] = c; socialDedup.push(c); return; }
     var e = byOutlet[k];
     e.ig = e.ig || c.ig; e.fb = e.fb || c.fb; e.threads = e.threads || c.threads;
