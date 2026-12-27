@@ -498,7 +498,7 @@ function dmGo(outlet, ch, handle, idx){
 }
 function renderDm(){
   var sw = $('#socialwrap'); if(!sw || !state) return;
-  var m = (state.matches || []).filter(function(c){ return c.ig || c.fb || c.threads; });
+  var m = (state.recipients || state.matches || []).filter(function(c){ return c.ig || c.fb || c.threads; });
   var seen = {}, social = [];
   m.forEach(function(c){
     var k = (c.outlet||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'');
