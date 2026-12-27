@@ -206,7 +206,15 @@ const KEY='zacmock_v1';
 const PARENT_PIN='1110';
 const CLOUD='https://script.google.com/macros/s/AKfycbxxYkhToAa2ERt3IYnbQK3Fc6Ml8ywqTIEiD4w-vc3yM81f6Rc4TomkXbA8Co0Z7ldh8w/exec';
 let S = load();
-function load(){ try{ const d=JSON.parse(localStorage.getItem(KEY))||{}; d.subs=d.subs||{}; d.records=d.records||[]; return d }catch(e){ return {subs:{},records:[]} } }
+const isTestRec=r=>/^r(TEST|AI|TESTQ)/i.test(String((r&&r.id)||''));
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem(KEY))||{};
+    d.subs=d.subs||{};
+    d.records=(d.records||[]).filter(r=>r&&r.id&&!isTestRec(r));  // drop throwaway test rows
+    return d;
+  }catch(e){ return {subs:{},records:[]} }
+}
 function save(){ localStorage.setItem(KEY, JSON.stringify(S)) }
 function st(code){
   S.subs[code] = S.subs[code] || {ans:{},flag:{},marked:{},ai:{},submitted:false,endsAt:null,startedAt:null,score:null,max:null};
@@ -487,7 +495,6 @@ function sumCopy(btn){
 }
 function printReport(){ window.print() }
 
-function isTestRec(r){ return /^r(TEST|AI|TESTQ)/i.test(String((r&&r.id)||'')) }
 function backfillCloud(){
   if(window.__bfDone) return;
   window.__bfDone=1;
