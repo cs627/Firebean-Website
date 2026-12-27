@@ -157,45 +157,201 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
   <button id="gbtn" type="button">進入 / Enter</button>
 </div></div>
 
-<header><h1>Firebean PR Portal</h1><span class="sub">媒體邀請自動化</span></header>
+<style>
+/* ============ Firebean 品牌頁頭 ============ */
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+.fbhead{padding:34px 24px 22px;text-align:center;border-bottom:1px solid var(--line);
+  background:radial-gradient(120% 100% at 50% 0%, #1a1410 0%, #0b0d11 62%);}
+.fblogo{font-family:'Anton','Arial Black',sans-serif;font-size:clamp(38px,7vw,74px);
+  letter-spacing:.04em;line-height:1;color:#fff;text-transform:uppercase}
+.fblogo span{color:#e8462c}
+.fbtag{margin-top:10px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;
+  color:#8a90a2;font-weight:600}
+@media(max-width:640px){ .fbtag{letter-spacing:.16em;font-size:11.5px} }
+
+/* ============ 步驟卡 ============ */
+.step{margin:20px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,#141721,#0f1218)}
+.stephead{display:flex;gap:15px;align-items:flex-start;padding:20px 22px 16px;
+  border-bottom:1px solid var(--line);background:#151925}
+.stepnum{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:flex;
+  align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#fff;
+  background:linear-gradient(135deg,#e8462c,#ff7a45);letter-spacing:.02em}
+.stephead h2{margin:0 0 4px;font-size:19px;color:#fff;font-weight:800;letter-spacing:.01em}
+.stepsub{margin:0;font-size:12.8px;color:#8a90a2;line-height:1.65}
+.stepbody{padding:20px 22px}
+.step .card.inner{margin:0 0 0;padding:18px 22px;border:0;border-top:1px solid var(--line);
+  background:transparent;border-radius:0}
+.step .card.inner h3{margin:0 0 8px;font-size:14.5px;color:#e8eaf0;font-weight:700}
+.stepfoot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  padding:18px 22px;border-top:1px solid var(--line);background:#131722}
+.footnote{font-size:12.3px;color:#7d8399}
+
+/* ============ 三欄 ============ */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px 22px 6px}
+@media(max-width:980px){ .grid3{grid-template-columns:1fr} }
+.col{display:flex;flex-direction:column;min-width:0}
+.colttl{font-size:12.6px;font-weight:700;color:#c8cede;margin-bottom:9px;letter-spacing:.02em}
+
+/* 拖拉區 */
+.drop{position:relative;border:2px dashed #333a4a;border-radius:12px;padding:26px 14px;
+  text-align:center;background:#0e1119;transition:.15s;cursor:pointer;min-height:132px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+.drop:hover,.drop.hot{border-color:#e8462c;background:#15100e}
+.drop.done{border-style:solid;border-color:#2f6b46;background:#0f1a14}
+.dropico{font-size:26px;margin-bottom:7px;opacity:.85}
+.droptxt{font-size:13px;color:#b8bece;line-height:1.55;font-weight:600}
+.droptxt span{font-size:11.6px;color:#7d8399;font-weight:400}
+.dropext{margin-top:8px;font-size:10.6px;color:#5d6478;letter-spacing:.06em}
+.dropimg{min-height:150px}
+
+.filelist{margin-top:9px;font-size:11.8px;color:#9aa2b4;line-height:1.7;word-break:break-all}
+.filemeta{margin-top:6px;font-size:11.4px;color:#6f778c}
+.preview{margin-top:10px}
+.preview img{max-width:100%;border-radius:9px;border:1px solid var(--line);display:block}
+.preview .doctxt{max-height:120px;overflow:auto;font-size:11.4px;color:#8f97ab;
+  background:#0b0e15;border:1px solid var(--line);border-radius:8px;padding:9px 11px;
+  line-height:1.65;white-space:pre-wrap;word-break:break-word}
+
+/* 文字框 */
+.bigtext{width:100%;min-height:196px;box-sizing:border-box;font-size:13.2px;line-height:1.75;
+  padding:13px 14px;border-radius:11px;border:1px solid var(--line);background:#0b0e15;
+  color:#e8eaf0;font-family:inherit;resize:vertical}
+.bigtext:focus{outline:0;border-color:#e8462c}
+.counter{text-align:right;font-size:11.4px;color:#6f778c;margin-top:5px}
+.hint{font-size:11.3px;color:#6f778c;margin-top:7px}
+
+/* ============ AI 改寫列 ============ */
+.airow{margin:14px 22px 6px;padding:15px 16px;border:1px solid #2e3550;border-radius:12px;
+  background:linear-gradient(135deg,#141b2e,#101420)}
+.airowhead{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:11px}
+.airowhead strong{font-size:13.4px;color:#e8eaf0}
+.aibadge{background:linear-gradient(135deg,#7c5cff,#4a7dff);color:#fff;font-size:10.5px;
+  font-weight:800;padding:3px 8px;border-radius:5px;letter-spacing:.08em}
+.aihint{font-size:11.4px;color:#7d8399;line-height:1.5}
+.aibtnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ai-btn{font-size:12.4px!important;padding:8px 14px!important}
+.ai-btn:disabled{opacity:.45;cursor:wait}
+.aiout{margin-top:12px;border:1px solid #2e3550;border-radius:10px;overflow:hidden;background:#0b0e15}
+.aiouthead{display:flex;gap:9px;align-items:center;padding:9px 12px;background:#151b2c;
+  font-size:11.8px;color:#a8b4d0;border-bottom:1px solid #2e3550}
+.aiout pre{margin:0;padding:13px 14px;font-size:12.6px;line-height:1.75;color:#dfe3ee;
+  white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto;font-family:inherit}
+
+/* ============ Beat 選擇 ============ */
+.beatrow{padding:14px 22px 4px}
+.bigbtn{font-size:14.5px!important;padding:13px 30px!important;font-weight:800!important}
+
+/* ============ 手機 ============ */
+@media(max-width:640px){
+  .stephead{padding:16px 15px 13px;gap:11px}
+  .stepnum{width:38px;height:38px;font-size:14.5px;border-radius:10px}
+  .stephead h2{font-size:16px}
+  .grid3{padding:15px 15px 4px;gap:14px}
+  .airow{margin:12px 15px 4px;padding:13px 13px}
+  .beatrow,.stepfoot{padding-left:15px;padding-right:15px}
+  .step .card.inner{padding:15px}
+}
+</style>
+
+
+<header class="fbhead">
+  <div class="fblogo">FIRE<span>BEAN</span></div>
+  <div class="fbtag">PR Portal — 媒體邀請自動化</div>
+</header>
 
 <div class="wrap">
   <div class="err hide" id="errbox"></div>
   <div class="ok hide" id="okbox"></div>
 
-  <div class="card" id="c1">
-    <h2>① 提交新聞稿 / 活動資料</h2>
-    <p class="why">支援 PDF、Word (.docx)、純文字。AI 會讀取內容、抽取活動資料，並配對相關媒體。</p>
-    <div class="row" style="margin-bottom:12px">
-      <input type="file" id="file" accept=".pdf,.docx,.txt,.md" multiple>
-      <span style="color:var(--dim);font-size:12.5px" id="fstat"></span>
-      <div id="flist" style="font-size:12px;color:var(--dim);margin-top:6px;line-height:1.6"></div>
+  <!-- ============ STEP 01 ============ -->
+  <div class="step" id="c1">
+    <div class="stephead">
+      <span class="stepnum">01</span>
+      <div>
+        <h2>提交新聞稿 / 活動資料</h2>
+        <p class="stepsub">三個欄位：上載文件、貼上文字、加入邀請視覺。最少填一項。</p>
+      </div>
     </div>
-    <textarea id="text" placeholder="或者直接貼上新聞稿內容…"></textarea>
 
-    <div style="margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:11px;background:#0f1216">
-      <div style="font-size:12.5px;color:var(--dim);margin-bottom:9px">
-        邀請卡視覺（選填）—— 會內嵌在電郵正文，唔會變附件
+    <div class="grid3">
+      <!-- 左：文件 -->
+      <div class="col">
+        <div class="colttl">📄 新聞稿文件</div>
+        <div class="drop" id="dropzone">
+          <div class="dropico">⬆️</div>
+          <div class="droptxt">拖放檔案到此<br><span>或按此選擇</span></div>
+          <div class="dropext">PDF · Word (.docx) · TXT · MD</div>
+          <input type="file" id="file" accept=".pdf,.docx,.txt,.md" multiple
+                 style="position:absolute;inset:0;opacity:0;cursor:pointer">
+        </div>
+        <div id="flist" class="filelist"></div>
+        <div id="fstat" class="filemeta"></div>
+        <div id="docprev" class="preview"></div>
       </div>
-      <div class="row" style="gap:10px;align-items:center">
-        <input type="file" id="cardfile" accept="image/jpeg,image/png,image/webp">
-        <span id="cstat2" style="color:var(--dim);font-size:12.5px"></span>
+
+      <!-- 中：文字 -->
+      <div class="col">
+        <div class="colttl">✍️ 新聞稿內容</div>
+        <textarea id="text" class="bigtext"
+          placeholder="直接貼上新聞稿／活動資料全文…&#10;&#10;例：&#10;Outback Steakhouse 夏日炭烤企劃發佈會&#10;日期：2027年1月15日&#10;時間：下午3時&#10;地點：銅鑼灣分店&#10;內容：…"></textarea>
+        <div class="counter"><span id="charcount">0</span> 字</div>
       </div>
-      <div id="cprev" style="margin-top:10px"></div>
+
+      <!-- 右：視覺 -->
+      <div class="col">
+        <div class="colttl">🖼 邀請卡視覺</div>
+        <div class="drop dropimg" id="carddrop">
+          <div class="dropico">🖼</div>
+          <div class="droptxt">拖放或貼上圖片<br><span>（Ctrl+V 也可）</span></div>
+          <div class="dropext">JPG · PNG · WEBP</div>
+          <input type="file" id="cardfile" accept="image/jpeg,image/png,image/webp"
+                 style="position:absolute;inset:0;opacity:0;cursor:pointer">
+        </div>
+        <div id="cstat2" class="filemeta"></div>
+        <div id="cprev" class="preview"></div>
+        <div class="hint">會內嵌在電郵正文，唔會變附件</div>
+      </div>
     </div>
-    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
-      <div style="font-size:12.5px;color:var(--dim);margin-bottom:9px">
-        媒體類型（可選多個；留空＝由 AI 判斷）
+
+    <!-- AI 優化 / 翻譯 -->
+    <div class="airow">
+      <div class="airowhead">
+        <span class="aibadge">AI</span>
+        <strong>改寫 / 翻譯新聞稿</strong>
+        <span class="aihint">AI 只會改文筆，唔會改任何事實（日期、地點、價錢、人名全部保留）</span>
       </div>
-      <div class="row" id="beatpick" style="gap:7px"></div>
+      <div class="aibtnrow">
+        <button class="ghost ai-btn" data-mode="enhance" type="button">✨ 優化原文</button>
+        <button class="ghost ai-btn" data-mode="en" type="button">🇬🇧 英文版（pitch 英文媒體）</button>
+        <button class="ghost ai-btn" data-mode="zh" type="button">🀄 繁體中文版</button>
+        <span id="aistat" class="aihint"></span>
+      </div>
+      <div id="aiout" class="aiout hide">
+        <div class="aiouthead">
+          <span id="aioutnote"></span>
+          <span style="flex:1"></span>
+          <button class="ghost" id="aiuse" type="button" style="font-size:12px;padding:6px 12px">↩ 套用到新聞稿</button>
+          <button class="ghost" id="aiclear" type="button" style="font-size:12px;padding:6px 12px">✕ 關閉</button>
+        </div>
+        <pre id="aitext"></pre>
+      </div>
+    </div>
+
+    <!-- 媒體類型 -->
+    <div class="beatrow">
+      <div class="colttl" style="margin-bottom:9px">🏷 媒體類型（可選多個；留空 = 由 AI 判斷）</div>
+      <div class="row" id="beatpick" style="gap:7px;flex-wrap:wrap"></div>
       <div id="catalog"></div>
     </div>
-    <div class="row" style="margin-top:14px">
-      <button id="go">開始 AI 分析 →</button>
-      <span style="color:var(--dim);font-size:12px">約需 10-25 秒</span>
+
+    <div class="stepfoot">
+      <button id="go" class="bigbtn">開始 AI 分析 →</button>
+      <span class="footnote">約需 10–25 秒 · AI 會讀取內容、抽取活動資料、配對合適記者</span>
     </div>
   </div>
 
+  <!-- ============ 系統現況 ============ -->
   <div class="card" id="cstat">
     <h2>系統現況</h2>
     <div class="stat">
@@ -208,69 +364,104 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
       每封按記者 Beat 自動調整角度 · 中英文自動切換</p>
   </div>
 
+  <!-- ============ 結果區 ============ -->
   <div id="c2" class="hide">
-    <div class="card">
-      <h2>② AI 分析結果</h2>
-      <p class="why">請核對 —— 錯資料會令所有邀請出錯。</p>
-      <table id="atab"></table>
-    </div>
-    <div class="card">
-      <h2>③ 配對媒體與觸及人數</h2>
-      <div class="stat">
-        <div><span class="n" id="r-total">—</span><span class="l">配對記者</span></div>
-        <div><span class="n" id="r-email">—</span><span class="l">可發 Email</span></div>
-        <div><span class="n" id="r-outlets">—</span><span class="l">覆蓋媒體</span></div>
-        <div><span class="n" id="r-lang">—</span><span class="l">英文 / 中文</span></div>
+
+    <!-- STEP 02 -->
+    <div class="step">
+      <div class="stephead">
+        <span class="stepnum">02</span>
+        <div>
+          <h2>核對 AI 分析結果</h2>
+          <p class="stepsub">請逐項核對 —— 錯資料會令全部邀請出錯。確認後才選媒體類型。</p>
+        </div>
       </div>
-      <div style="max-height:420px;overflow:auto">
-        <table id="mtab">
-          <thead><tr><th>分</th><th>姓名</th><th>媒體</th><th>Beat</th><th>Email</th><th>語言</th></tr></thead>
-          <tbody></tbody>
-        </table>
+
+      <div class="card inner">
+        <h3>抽取到嘅活動資料</h3>
+        <table id="atab"></table>
       </div>
-    </div>
-    <div class="card">
-      <h2>③b 渠道分佈</h2>
-      <p class="why">同一批記者可能有 email 同社交帳號。Meta 唔允許 API 主動發冷私訊，
-        所以社交渠道會列成「人手 DM 清單」，同事按連結即可開啟對方專頁。</p>
-      <div class="stat">
-        <div><span class="n" id="ch-email">—</span><span class="l">Email</span></div>
-        <div><span class="n" id="ch-ig">—</span><span class="l">Instagram</span></div>
-        <div><span class="n" id="ch-fb">—</span><span class="l">Facebook</span></div>
-        <div><span class="n" id="ch-th">—</span><span class="l">Threads</span></div>
+
+      <div class="card inner">
+        <h3>選擇要邀請嘅媒體類型</h3>
+        <p class="why">勾選要納入嘅 Beat。AI 已按內容建議，你可以加減。</p>
+        <div class="row" id="beatpick2" style="gap:7px;flex-wrap:wrap"></div>
+        <div class="stat" style="margin-top:14px">
+          <div><span class="n" id="r-total">—</span><span class="l">配對記者</span></div>
+          <div><span class="n" id="r-email">—</span><span class="l">可發 Email</span></div>
+          <div><span class="n" id="r-outlets">—</span><span class="l">覆蓋媒體</span></div>
+          <div><span class="n" id="r-lang">—</span><span class="l">英文 / 中文</span></div>
+        </div>
+        <div style="max-height:420px;overflow:auto;margin-top:12px">
+          <table id="mtab">
+            <thead><tr><th>分</th><th>姓名</th><th>媒體</th><th>Beat</th><th>Email</th><th>語言</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
-      <div id="socialwrap"></div>
-    </div>
-    <div class="card">
-      <h2>④ 預覽草稿</h2>
-      <p class="why">最高分記者會收到以下內容（其他按同一邏輯自動調整）。</p>
-      <pre id="draft"></pre>
-    </div>
-    <div class="card">
-      <h2>⑤ 確認發送</h2>
-      <p class="why">發送無法撤回。建議先用測試模式發一封給自己。</p>
-      <div class="row">
-        <label style="font-size:13px;color:var(--dim)">數量上限
-          <input type="text" id="limit" value="20" style="width:76px;display:inline-block"></label>
-        <label style="font-size:13px;color:var(--dim)">每小時
-          <input type="text" id="perhour" value="20" style="width:70px;display:inline-block"> 封</label>
-        <label style="font-size:13px;color:var(--dim)">測試收件人
-          <input type="text" id="testto" placeholder="（留空＝真發送）"
-                 style="width:230px;display:inline-block"></label>
-      </div>
-      <div class="row" style="margin-top:15px">
-        <button id="send">確認發送</button>
-        <button class="ghost" id="again" type="button">重新開始</button>
+
+      <div class="card inner">
+        <h3>郵件草稿預覽</h3>
+        <p class="why">最高分記者會收到以下內容（其他按同一邏輯自動調整）。</p>
+        <pre id="draft"></pre>
       </div>
     </div>
-    <div class="card hide" id="cresult">
-      <h2>發送結果</h2>
-      <div class="stat">
-        <div><span class="n" id="sr-sent">—</span><span class="l">成功</span></div>
-        <div><span class="n" id="sr-fail">—</span><span class="l">失敗</span></div>
+
+    <!-- STEP 03 -->
+    <div class="step">
+      <div class="stephead">
+        <span class="stepnum">03</span>
+        <div>
+          <h2>一對一發送（pr@firebean.net）</h2>
+          <p class="stepsub">逐封發送，無 BCC／CC —— 每個記者只見到自己地址，唔會洩漏整份名單。</p>
+        </div>
       </div>
-      <pre id="sr-log"></pre>
+      <div class="card inner">
+        <div class="row">
+          <label style="font-size:13px;color:var(--dim)">數量上限
+            <input type="text" id="limit" value="20" style="width:76px;display:inline-block"></label>
+          <label style="font-size:13px;color:var(--dim)">每小時
+            <input type="text" id="perhour" value="20" style="width:70px;display:inline-block"> 封</label>
+          <label style="font-size:13px;color:var(--dim)">測試收件人
+            <input type="text" id="testto" placeholder="（留空＝真發送）"
+                   style="width:230px;display:inline-block"></label>
+        </div>
+        <div class="row" style="margin-top:15px">
+          <button id="send" class="bigbtn">確認發送</button>
+          <button class="ghost" id="again" type="button">重新開始</button>
+        </div>
+        <div class="card hide" id="cresult" style="margin-top:14px">
+          <h3>發送結果</h3>
+          <div class="stat">
+            <div><span class="n" id="sr-sent">—</span><span class="l">成功</span></div>
+            <div><span class="n" id="sr-fail">—</span><span class="l">失敗</span></div>
+          </div>
+          <pre id="sr-log"></pre>
+        </div>
+      </div>
     </div>
+
+    <!-- STEP 04 -->
+    <div class="step">
+      <div class="stephead">
+        <span class="stepnum">04</span>
+        <div>
+          <h2>社交媒體人手 DM</h2>
+          <p class="stepsub">Meta 唔准 API 冷發私訊。逐個撳掣 → 訊息自動複製到剪貼簿 → 貼上即發。
+            無論對方有冇收過 email，都可以再 DM 一次。</p>
+        </div>
+      </div>
+      <div class="card inner">
+        <div class="stat">
+          <div><span class="n" id="ch-email">—</span><span class="l">Email</span></div>
+          <div><span class="n" id="ch-ig">—</span><span class="l">Instagram</span></div>
+          <div><span class="n" id="ch-fb">—</span><span class="l">Facebook</span></div>
+          <div><span class="n" id="ch-th">—</span><span class="l">Threads</span></div>
+        </div>
+        <div id="socialwrap"></div>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -306,22 +497,31 @@ function unlocked(){
 var ALL_BEATS = ['飲食','生活消費','時尚美容','親子家庭','旅遊','財經商業','科技數碼',
                  '娛樂名人','體育運動','新聞時事','教育','設計藝術','品牌品味','健康醫療','KOL／個人'];
 function buildBeats(){
-  var box = document.getElementById('beatpick'); if(!box) return;
-  box.innerHTML = ALL_BEATS.map(function(b){
-    return '<button type="button" class="pill beat" data-beat="'+b+'" '
-      + 'style="cursor:pointer;border:1px solid var(--line);background:#0d0d10;'
-      + 'color:#b9b9c6;padding:5px 12px;font-size:12.5px">'+b+'</button>';
-  }).join('');
-  box.querySelectorAll('.beat').forEach(function(el){
-    el.onclick = function(){
-      this.classList.toggle('on');
-      var on = this.classList.contains('on');
-      this.style.background = on ? 'var(--red)' : '#0d0d10';
-      this.style.color = on ? '#fff' : '#b9b9c6';
-      renderCatalog();
-      this.style.borderColor = on ? 'var(--red)' : 'var(--line)';
-      this.style.fontWeight = on ? '600' : '400';
-    };
+  // Step 01 (pre-analysis) and Step 02 (post-analysis) both carry a beat picker.
+  // They share one selection: toggling a beat in either place updates both, and
+  // chosenBeats() reads the union so re-running the analysis uses what the user sees.
+  ['beatpick','beatpick2'].forEach(function(id){
+    var box = document.getElementById(id); if(!box) return;
+    box.innerHTML = ALL_BEATS.map(function(b){
+      return '<button type="button" class="pill beat" data-beat="'+b+'" data-box="'+id+'" '
+        + 'style="cursor:pointer;border:1px solid var(--line);background:#0d0d10;'
+        + 'color:#b9b9c6;padding:5px 12px;font-size:12.5px">'+b+'</button>';
+    }).join('');
+    box.querySelectorAll('.beat').forEach(function(el){
+      el.onclick = function(){
+        var beat = this.getAttribute('data-beat');
+        var on = !this.classList.contains('on');
+        // mirror to the sibling picker so the two never disagree
+        document.querySelectorAll('.beat[data-beat="'+beat+'"]').forEach(function(o){
+          o.classList.toggle('on', on);
+          o.style.background = on ? 'var(--red)' : '#0d0d10';
+          o.style.color = on ? '#fff' : '#b9b9c6';
+          o.style.borderColor = on ? 'var(--red)' : 'var(--line)';
+          o.style.fontWeight = on ? '600' : '400';
+        });
+        renderCatalog();
+      };
+    });
   });
 }
 var MEDIA_CATALOG = [["U Magazine","旅遊",12,10,1,0,0,[["Tracy Tang","","中文"],["（編輯部）","junengai@gmail.com","中文"],["（編輯部）","umagazine@hket.com","中文"],["Sieg Lau","sieglau@hket.com","中文"],["Vera Gee","veragee@hket.com","中文"],["Kathryn Cheung","kathryncheung@hket.com","中文"],["Shirley","shirleyleung@hkeg.com","中文"],["Zuki Liu","liuzuki@gmail.com","中文"]]],["Dishtravel","旅遊",1,1,0,0,0,[["Vanisa","vanisa@dishim.com","中文"]]],["Flyday.hk 低成本旅遊情報網","旅遊",2,1,0,0,0,[["（編輯部）","marketing@flyday.hk","中文"],["Herman","","中文"]]],["Flyday.hk 旅遊情報","旅遊",1,0,1,0,0,[]],["GOtrip","旅遊",3,2,0,0,0,[["Rachel Lo","rachello@nmg.com.hk","中文"],["編輯部","gotrip_salestr@nmg.com.hk","中文"]]],["GOtrip.hk","旅遊",1,0,1,0,0,[]],["HKPPL Travel","旅遊",1,1,0,0,0,[["（編輯部）","info@hkppltravel.com","中文"]]],["HolidaySmart","旅遊",3,2,0,0,0,[["（編輯部）","holiday@presslogic.com","中文"],["Christine","christine@presslogic.com","中文"]]],["HolidaySmart 假期日常","旅遊",1,0,1,0,0,[]],["Hong Kong Travel Hotels Food Tips","旅遊",1,0,1,0,0,[]],["MeetHK 玩．味 情報","旅遊",1,0,1,0,0,[]],["Open Tour","旅遊",1,1,0,0,0,[["（編輯部）","lorrainekam@opentour.com.hk","中文"]]],["OpenHolidays 放假去邊","旅遊",1,1,0,0,1,[["Lorraine Kam","lorrainekam@opentour.com.hk","中文"]]],["Tiffany Fan","旅遊",1,0,1,0,0,[]],["Tripgazine","旅遊",1,1,0,0,0,[["（編輯部）","calvinpang@tripgazine.com","中文"]]],["U Travel","旅遊",1,1,0,0,0,[["Kathy Tang","kathytang@hket.com","中文"]]],["U mag Travel","旅遊",2,1,1,0,0,[["Karen Wong","karenwong@hket.com","中文"]]],["Weekend Weekly","旅遊",7,6,0,0,0,[["（編輯部）","weekendweekly_editor@nmg.com.hk","中文"],["Joan Chan","htchan@nmg.com.hk","中文"],["Tsz Lam Choi","charlottechoi@nmg.com.hk","中文"],["Owen Pang","owenpang@nmg.com.hk","中文"],["Keith Chow","keithchow@nmg.com.hk","中文"],["Venus Yiu","venusyiu@nmg.com.hk","中文"]]],["Yahoo Freelance Travel","旅遊",1,0,0,0,0,[["Yan","","中文"]]],["xxtkaka","旅遊",1,0,1,0,0,[]],["又飛啦! flyagain.la","旅遊",2,1,0,0,0,[["（編輯部）","flyagainla@gmail.com","中文"],["Frankie","","中文"]]],["好食玩飛","旅遊",1,1,0,0,0,[["Kris Wan","kriswan@hk01.com","中文"]]],["放假去邊 Open Holidays","旅遊",1,0,1,0,0,[]],["文匯報","旅遊",3,2,1,0,0,[["綺雯","","中文"],["（編輯部）","feature@wenweipo.com","中文"],["（編輯部）","netnews@tkww.com.hk","中文"]]],["新假期","旅遊",2,1,0,0,0,[["（編輯部）","weekendweekly_editor@nmg.com.hk","中文"],["KIKI，NOVEM，JUMBO","","中文"]]],["東方 - travel","旅遊",1,1,0,0,0,[["Chiu Chun Cheung","chiun.cheung@gmail.com","中文"]]],["港。實測","旅遊",1,0,1,0,0,[]],["窮遊 HK Foodies","旅遊",1,0,1,0,0,[]],["香港人.遊香港 hkppltravel","旅遊",1,0,1,0,0,[]],["香港人遊香港","旅遊",1,1,0,0,0,[["（編輯部）","info@hkppltravel.com","中文"]]],["Cosmopolitan Hong Kong","時尚美容",8,6,1,0,0,[["Eely Li","eely.li@scmp.com","中文"],["Venus Law","venus.law@scmp.com","中文"],["Ally Cheng","ally.cheng@scmp.com","中文"],["Sheila Hung","sheila.hung@scmp.com","中文"],["Peggy Choi","peggy.choi@scmp.com","中文"],["Cynthia Liu","cynthia.liu@scmp.com","中文"]]],["Vogue Hong Kong","時尚美容",7,6,1,1,1,[["（編輯部）","alyanna.payos@voguehk.com","英文"],["（編輯部）","info@voguehk.com","英文"],["（編輯部）","rachel.choy@voguehk.com","英文"],["（編輯部）","susan.jung@voguehk.com","英文"],["Ceci Wong","ceci.wong@voguehk.com","英文"],["（編輯部）","dominic.cheung@voguehk.com","英文"]]],["elle.com.hk","時尚美容",2,1,0,0,0,[["Momo Liu","","中文"],["（編輯部）","elle.webmaster@scmp.com","中文"]]],["01女生 Being Ms","時尚美容",1,0,1,0,0,[]],["CosmoGIRL! online","時尚美容",2,1,0,0,0,[["（編輯部）","editorial@cosmogirl.com.hk","中文"],["Karen Cheng","","中文"]]],["ELLE Hong Kong","時尚美容",4,2,1,0,0,[["Tommy Wan","tommy.wan@scmp.com","中文"],["Cyrus Hung","cyrus.hung@scmp.com","中文"]]],["ELLE MEN Hong Kong","時尚美容",4,3,1,0,0,[["Kayley Wu","kayley.wu@scmp.com","中文"],["Kasa Leung","kasa.leung@scmp.com","中文"],["Ken Law","ken.law@scmp.com","中文"]]],["Esquire Hong Kong","時尚美容",7,5,1,0,0,[["Katie Ho","esquire.editorial@scmp.com","中文"],["Karen Tsang","karen.tsang@scmp.com","中文"],["Park Chan","park.chan@scmp.com","中文"],["Katie Ho","katie.ho@scmp.com","中文"],["Paddy","paddy.chan@scmp.com","中文"]]],["GQ Hong Kong","時尚美容",2,1,1,1,1,[["（編輯部）","info@gqhongkong.com","中文"]]],["GirlStyle 女生日常","時尚美容",4,3,1,0,0,[["Christine Lai","christine@presslogic.com","中文"],["Cherie Hung","cherie.hung@presslogic.com","中文"],["Flora Wong","flora.wong@presslogic.com","中文"]]],["HYPEBEAST Hong Kong","時尚美容",1,0,1,0,0,[]],["Harper's BAZAAR Hong Kong","時尚美容",3,1,1,0,0,[["Tracy Chan","editorial@harpersbazaar.com.hk","中文"]]],["Hypebeast","時尚美容",13,12,1,0,1,[["（編輯部）","advertise@hypebeast.com","英文"],["（編輯部）","copyright@hypebeast.com","英文"],["（編輯部）","editorial@hypebeast.com","英文"],["（編輯部）","info@hypebeast.com","英文"],["（編輯部）","investors@hypebeast.com","英文"],["（編輯部）","media@hypebeast.com","英文"],["（編輯部）","privacy@hypebeast.com","英文"],["（編輯部）","subscription@hypebeast.com","英文"]]],["Hypebeast.com","時尚美容",1,1,0,0,0,[["Stella Lo","stella.lo@101medialab.com","英文"]]],["IMAG","時尚美容",3,3,0,0,0,[["（編輯部）","info@imag.hk","中文"],["（編輯部）","dennis@imag.hk","中文"],["（編輯部）","harry@imag.hk","中文"]]],["Jessica Hong Kong","時尚美容",3,2,1,0,0,[["Christine","christine.wong.uw@gmail.com","中文"],["Joyce Wong","omwong718@yahoo.com.hk","中文"]]],["Madame Figaro Hong Kong","時尚美容",5,3,1,0,1,[["（編輯部）","editorial@madamefigaro.hk","英文"],["（編輯部）","madamefigaro-international@lefigaro.fr","英文"],["（編輯部）","sales@madamefigaro.hk","英文"]]],["Marie Claire HK","時尚美容",1,0,1,0,0,[]],["Marie Claire Hong Kong","時尚美容",1,0,0,0,0,[["Marcel","","中文"]]],["MetroPop","時尚美容",2,2,0,0,0,[["Yuen Bing Wong","potato_wong@yahoo.com","中文"],["Onyx Tsang","onyx.tsang@metrocom.hk","中文"]]],["New Monday","時尚美容",5,3,0,0,0,[["Ken Yeung","kenyeung@nmg.com.hk","中文"],["David Tam","davidtam@nmg.com.hk","中文"],["祺","","中文"],["Mandy Man","mandyman@nmg.com.hk","中文"]]],["PopDaily 波波黛莉香港","時尚美容",1,0,1,0,0,[]],["PressLogic（全品牌）","時尚美容",1,1,1,0,0,[["Christine Lai","christine@presslogic.com","中文"]]],["Queenqueen1226 (LWong)","時尚美容",1,0,1,0,0,[]],["She.com","時尚美容",8,6,1,0,0,[["（編輯部）","sue.wai@team.she.com","中文"],["Stephanie Lee","stephanie.lee@team.she.com","中文"],["Megan Tse","megan.tse@team.she.com","中文"],["Cilia","","中文"],["Sue Wai","sue.wai@team.she.com","中文"],["（編輯部）","jill.heung@team.she.com","中文"],["（編輯部）","carmen.lee@team.she.com","中文"]]],["SheMom","時尚美容",2,1,1,0,0,[["Debby Fan","debby.fan@team.she.com","中文"]]],["Tatler Asia","時尚美容",3,1,1,0,0,[["Celia Lee","","英文"],["Amrita Katara","","英文"],["（編輯部）","editor-hk@tatlerasia.com","英文"]]],["Tatler Hong Kong","時尚美容",4,1,1,0,0,[["（編輯部）","editor-hk@tatlerasia.com","中文"],["Sean Fizpatrick","","中文"]]],["Tiff Wong 香港化妝師","時尚美容",1,0,1,0,0,[]],["TopBeauty","時尚美容",1,0,1,0,0,[]],["ZTYLEZ","時尚美容",1,0,1,0,0,[]],["Zip Magazine","時尚美容",5,4,1,0,1,[["（編輯部）","wendyso@zipmagazine.com","中文"],["Ada Lee","ada@zipmagazine.com","中文"],["Wendy So","wendyso@zipmagazine.com","中文"],["Katy","katy@zipmagazine.com","中文"]]],["Madness Magazine","時尚美容",1,0,0,0,0,[["Hasheeme Wong","","中文"]]],["P.E.Style","時尚美容",3,3,0,0,0,[["Mago Leung","mago@playeateasy.com","中文"],["Hody Chan","hody@playeateasy.com","中文"],["Karen Kwok","karen@playeateasy.com","中文"]]],["POPBEE","時尚美容",2,1,1,0,0,[["（編輯部）","audrey.tsang@101medialab.com","中文"]]],["Precious Magazine","時尚美容",1,0,0,0,0,[["Elizabeth Leung","","中文"]]],["Sisters BeautyPro","時尚美容",1,1,0,0,0,[["Bella Lau","bellalau@iesg.com.hk","中文"]]],["中國眼鏡科技雜誌","時尚美容",1,1,0,0,0,[["Victoria Feng","14177867@qq.com","中文"]]],["AM730","生活消費",18,16,1,1,1,[["（編輯部）","cmchan@am730.com.hk","中文"],["（編輯部）","jeffszeto@am730.com.hk","中文"],["（編輯部）","news@am730.com.hk","中文"],["（編輯部）","ammenlau@am730.com.hk","中文"],["Mo Wa Wong","mwwong@am730.com.hk","中文"],["（編輯部）","ceilinglee@am730.com.hk","中文"],["（編輯部）","news@am730.com.hk","中文"],["（編輯部）","veragee@am730.com.hk","中文"]]],["HK01","生活消費",31,25,1,0,0,[["（編輯部）","tiffanyleung@hk01.com","中文"],["Heinz Lam","","中文"],["（編輯部）","editorial@hk01.com","中文"],["（編輯部）","news@hk01.com","中文"],["（編輯部）","feedback@hk01.com","中文"],["（編輯部）","food@hk01.com","中文"],["Mandy Chow","mandychow@hk01.com","中文"],["Christy Yu","christyyu@hk01.com","中文"]]],["Hong Kong Economic Times > Lifestyle","生活消費",1,1,0,0,0,[["Joshua Wong","joshuawong@hket.com","中文"]]],["TVB 無綫電視","生活消費",7,6,0,0,0,[["（編輯部）","sy.choy@tvb.com.hk","中文"],["（編輯部）","kitching.leung@tvb.com.hk","中文"],["（編輯部）","pdsd.enews@tvb.com.hk","中文"],["（編輯部）","enewsanchor@tvb.com.hk","中文"],["（編輯部）","tvbweekly@tvb.com.hk","中文"],["（編輯部）","waiyee.cheung@tvb.com.hk","中文"]]],["Time Out Hong Kong","生活消費",59,56,1,0,1,[["Phoebe Cheng","","英文"],["（編輯部）","adlane.djied@timeout.com","英文"],["（編輯部）","advertising.tohk@timeout.com","英文"],["（編輯部）","advertising.tosg@timeout.com","英文"],["（編輯部）","advertising.us@timeout.com","英文"],["（編輯部）","advertising@au.timeout.com","英文"],["（編輯部）","bonjour-montreal@timeout.com","英文"],["（編輯部）","comercial.cat@timeout.com","英文"]]],["信報財經新聞","生活消費",4,3,0,0,0,[["（編輯部）","sylvialam@hkej.com","中文"],["（編輯部）","jazkong@hkej.com","中文"],["（編輯部）","culture@hkej.com","中文"]]],["頭條日報","生活消費",4,3,1,0,0,[["（編輯部）","karen.ying@hkheadline.com","中文"],["（編輯部）","sy.wong@hkheadline.com","中文"],["（編輯部）","entertainment@hkheadline.com","中文"]]],["A Day Magazine","生活消費",3,2,1,0,1,[["（編輯部）","quiny@adaymag.com","中文"],["（編輯部）","quiny@adaymag.com","中文"]]],["Around DB","生活消費",2,1,0,0,0,[["（編輯部）","info@arounddb.hk","英文"]]],["Baby News","生活消費",2,2,0,0,0,[["Maggie Ng","maggieng@popart.hk","中文"],["Mabel Lo","baby@popart.hk","中文"]]],["Business Times HK","生活消費",2,2,0,0,0,[["（編輯部）","maxine.leung@businesstimes.com.hk","中文"],["（編輯部）","info@businesstimes.com.hk","中文"]]],["Classes","生活消費",1,1,0,0,0,[["（編輯部）","pr@classes.com.hk","中文"]]],["Daily Special 是日精選","生活消費",1,0,1,0,0,[]],["DayOffTodayClub 放假出街玩","生活消費",2,1,1,0,0,[["（編輯部）","joanchanfb@gmail.com","中文"]]],["Dimzi","生活消費",1,1,0,0,0,[["（編輯部）","coco.chan@dimzi.co","中文"]]],["EDGE","生活消費",1,1,0,0,0,[["（編輯部）","alina@edgei.net","中文"]]],["ESDlife","生活消費",3,3,0,0,0,[["（編輯部）","fannyngan@esdlife.com","中文"],["（編輯部）","clarasiu@esdlife.com","中文"],["（編輯部）","fionau@esdlife.com","中文"]]],["Economic Digest","生活消費",1,1,0,0,0,[["（編輯部）","edigest@nmg.com.hk","中文"]]],["Expat Living Hong Kong","生活消費",9,9,0,0,0,[["（編輯部）","advertising@expatliving.hk","英文"],["（編輯部）","calendar@expatliving.hk","英文"],["（編輯部）","editor@expatliving.hk","英文"],["（編輯部）","info@expatliving.hk","英文"],["（編輯部）","info@expatliving.sg","英文"],["（編輯部）","production@expatliving.sg","英文"],["（編輯部）","sales@expatliving.sg","英文"],["（編輯部）","subscribe@expatliving.hk","英文"]]],["Expat Parent","生活消費",1,1,0,0,0,[["（編輯部）","editorial@hongkongliving.com","中文"]]],["Fortune","生活消費",1,0,1,0,0,[]],["Gafencu","生活消費",1,1,0,0,0,[["San Wong","sanwong@itotalmedia.com","中文"]]],["Get Jetso 著數優惠網","生活消費",1,1,0,0,0,[["（編輯部）","info@getjetso.hk","中文"]]],["GroupBuya","生活消費",1,1,0,0,0,[["（編輯部）","admin@groupbuya.com","中文"]]],["HD-DC","生活消費",1,1,0,0,0,[["（編輯部）","admin@hd-dc.com","中文"]]],["HYPEBEAST","生活消費",1,1,0,0,0,[["（編輯部）","arby.li@hypebeast.com","英文"]]],["Hk_highlighter","生活消費",1,0,1,0,0,[]],["Home Journal","生活消費",1,1,0,0,0,[["Hiu Wai Chan","jennifer.chan@homejournal.com","中文"]]],["Home2","生活消費",1,1,0,0,0,[["（編輯部）","admin@home2.com.hk","中文"]]],["Honeycombers Hong Kong","生活消費",4,4,0,0,0,[["（編輯部）","hongkong@thehoneycombers.com","英文"],["（編輯部）","joinus@thehoneycombers.com","英文"],["（編輯部）","anshu.rijhwani@thehoneycombers.com","英文"],["Elaine Wong","elaine.wong@thehoneycombers.com","中文"]]],["Hong Kong Living","生活消費",1,1,0,0,0,[["編輯部","talk@hongkongliving.com","英文"]]],["JEZZ","生活消費",1,1,0,0,0,[["（編輯部）","weekendweeklyjetso_salesfb@nmg.com.hk","中文"]]],["Jetso","生活消費",1,1,1,1,1,[["（編輯部）","contact@jetsotoday.com","中文"]]],["Jetso Club","生活消費",1,1,0,0,0,[["（編輯部）","contact@jetsoclub.com","中文"]]],["Jetso Station","生活消費",1,1,1,0,1,[["（編輯部）","info@jetsostation.com","中文"]]],["JetsoBear 著數熊","生活消費",1,1,0,0,0,[["（編輯部）","hello@jetsobear.com","中文"]]],["LifeStyle Journal 優雅生活","生活消費",1,1,0,0,0,[["Ben Wong","benwong@hkej.com","中文"]]],["Lifestyleasia.com","生活消費",1,1,0,0,0,[["Evelyn","evelyn@lifestyleasia.com","中文"]]],["Like Magazine","生活消費",2,2,1,1,1,[["（編輯部）","editors@likemagazine.com.hk","中文"],["Lilian Ku","lilianku@recruit.com.hk","中文"]]],["MRRM","生活消費",6,4,1,0,1,[["（編輯部）","tommy@mrrm.com.hk","中文"],["（編輯部）","tommy@mrrm.com.hk","中文"],["Yu Sing Kong","sing@mrrm.com.hk","中文"],["Stephen","stephen@mrrm.com.hk","中文"],["Terry Chung","","中文"]]],["Meeeep","生活消費",1,1,0,0,0,[["Alfred","info@meeeep.com","中文"]]],["MeetHK.com 旅遊情報網","生活消費",1,1,0,0,0,[["（編輯部）","admin@meethk.com","中文"]]],["MenClub","生活消費",3,2,0,0,0,[["（編輯部）","alan@menclub.hk","中文"],["Kay Pang","kay@edgei.net","中文"]]],["MeowMo Magazine","生活消費",1,1,0,0,0,[["（編輯部）","contact@meowmo-magazine.com","中文"]]],["Metro Info","生活消費",3,2,0,0,0,[["（編輯部）","prenquiry@mbc.com.hk","中文"],["（編輯部）","cs@mbc.com.hk","中文"]]],["Metro Plus","生活消費",3,2,0,0,0,[["（編輯部）","prenquiry@mbc.com.hk","中文"],["（編輯部）","cs@mbc.com.hk","中文"]]],["Mill Milk","生活消費",3,3,1,1,1,[["（編輯部）","hello@mill-milk.com","中文"],["Chucky Chan","chucky.chan@mill-milk.com","中文"],["Sa Lai","sa.lai@mill-milk.com","中文"]]],["More / SundayMore（新傳媒）","生活消費",1,0,1,0,0,[]],["More Jetso","生活消費",2,1,1,1,1,[["（編輯部）","info@morejetso.com","中文"]]],["OURS 媽媽寶寶","生活消費",1,1,0,0,0,[["Kei Kei Liu","kikeiliu@eugenegroup.com.hk","中文"]]],["OpenRice 開飯喇","生活消費",4,2,1,0,0,[["（編輯部）","copyright@openrice.com","中文"],["（編輯部）","marketing@openrice.com","中文"],["市場部","","中文"]]],["Outstreet","生活消費",1,1,0,0,0,[["（編輯部）","info@outstreet.com.hk","中文"]]],["PLAYGUIDE Hong Kong","生活消費",1,0,1,0,0,[]],["PND Media Lifestyle 網上雜誌","生活消費",1,0,1,0,0,[]],["POPsale 著數優惠","生活消費",1,0,1,0,0,[]],["Phoenix Hong Kong Channel","生活消費",2,1,0,0,0,[["（編輯部）","phximpact@phoenixtv.com","中文"]]],["PostMag","生活消費",2,0,1,0,0,[]],["Pregnancy 孕媽媽","生活消費",1,1,0,0,0,[["Vivian Tjiu","viviantjiu@eugenegroup.com.hk","中文"]]],["Qooza","生活消費",2,1,0,0,0,[["（編輯部）","matthewma@qooza.hk","中文"]]],["Recruit","生活消費",1,1,0,0,0,[["（編輯部）","lilianku@recruit.com.hk","中文"]]],["Sassy Hong Kong","生活消費",4,3,1,0,0,[["Lexi Davey","lexi@sassymediagroup.com","英文"],["Shaneli Dadlani","shaneli@sassymediagroup.com","英文"],["編輯部","sassy@sassyhongkong.com","英文"]]],["Silent Majority","生活消費",2,1,1,0,1,[["（編輯部）","info@silentmajority.hk","中文"]]],["SundayMore","生活消費",1,1,0,0,0,[["（編輯部）","cyanchan@nmg.com.hk","中文"]]],["Sunny Kiss","生活消費",1,1,0,0,0,[["Fiona Fong","fionafong@nmg.com.hk","中文"]]],["SuperParents","生活消費",1,1,0,0,0,[["Katrina Lee","katrinalee@eugenegroup.com.hk","中文"]]],["TOPick","生活消費",3,3,0,0,0,[["（編輯部）","hihimelodyhui@gmail.com","中文"],["Melody Cheung","melodycheung@hket.com","中文"],["Ka Cheung Chan","kcchan@hket.com","中文"]]],["The Beat Asia","生活消費",1,1,1,0,1,[["（編輯部）","info@thebeat.asia","英文"]]],["Today's Living","生活消費",1,1,0,0,0,[["Kenneth Li","kenli@todaysliving.com","中文"]]],["Top Gear Hong Kong","生活消費",2,1,0,0,0,[["（編輯部）","business@omghk.com","中文"]]],["U Food","生活消費",2,1,1,0,0,[["編輯部","info@ulifestyle.com.hk","中文"]]],["U Lifestyle","生活消費",8,7,0,0,0,[["（編輯部）","info@ulifestyle.com.hk","中文"],["（編輯部）","info.hk@ulifestyle.com.hk","中文"],["（編輯部）","info.food@ulifestyle.com.hk","中文"],["（編輯部）","press.hk@ulifestyle.com.hk","中文"],["Wan Hei Tam","iscahtam@hket.com","中文"],["Mavis Mok","mavismok@hket.com","中文"],["Ruby Leung","rubyleung@hket.com","中文"]]],["Vie Simple","生活消費",1,1,0,0,0,[["（編輯部）","info@viesimple.hk","中文"]]],["WeTogether","生活消費",1,1,0,0,0,[["（編輯部）","suki.lam@wetogether.hk","中文"]]],["Yahoo Hong Kong","生活消費",1,1,0,0,0,[["（編輯部）","kayee.tong@verizonmedia.com","中文"]]],["Young Post","生活消費",6,4,1,0,0,[["（編輯部）","support@scmp.com","英文"],["（編輯部）","yp@scmp.com","英文"],["Melanie Leung","melanie.leung@scmp.com","中文"],["啊希","yathei.wong@scmp.com","中文"],["TBC","","中文"]]],["bmedia","生活消費",1,1,0,0,0,[["（編輯部）","leo@bmedia.hk","中文"]]],["cosmart","生活消費",1,0,1,0,0,[]],["ezone.hk","生活消費",3,1,1,0,0,[["（編輯部）","ezone1@hket.com","中文"],["禮","","中文"]]],["iHome HK","生活消費",1,1,0,0,0,[["Diane Tsang","diane.tsang@ihomehk.com","中文"]]],["iPlayHK 愛玩小生","生活消費",1,0,1,0,0,[]],["ulifestyle.com","生活消費",3,2,0,0,0,[["（編輯部）","info.hk@ulifestyle.com.hk","中文"],["（編輯部）","info@ulifestyle.com.hk","中文"],["Natalie Ho","","中文"]]],["個人／自由工作者","生活消費",81,81,0,0,0,[["（編輯部）","nicwong.jet@gmail.com","中文"],["（編輯部）","gumbisiu1211@gmail.com","中文"],["（編輯部）","ivychik2912@gmail.com","中文"],["（編輯部）","amychan823@gmail.com","中文"],["（編輯部）","adadacy@gmail.com","中文"],["（編輯部）","wwpyemen@gmail.com","中文"],["（編輯部）","moli.scm@gmail.com","中文"],["（編輯部）","ww.jovi@ymail.com","中文"]]],["健康Easy","生活消費",1,0,1,0,0,[]],["就係媒體 Being Media","生活消費",1,1,0,0,0,[["編輯部","info@beingmedia.hk","中文"]]],["新假期 Weekend Weekly","生活消費",2,1,1,0,0,[["編輯部","weekendweekly_editor@nmg.com.hk","中文"]]],["新假期JetSo（已重塑為 JEZZ）","生活消費",1,0,1,0,0,[]],["是日精選 Daily Special","生活消費",1,1,0,0,0,[["（編輯部）","cynthia.wong@hkdailyspecial.com","中文"]]],["毛孩子：我們的故事","生活消費",1,0,1,0,0,[]],["港生活 U Lifestyle","生活消費",2,2,0,0,0,[["編輯部","press.hk@ulifestyle.com.hk","中文"],["編輯部","info@ulifestyle.com.hk","中文"]]],["現代傳播 Modern Media","生活消費",1,1,0,0,0,[["（編輯部）","joffe_cheung@modernmedia.com.hk","中文"]]],["經濟一週 Economic Digest","生活消費",1,1,0,0,0,[["編輯部","edigest@nmg.com.hk","中文"]]],["#legend","生活消費",2,2,1,0,1,[["Ha Rin Choi","harin@hashtaglegend.com","中文"],["Stephenie Gee","stephenie@hashtaglegend.com","中文"]]],["Boom Magazine","生活消費",1,1,0,0,0,[["Jules O'Brien","jules.obrien@boom-asia.com","中文"]]],["Career Change (Hong Kong)","生活消費",1,0,0,0,0,[["Clara Siu","","中文"]]],["Hong Kong LEI","生活消費",1,1,0,0,0,[["Tomoko Hara","bytomoko@gmail.com","中文"]]],["PND","生活消費",1,1,0,0,0,[["（編輯部）","info@hkplayndine.com","中文"]]],["Paradise Garden","生活消費",1,1,0,0,0,[["Staice Liu","staice_liu@yahoo.com.hk","中文"]]],["RM 香港天晴媒體","生活消費",1,0,0,0,0,[["Ava Chan","","中文"]]],["Rebate HK","生活消費",1,1,0,0,0,[["（編輯部）","support@rebatehk.com","中文"]]],["SAUCE Media","生活消費",1,1,1,0,1,[["（編輯部）","sales@saucemedia.net","中文"]]],["Softnewhk","生活消費",1,1,0,0,0,[["Alfred (founder)","info@meeeep.com","中文"]]],["Timable","生活消費",2,2,1,0,1,[["（編輯部）","pr@timable.com","中文"],["Athena Li","al@timable.com","中文"]]],["Together magazine","生活消費",1,1,0,0,0,[["（編輯部）","suki.lam@wetogether.hk","中文"]]],["Whereabouts Unknown > Whereabouts Unknown (Hong Kong)","生活消費",1,0,0,0,0,[["Kary Leung","","中文"]]],["Zcoop Magazine","生活消費",1,1,0,0,0,[["Louis Chan","ckslouis@gmail.com","中文"]]],["puff.hk","生活消費",2,1,0,0,0,[["（編輯部）","puffshop.hk@gmail.com","中文"],["Winnie","","中文"]]],["01影像","設計藝術",1,0,1,0,0,[]],["Art-Tech Talks","設計藝術",1,0,1,0,0,[]],["ArtAsiaPacific","設計藝術",8,8,0,0,0,[["（編輯部）","info@aapmag.com","英文"],["（編輯部）","letters@aapmag.com","英文"],["（編輯部）","subscribe@aapmag.com","英文"],["（編輯部）","charles@aapmag.com","英文"],["（編輯部）","edie@aapmag.com","英文"],["（編輯部）","kuka@rmamedia.com","英文"],["（編輯部）","linda@aapmag.com","英文"],["（編輯部）","sinsegi-2@sinsegimedia.info","英文"]]],["City Magazine","設計藝術",3,2,0,0,0,[["（編輯部）","city_cir@modernmedia.com.hk","中文"],["（編輯部）","citymagazine@modernmedia.com.hk","中文"]]],["CoBo Social","設計藝術",1,1,0,0,0,[["（編輯部）","editor@cobosocial.com","英文"]]],["Horzion Magazine","設計藝術",1,1,0,0,0,[["Leona Liu","leona.liu@perspectiveglobal.com","中文"]]],["RTHK Radio 4","設計藝術",5,4,0,0,0,[["（編輯部）","radio4@rthk.gov.hk","中文"],["（編輯部）","ccu@rthk.gov.hk","中文"],["（編輯部）","enews@rthk.gov.hk","中文"],["（編輯部）","mediaenquiry@rthk.gov.hk","中文"]]],["Stephen Tam","設計藝術",1,0,1,0,0,[]],["《就係香港 Being Hong Kong》","設計藝術",1,1,0,0,0,[["（編輯部）","info@beingmedia.hk","中文"]]],["小文青 Wanderer Hong Kong","設計藝術",2,1,1,0,0,[["（編輯部）","wandererhongkong@gmail.com","中文"]]],["藝文格物","設計藝術",1,0,1,0,0,[]],["開眼","設計藝術",1,0,1,0,0,[]],["01教煮（香港01）","飲食",2,1,1,0,0,[["編輯部","travel@hk01.com","中文"]]],["Cyan","飲食",1,1,0,0,0,[["（編輯部）","cyanchan@nmg.com.hk","中文"]]],["Food Sherlock HK 私家飯偵探","飲食",1,0,1,0,0,[]],["Foodie","飲食",1,0,1,0,0,[]],["HK Hazel","飲食",1,0,1,0,0,[]],["Jaz","飲食",1,1,0,0,0,[["（編輯部）","jazkong@hkej.com","中文"]]],["Jetso食玩買關注組","飲食",1,1,0,0,0,[["（編輯部）","info@cook1cook.com","中文"]]],["Jonathan & Natalie 胃脂","飲食",1,0,1,0,0,[]],["KEYFORFOOD 飲食玩樂旅遊分享","飲食",1,0,1,0,0,[]],["Khaki","飲食",1,1,0,0,0,[["（編輯部）","khakikei@talkfood.com.hk","中文"]]],["Nonsense 餐廳＋蛋糕店","飲食",1,0,1,0,0,[]],["OL美食之旅","飲食",1,0,1,0,0,[]],["Poorjjfoodie HK Foodie","飲食",1,0,1,0,0,[]],["Sliver","飲食",1,1,0,0,0,[["（編輯部）","silvertang@toofullforfood.com","中文"]]],["Suki Huen","飲食",1,0,1,0,0,[]],["Tatler Dining Hong Kong","飲食",3,1,1,0,0,[["編輯部","editor-hk@tatlerasia.com","中文"]]],["Whisky Magazine HK & Macau","飲食",1,1,0,0,0,[["Branco","branco@whiskymaghk.com","中文"]]],["Yi Ching","飲食",1,1,0,0,0,[["（編輯部）","yichingwong@hket.com","中文"]]],["好食玩飛（香港01）","飲食",2,1,1,0,0,[["編輯部","editorial@hk01.com","中文"]]],["平民吃貨 香港美食","飲食",1,0,1,0,0,[]],["晴報 SkyPost","飲食",11,11,0,0,0,[["（編輯部）","susan.jung@voguehk.com","中文"],["（編輯部）","skypost@hket.com","中文"],["（編輯部）","skypostnews@hket.com","中文"],["Simon Yu","whyu@hket.com","中文"],["Rigin Lam","lmlam@hket.com","中文"],["Yens Wong","pywong@hket.com","中文"],["May Lee","maylee@hket.com","中文"],["Celia Wu","celiawu@hket.com","中文"]]],["為食史努比","飲食",1,0,1,0,0,[]],["為食豬食盡各地美食","飲食",1,0,1,0,0,[]],["煲呔胖你遊 ChubbyBowtie","飲食",1,0,1,0,0,[]],["香港美食X旅遊 站站食","飲食",1,0,1,0,0,[]],["點玩點食 DimPlayEat","飲食",1,0,1,0,0,[]],["Lemon Media","飲食",1,1,1,0,0,[["編輯部","info@lemonmedia.com.hk","中文"]]],["Play Eat Easy","飲食",3,3,0,1,1,[["（編輯部）","advertising@playeateasy.com","中文"],["Boey Lau","boey@playeateasy.com","中文"],["Sum Lam","sum@playeateasy.com","中文"]]],["TalkFood","飲食",3,2,1,0,1,[["（編輯部）","info@talkfood.com.hk","中文"],["Kelly Tsui","","中文"],["Yvonne Lam","yvonnelam@talkfood.com.hk","中文"]]],["mycookey","飲食",1,1,0,0,0,[["（編輯部）","mycookey@cctechhk.com","中文"]]],["HK01 > Parenting","親子家庭",1,1,0,0,0,[["Shuk Kwan Wong","jesswong@hk01.com","中文"]]],["01親子","親子家庭",1,0,1,0,0,[]],["Baby Kingdom","親子家庭",5,5,0,0,0,[["Nicole Mok","nicolemak@baby-kingdom.com","中文"],["Carrie Ip","carrieip@baby-kingdom.com","中文"],["Gugo Chan","gugochan@baby-kingdom.com","中文"],["Fun Lee","fun@baby-kingdom.com","中文"],["Joys Siu","joys@baby-kingdom.com","中文"]]],["Baby-Mo","親子家庭",1,1,0,0,0,[["Suki Yuen","suki.yuen@kodomo-comm.com","中文"]]],["BabyKingdom 親子王國","親子家庭",1,0,1,0,0,[]],["Bigfamilyz","親子家庭",2,2,0,0,0,[["（編輯部）","moonwong@bigfamilyz.com","中文"],["Mui Wong","moonwong@bigfamilyz.com","中文"]]],["Champimom","親子家庭",4,4,1,0,1,[["（編輯部）","katy@champimom.com","中文"],["Grace Lau","grace@champimom.com","中文"],["Tiffany Yeung","tiffany@champimom.com","中文"],["Cecilia Wang","cecilia@champimom.com","中文"]]],["Classmate","親子家庭",1,1,0,0,0,[["（編輯部）","elaine@classmate.hk","中文"]]],["Happy PaMa 教得樂","親子家庭",1,1,0,0,0,[["Nga Sze Sham","nssham@mingpao.com","中文"]]],["Kidmust.com","親子家庭",1,1,0,0,0,[["（編輯部）","hello@kidsmust.com","中文"]]],["Little Steps Asia","親子家庭",2,2,0,0,0,[["（編輯部）","editor@littlestepsasia.com","英文"],["Rachel Duffell","rachelduffell@outlook.com","英文"]]],["MaMaStation","親子家庭",3,2,0,0,0,[["（編輯部）","cs@gc.hk","中文"],["Jimmy Tang","jimmy.tang@mamastation.com","中文"],["Phyllis Loo","","中文"]]],["MamiBuy","親子家庭",2,2,0,0,0,[["Winny Lee","winnylee@mamibuy.com.hk","中文"],["（編輯部）","marketing@mamibuy.com.hk","中文"]]],["MamiDaily 親子日常","親子家庭",4,2,1,0,1,[["（編輯部）","info@mamidaily.com","中文"],["（編輯部）","irisa.ma@mamidaily.com","中文"],["編輯部","","中文"]]],["OURS Mama & Baby","親子家庭",2,1,0,0,0,[["（編輯部）","info@newsbook.net","中文"]]],["Oh!爸媽","親子家庭",2,0,1,0,0,[["Kennes Tong","","中文"]]],["Oh!爸媽 Ohpama","親子家庭",1,1,0,0,0,[["（編輯部）","info@ohpama.com","中文"]]],["Parenting Headline","親子家庭",2,1,0,0,1,[["Hody Chan","hodychan@parentingheadline.com","中文"],["Ken Leung","","中文"]]],["Smart Kids 親子樂園","親子家庭",1,0,1,0,0,[]],["Sunday Kiss","親子家庭",10,7,1,0,0,[["Pei Yu Lee","rubypylee@nmg.com.hk","中文"],["編輯部","","中文"],["Fiona Fong","fionalnfong@nmg.com.hk","中文"],["Chan Sze Yee, Chloe","chloechan@nmg.com.hk","中文"],["Angela","","中文"],["Mr 李永釗","sundaykiss@nmg.com.hk","中文"],["Ken Shum","kenshum@nmg.com.hk","中文"],["Heidi Lau","heidilau@nmg.com.hk","中文"]]],["SuperPAMA 親子網","親子家庭",2,1,1,0,0,[["Amanda Wong","amandawong@superpama.com","中文"]]],["Supermami","親子家庭",2,2,0,0,0,[["Edward Lau","edward.lau@supermami.com.hk","中文"],["jessie so","jessie.so@supermami.com.hk","中文"]]],["Supermami HK","親子家庭",2,2,1,0,1,[["Jordy Lee","jordy.lee@supermami.com.hk","中文"],["Edward Lau","edward.lau@supermami.com.hk","中文"]]],["TOPick > Parenting","親子家庭",1,1,0,0,0,[["Han Kwong","xkuang@hket.com","中文"]]],["Yellow Bus","親子家庭",2,2,0,0,0,[["（編輯部）","helena@yellowbus.com.hk","中文"],["（編輯部）","renee@yellowbus.com.hk","中文"]]],["YellowBus 黃巴士","親子家庭",1,0,1,0,0,[]],["on.cc 東網","親子家庭",4,3,1,0,0,[["（編輯部）","atm.yue@on.cc","中文"],["（編輯部）","tv.ent@on.cc","中文"],["（編輯部）","music.ent@on.cc","中文"]]],["she.com > shemom","親子家庭",1,1,0,0,0,[["Jill Heung","jill.heung@team.she.com","中文"]]],["安妮媽媽親子日記","親子家庭",1,0,1,0,0,[]],["廿四孝父母","親子家庭",1,0,1,0,0,[]],["廿四孝父母 24parent","親子家庭",1,1,0,0,0,[["（編輯部）","info@ohpama.com","中文"]]],["教育王國","親子家庭",1,0,1,0,0,[]],["荷花親子","親子家庭",1,0,1,0,0,[]],["親子王","親子家庭",2,1,1,0,0,[["Anna Lam","annaon.lam@singtaonewscorp.com","中文"]]],["親子頭條 Parenting Headline","親子家庭",3,2,1,0,0,[["（編輯部）","aliceleung@parentingheadline.com","中文"],["（編輯部）","ellenchan@parentingheadline.com","中文"]]],["電子科技","親子家庭",1,1,0,0,0,[["（編輯部）","maverick@electronictechnology.com","中文"]]],["黃巴士","親子家庭",1,1,0,0,0,[["Ivy","ivy@yellowbus.com.hk","中文"]]],["Happy HimHim Happy Share","親子家庭",1,1,0,0,0,[["Rita Lo","ppqq1437@yahoo.com.hk","中文"]]],["Kids Must","親子家庭",1,1,0,0,0,[["Edward Chung","admin@kidsmust.com","中文"]]],["Princess Annie 靚媽部落","親子家庭",1,1,0,0,0,[["Annie Yeung","yeung_annie58@yahoo.com.hk","中文"]]],["星島日報","娛樂名人",6,4,1,0,0,[["（編輯部）","entertainment@singtao.com","中文"],["（編輯部）","entertainment@singtao.com.hk","中文"],["（編輯部）","localnews@singtao.com","中文"],["（編輯部）","ada.cheng@singtaonewscorp.com","中文"],["Angela Hsieh","","中文"]]],["東星娛樂","娛樂名人",2,2,0,0,0,[["（編輯部）","ent@tungstar.com","中文"],["（編輯部）","video@tungstar.com","中文"]]],["01娛樂","娛樂名人",1,0,1,0,0,[]],["CRHK 903","娛樂名人",2,1,0,0,0,[["（編輯部）","cs@881903.com","中文"]]],["HOY TV／HOY","娛樂名人",1,0,1,0,0,[]],["Oriental Sunday 東方新地","娛樂名人",1,1,0,0,0,[["Michelle Lau","michellelau@nmg.com.hk","中文"]]],["RTHK Radio 2","娛樂名人",5,4,0,0,0,[["（編輯部）","radio2@rthk.gov.hk","中文"],["（編輯部）","ccu@rthk.gov.hk","中文"],["（編輯部）","enews@rthk.gov.hk","中文"],["（編輯部）","mediaenquiry@rthk.gov.hk","中文"]]],["Star Art","娛樂名人",1,1,0,0,0,[["（編輯部）","howard@stararthk.com","中文"]]],["TVB Food & Travel","娛樂名人",1,1,0,0,0,[["節目組","news@tvb.com.hk","中文"]]],["TVB 無綫新聞","娛樂名人",1,1,0,0,0,[["節目組","news@tvb.com.hk","中文"]]],["Television Broadcasts Limited","娛樂名人",1,1,0,0,0,[["（編輯部）","news@tvb.com.hk","中文"]]],["Viu","娛樂名人",3,2,1,1,1,[["（編輯部）","enquiry.hk@viu.com","中文"],["（編輯部）","enquiry@viu.tv","中文"]]],["ViuTV","娛樂名人",5,4,0,0,0,[["Thomas Chan","","中文"],["（編輯部）","enquiry.hk@viu.com","中文"],["（編輯部）","enquiry@viu.tv","中文"],["Avon","avonyau@gmail.com","中文"],["小魚","viutvfish@gmail.com","中文"]]],["ViuTVsix","娛樂名人",2,1,0,0,0,[["（編輯部）","enquiry@viu.tv","中文"]]],["myTV SUPER","娛樂名人",2,1,1,0,1,[["（編輯部）","enquiry@mytvsuper.com","中文"]]],["好。傳媒 Playful Media","娛樂名人",1,0,1,0,0,[]],["東周刊 East Week","娛樂名人",4,4,1,0,1,[["編輯部","info@eastweek.com.hk","中文"],["Joeanna But","joeanna.but@singtaonewscorp.com","中文"],["（編輯部）","lamyatjp@hotmail.com","中文"],["Cynthia Chin","fifi@lady-fifi.com","中文"]]],["東周刊 Eastweek","娛樂名人",2,1,1,0,1,[["（編輯部）","info@eastweek.com.hk","中文"]]],["東方新地 Oriental Sunday","娛樂名人",1,0,1,0,0,[]],["東星","娛樂名人",1,0,0,0,0,[]],["開罐 Opener","娛樂名人",1,0,1,0,0,[]],["Apple Daily","新聞時事",1,1,0,0,0,[["Joey Law","joeylaw.appledaily@gmail.com","中文"]]],["Hong Kong Economic Times","新聞時事",10,10,0,0,0,[["Simon Tsang","simontsang@hket.com","中文"],["（編輯部）","secdept@hket.com","中文"],["Mei Po Cheu","mabelcheu@hket.com","中文"],["Sau Fong Kwok","sfkwok@hket.com","中文"],["Yi Ching Wong","yichingwong@hket.com","中文"],["Siu Wan Ho","aliceho@hket.com","中文"],["Ka Cheung Chan","kcchan@hket.com","中文"],["Chung Ting Cheung","perrinscheung@hket.com","中文"]]],["NowTV app","新聞時事",1,1,0,0,0,[["Kit-man Yam","kit-man.tam@pccw.com","中文"]]],["South China Morning Post","新聞時事",25,22,0,0,0,[["Douglas Parkes","","英文"],["Charmaine Mok","","英文"],["Kelly Holongsze","","英文"],["（編輯部）","news@scmp.com","英文"],["（編輯部）","andrew.london@scmp.com","英文"],["（編輯部）","charmaine.mok@scmp.com","英文"],["（編輯部）","chieu.luu@scmp.com","英文"],["（編輯部）","chungyan.chow@scmp.com","英文"]]],["Ta Kung Pao","新聞時事",9,9,0,0,0,[["（編輯部）","tkp@takungpao.com","中文"],["（編輯部）","culturalpage@yahoo.com.hk","中文"],["Sarah Huang","xuan.huang@outlook.com","中文"],["Yi Liu","liuyi@takungpao.com.hk","中文"],["（編輯部）","tkpent@takungpao.com","中文"],["Wai Fong Chan","fong62514@yahoo.com.hk","中文"],["Pui Fun Cheung","pfcheung@takungpao.com.hk","中文"],["Xiao Hui Xu","sylviexuxh@gmail.com","中文"]]],["The Standard","新聞時事",10,9,1,0,1,[["（編輯部）","editor@thestandard.com.hk","英文"],["（編輯部）","advertise@thestandard.com.hk","英文"],["（編輯部）","circulation@thestandard.com.hk","英文"],["（編輯部）","classified@thestandard.com.hk","英文"],["（編輯部）","copyright@singtao.com","英文"],["（編輯部）","notices@thestandard.com.hk","英文"],["Ivy Ong-Wood","ivy.ong@singtaonewscorp.com","英文"],["Natasha Tai","natashata106@gmail.com","英文"]]],["on.cc","新聞時事",3,1,0,0,0,[["Oscar","","中文"],["Kathy Lam","music.ent@on.cc","中文"]]],["信報","新聞時事",5,2,0,0,0,[["Sam Hung","","中文"],["Andy Ngai","","中文"],["Rebecca Lee","rebeccalee@hkej.com","中文"],["Joyce Mok","joycemok@hkej.com","中文"],["Karl","","中文"]]],["大公報","新聞時事",3,2,0,0,0,[["（編輯部）","tkpent@takungpao.com","中文"],["Ka Nok Fung","tkpgw@takungpao.com","中文"],["Henry Li","","中文"]]],["新唐人電視台","新聞時事",1,1,0,0,0,[["（編輯部）","sarah.liang@ntdtv.com","中文"]]],["明報","新聞時事",35,29,1,0,1,[["Wai Yi Au","","中文"],["Chi Chung Law","","中文"],["（編輯部）","forum@mingpao.com","中文"],["（編輯部）","mplocalnews@mingpao.com","中文"],["編輯部","mpmeditor@mingpao.com","中文"],["Hiu Ling Tsang","hltsang@mingpao.com","中文"],["Siu Man Woo","smwoo@mingpao.com","中文"],["Siu Ling Leung","slleung01@mingpao.com","中文"]]],["東方日報","新聞時事",6,4,0,0,0,[["（編輯部）","news@odn.on.cc","中文"],["（編輯部）","enquiry@on.cc","中文"],["Randolph Hau","","中文"],["Esther","trend.sup@on.cc","中文"],["Quin Yuen","ahquinyuen@gamil.com","中文"],["Angela Chun","","中文"]]],["香港商報","新聞時事",1,1,0,0,0,[["（編輯部）","ma@hkcd.com.hk","中文"]]],["鳳凰衛視","新聞時事",3,3,0,0,0,[["（編輯部）","yvonney@phoenixtv.com","中文"],["（編輯部）","stngai@phoenixtv.com","中文"],["新聞部","hkdesk@pheonixtv.com","中文"]]],["01新聞","新聞時事",1,0,1,0,0,[]],["Bastille Post 巴士的報","新聞時事",1,0,1,0,0,[]],["Bastillepost","新聞時事",1,1,0,0,0,[["（編輯部）","web_info@bastillepost.com","中文"]]],["CRHK 881","新聞時事",2,1,0,0,0,[["（編輯部）","cs@881903.com","中文"]]],["CRHK AM864","新聞時事",2,1,0,0,0,[["（編輯部）","cs@881903.com","中文"]]],["CRHK 商業電台","新聞時事",2,2,0,0,0,[["Ms Fanny","crnews@crhk.com.hk","中文"],["Mr Alan Chan 陳業輝","yipfai_alan@yahoo.com.hk","中文"]]],["CRHK 商業電台 與時並進","新聞時事",2,2,0,0,0,[["Nicole Ng","people@crhk.com.hk","中文"],["Venus Kong","china@crhk.com.hk","中文"]]],["China Daily Hong Kong Edition","新聞時事",2,1,0,0,0,[["（編輯部）","editor@chinadailyhk.com","英文"]]],["Dimsum Daily","新聞時事",2,1,0,0,0,[["（編輯部）","info@dimsumdaily.hk","英文"]]],["Education Post","新聞時事",3,3,0,0,0,[["Ms Sharon","sharon.li@scmp.com","中文"],["Arthur Hung","arthur.hung@scmp.com","中文"],["Herman Wong","herman.wong@scmp.com","中文"]]],["HKnow","新聞時事",1,0,1,0,0,[]],["HOY 76","新聞時事",3,2,0,0,0,[["（編輯部）","info@hoy.tv","中文"],["（編輯部）","cs@i-cable.com","中文"]]],["HOY 77","新聞時事",3,2,0,0,0,[["（編輯部）","info@hoy.tv","中文"],["（編輯部）","cs@i-cable.com","中文"]]],["HOY 78","新聞時事",3,2,0,0,0,[["（編輯部）","info@hoy.tv","中文"],["（編輯部）","cs@i-cable.com","中文"]]],["Happy PaMa(MingPao)","新聞時事",2,2,0,0,1,[["Melody Sham","nssham@mingpao.com","中文"],["Jessica Lee","lklee@mingpao.com","中文"]]],["Headlife（星島頭條生活頻道）","新聞時事",1,0,1,0,0,[]],["Hong Kong Commercial Broadcasting (CRHK)","新聞時事",1,1,0,0,0,[["（編輯部）","crnews@crhk.com.hk","中文"]]],["Hong Kong Commercial Daily","新聞時事",6,5,0,0,0,[["（編輯部）","la@hkcd.com.hk","中文"],["Carick Fung","tr@hkcd.com.hk","中文"],["（編輯部）","hkcdwh@126.com","中文"],["Yan Hu","shirleyhuyin8@gmail.com","中文"],["Cherish Cheng","cherishkris@gmail.com","中文"],["Shirley Wu","","中文"]]],["Hong Kong Free Press","新聞時事",4,1,1,1,1,[["Hillary Leung","","英文"],["Irene Chan","","英文"],["James Lee","","英文"],["（編輯部）","info@hongkongfp.com","英文"]]],["Knowledge Magazine","新聞時事",3,2,0,0,0,[["Eva","evalau_baumag@yahoo.com.hk","中文"],["Catherine","catherinec~l0222@gmail.com","中文"]]],["Life730（am730 旗下）","新聞時事",1,0,1,0,0,[]],["Lifenews HK 生活提案事務所","新聞時事",1,1,0,0,0,[["（編輯部）","news@lifenewshk.com","中文"]]],["Metro Finance","新聞時事",3,2,0,0,0,[["（編輯部）","prenquiry@mbc.com.hk","中文"],["（編輯部）","cs@mbc.com.hk","中文"]]],["Ming Pao Monthly","新聞時事",1,1,0,0,1,[["（編輯部）","mpmeditor@mingpao.com","中文"]]],["NOW TV","新聞時事",1,1,0,0,0,[["Ka Kit Leung","leunganna@gmail.com","中文"]]],["Ohpama.com","新聞時事",6,3,0,0,0,[["Fiona Fong","fiona.fong@singtaonewscorp.com","中文"],["Check Yick Tuen","yicktuen.cheuk@singtaonewscorp.com","中文"],["Mr Fung","ckfung.0829@gmail.com","中文"],["Ms/ Chan","","中文"],["Kayla Chan","","中文"],["Candy Lo","","中文"]]],["Orange News","新聞時事",6,6,0,0,0,[["（編輯部）","lokwunlam@cctechhk.com","中文"],["（編輯部）","news@cctechhk.com","中文"],["Yim Ling Cheung","zerocheung@cctechhk.com","中文"],["Trista Luo","tristaluo@cctechhk.com","中文"],["Ava Yu","avayu@cctechhk.com","中文"],["Ching Wai Chen","chenchingwai@cctechhk.com","中文"]]],["Oriental Daily News","新聞時事",8,7,0,0,0,[["（編輯部）","news@on.cc","中文"],["（編輯部）","cuisine.sup@on.cc","中文"],["（編輯部）","sup@on.cc","中文"],["Mei Tim Leung","belleungoriental@gmail.com","中文"],["Pui Ting Lam","ampolam@gmail.com","中文"],["Wendy Lai","massmedia99@gmail.com","中文"],["So Man Tsoi","somantsoi@gmail.com","中文"],["Chun Wai Tong","","中文"]]],["Oriental Daily 東方日報","新聞時事",6,5,0,0,0,[["Mr. Cheng","family.sup@on.cc","中文"],["Ms Louise Li","edu.sup@on.cc","中文"],["Ms. Sheh","news.sup@opg.com.hk","中文"],["（編輯部）","edu.sup@opg.com.hk","中文"],["Ms. Lai","manlainews5@gmail.com","中文"],["Ms Wendy Lai","","中文"]]],["PCM","新聞時事",2,1,0,0,0,[["（編輯部）","editor@plugmedia.hk","中文"]]],["Passion Times","新聞時事",2,1,0,0,1,[["（編輯部）","info@passiontimes.hk","中文"]]],["RTHK Putonghua Channel","新聞時事",5,4,0,0,0,[["（編輯部）","am621@rthk.gov.hk","中文"],["（編輯部）","ccu@rthk.gov.hk","中文"],["（編輯部）","enews@rthk.gov.hk","中文"],["（編輯部）","mediaenquiry@rthk.gov.hk","中文"]]],["RTHK Radio 1","新聞時事",5,4,0,0,0,[["（編輯部）","radio1@rthk.gov.hk","中文"],["（編輯部）","ccu@rthk.gov.hk","中文"],["（編輯部）","enews@rthk.gov.hk","中文"],["（編輯部）","mediaenquiry@rthk.gov.hk","中文"]]],["RTHK Radio 3","新聞時事",5,4,0,0,0,[["（編輯部）","radio3@rthk.gov.hk","中文"],["（編輯部）","ccu@rthk.gov.hk","中文"],["（編輯部）","enews@rthk.gov.hk","中文"],["（編輯部）","mediaenquiry@rthk.gov.hk","中文"]]],["RTHK Radio 5","新聞時事",5,4,0,0,0,[["（編輯部）","radio5@rthk.gov.hk","中文"],["（編輯部）","ccu@rthk.gov.hk","中文"],["（編輯部）","enews@rthk.gov.hk","中文"],["（編輯部）","mediaenquiry@rthk.gov.hk","中文"]]],["RTHK TV 31","新聞時事",4,3,0,0,0,[["（編輯部）","ccu@rthk.gov.hk","中文"],["（編輯部）","enews@rthk.gov.hk","中文"],["（編輯部）","mediaenquiry@rthk.gov.hk","中文"]]],["RTHK TV 32","新聞時事",4,3,0,0,0,[["（編輯部）","ccu@rthk.gov.hk","中文"],["（編輯部）","enews@rthk.gov.hk","中文"],["（編輯部）","mediaenquiry@rthk.gov.hk","中文"]]],["RTHK 香港電台","新聞時事",2,1,0,0,0,[["（編輯部）","ccu@rthk.gov.hk","中文"],["Ms Komi Wong","","中文"]]],["ReNews","新聞時事",1,0,0,0,0,[]],["SCMP Food & Drink","新聞時事",1,1,0,0,1,[["編輯部","news@scmp.com","英文"]]],["Silent Majority For HK 幫港出聲","新聞時事",1,1,1,0,1,[["（編輯部）","info@silentmajority.hk","中文"]]],["Sing Pao","新聞時事",3,3,0,0,0,[["（編輯部）","localnews@singpao.com.hk","中文"],["Mayee Lau","mayee_lau@yahoo.com","中文"],["（編輯部）","info@singpao.com.hk","中文"]]],["Sing Pao - 成報","新聞時事",2,1,0,0,0,[["（編輯部）","info@singpao.com","中文"],["Lorranie","","中文"]]],["Sing Tao Daily","新聞時事",8,8,0,0,0,[["（編輯部）","info@singtao.com","中文"],["（編輯部）","feature@singtao.com","中文"],["Tsz Fun Ha","edith.ha@singtaonewscorp.com","中文"],["Tin Fai Chow","tfai.chow@singtaonewscorp.com","中文"],["Ivan Tong","ivan.tong@singtaonewscorp.com","中文"],["Charly Lam","charly.lam@singtaonewscorp.com","中文"],["Danny Kong","danny.kong@singtaonewscorp.com","中文"],["Nancy Chan","sze.chan@singtaonewscorp.com","中文"]]],["Sing Tao Daily 星島日報","新聞時事",17,14,0,0,0,[["Tina","yting.ngai@singtaonewscorp.com","中文"],["Ms Joey Chan","joey.chan@singtaonewscorp.com","中文"],["（編輯部）","education@singtao.com","中文"],["Keith Chow","keith.chow@singtaonewscorp.com","中文"],["區美玲","ml.au@singtaonewscorp.com","中文"],["黃貴卿","kh.wong@singtaonewscorp.com","中文"],["Steven Leung","steven.leung@singtaonewscorp.com","中文"],["黃慧心","smartparents@singtaonewscorp.com","中文"]]],["Smart Parent 親子王","新聞時事",1,1,0,0,0,[["Kennis","kennis.wong@singtaonewscorp.com","中文"]]],["Smart Parents","新聞時事",2,2,0,0,0,[["Kennis Wong","kennis.wong@singtaonewscorp.com","中文"],["Elly Yip","elly.yip@singtaonewscorp.com","中文"]]],["Speak Out HK","新聞時事",2,1,0,0,0,[["（編輯部）","speakout@speakout.hk","中文"]]],["Student Standard","新聞時事",3,3,0,0,0,[["Catherine Chan","catherine.chan@singtaonewscorp.com","中文"],["Janice Wong","janice.wong@singtaonewscorp.com","中文"],["Benjamin Zhou","benjamin.zhou@singtaonewscorp.com","中文"]]],["TVB Jade","新聞時事",2,1,0,0,0,[["（編輯部）","tvbpr@tvb.com.hk","中文"]]],["TVB News Channel","新聞時事",2,1,0,0,0,[["（編輯部）","tvbpr@tvb.com.hk","中文"]]],["TVB Pearl","新聞時事",2,1,0,0,0,[["（編輯部）","tvbpr@tvb.com.hk","中文"]]],["TVB Plus","新聞時事",2,1,0,0,0,[["（編輯部）","tvbpr@tvb.com.hk","中文"]]],["Ta Kung Pao 大公報","新聞時事",1,1,0,0,0,[["Mr 呂少群","sklui@takungpao.com.hk","中文"]]],["TechApple","新聞時事",2,2,0,0,0,[["（編輯部）","editor@techapple.com","中文"],["（編輯部）","enquiry@techapple.com","中文"]]],["The Mirror","新聞時事",2,1,0,0,0,[["（編輯部）","mpjb@mirrorpost.com.hk","中文"]]],["The Witness","新聞時事",4,1,1,1,1,[["Kaitlyn Li","","中文"],["Krystal Hong","","中文"],["（編輯部）","editorial@thewitnesshk.com","中文"]]],["UNWIRE.HK","新聞時事",4,1,0,0,0,[["（編輯部）","mkt@bmedia.hk","中文"],["Anskar Kong","","中文"],["Winnie Kong","","中文"],["Edward","","中文"]]],["Wide Angle","新聞時事",1,0,0,0,0,[]],["Yazhou Zhoukan","新聞時事",1,1,0,0,0,[["（編輯部）","yzzk@mingpao.com","中文"]]],["Young Post South China Morning Post > City News (Hong Kong News)","新聞時事",1,1,0,0,0,[["Emily Tsang","emily.tsang@scmp.com","中文"]]],["am730 Supplement","新聞時事",3,3,1,1,1,[["Lulu Mao","lulumao@am730.com.hk","中文"],["Wai Ka Yip","winkiyip@am730.com.hk","中文"],["Mo Wa Wong","mwwong@am730.com.hk","中文"]]],["etnet","新聞時事",3,1,0,0,0,[["（編輯部）","cs@etnet.com.hk","中文"],["Andrew Chiu","","中文"]]],["i-CABLE News Limited","新聞時事",1,1,0,0,0,[["（編輯部）","story@cabletv.com.hk","中文"]]],["ontv on.cc > Bigbangfamily","新聞時事",1,1,0,0,0,[["Angela Yue","atm.yue@on.cc","中文"]]],["亞洲週刊 Yazhou Zhoukan","新聞時事",1,0,1,0,0,[]],["南華早報 SCMP","新聞時事",20,18,1,0,1,[["（編輯部）","support@scmp.com","英文"],["（編輯部）","letters@scmp.com","英文"],["（編輯部）","joannecheung@omghk.com","中文"],["（編輯部）","winnie.wong@scmp.com","中文"],["（編輯部）","mart.yeung@scmp.com","中文"],["（編輯部）","kasa.leung@scmp.com","中文"],["（編輯部）","polo.ng@scmp.com","中文"],["Victoria Burrows","","中文"]]],["商業電台","新聞時事",1,1,0,0,0,[["新聞部","crnews@crhk.com.hk","中文"]]],["大公報 Ta Kung Pao","新聞時事",1,1,0,0,0,[["編輯部","tkp@takungpao.com","中文"]]],["文匯","新聞時事",2,1,0,0,0,[["（編輯部）","feature@wenweipo.com","中文"],["Winnie Zhou","","中文"]]],["文匯報 Wen Wei Po","新聞時事",16,15,1,0,1,[["（編輯部）","editor@wenweipo.com","中文"],["（編輯部）","feature@wenweipo.com","中文"],["Richard Fan","richardfan@wenweipo.com","中文"],["任先生","edu@wenweipo.com","中文"],["Yemen Ng","wwpyemen@gmail.com","中文"],["Cynthia Cheung","oycheung5181@gmail.com","中文"],["Wei Wei","lentilweiwei@gmail.com","中文"],["Sin Wu","wucheers@gmail.com","中文"]]],["明報OL網","新聞時事",2,0,1,0,0,[]],["明報副刊","新聞時事",1,1,0,0,0,[["編輯部","mpmeditor@mingpao.com","中文"]]],["明報周刊 明周","新聞時事",4,3,0,0,1,[["（編輯部）","mpweekly@mingpao.com","中文"],["Joyce Kwok","joyce.kwok324@gmail.com","中文"],["Jasmine Lau","lau.jasmine@gmail.com","中文"],["Olivia","","中文"]]],["星島日報 Sing Tao","新聞時事",1,1,0,0,0,[["編輯部","info@singtao.com","中文"]]],["星島頭條","新聞時事",6,5,1,0,1,[["（編輯部）","editorial@hkheadline.com","中文"],["Kwok Yip Lau","ky.lau@singtaonewscorp.com","中文"],["Travis","travis.cheng@hkheadline.com","中文"],["Angel Leung","angel.leung@singtaonewscorp.com","中文"],["Anna Kwong","anna.kwong@hkheadline.com","中文"]]],["有線新聞 i-CABLE News","新聞時事",1,0,1,0,0,[]],["有線新聞 i-Cable","新聞時事",1,1,0,0,1,[["新聞部","story@cabletv.com.hk","中文"]]],["東方日報 Oriental Daily","新聞時事",2,2,0,0,0,[["編輯部","enquiry@on.cc","中文"],["編輯部","news@on.cc","中文"]]],["橙新聞 OrangeNews","新聞時事",1,1,1,0,1,[["編輯部","info@orangenews.hk","中文"]]],["紫荊雜誌","新聞時事",1,1,0,0,0,[["Yong Yang","yangyong@baumag.com.hk","中文"]]],["親子頭條","新聞時事",2,1,0,0,0,[["（編輯部）","editor@parentingheadline.com","中文"],["Hody Chan","","中文"]]],["香港商報 Commercial Daily","新聞時事",1,1,0,0,0,[["編輯部","la@hkcd.com.hk","中文"]]],["香港報道","新聞時事",1,1,0,0,0,[["（編輯部）","wai@hkreporter.com","中文"]]],["香港經濟日報","新聞時事",18,17,0,0,0,[["（編輯部）","cococheng@hket.com","中文"],["（編輯部）","karanso@hket.com","中文"],["（編輯部）","yvonneiu@hket.com","中文"],["（編輯部）","maylee@hket.com","中文"],["（編輯部）","tracytang@hket.com","中文"],["（編輯部）","arthurcheng@hket.com","中文"],["（編輯部）","lamyeeling@hket.com","中文"],["（編輯部）","sunnytang@hket.com","中文"]]],["ESDlife > healthy:D ESDlife > Family","健康醫療",1,1,0,0,0,[["Fion Au","fionau@esdlife.com","中文"]]],["Everwellth","健康醫療",1,0,1,0,0,[]],["Nutrilion.ec 中醫健康資訊平台","健康醫療",1,0,1,0,0,[]],["TOPick 新聞（健康欄目）","健康醫療",1,0,1,0,0,[]],["healthyD","健康醫療",1,0,1,0,0,[]],["健康嗎 Health Code","健康醫療",1,0,1,0,0,[]],["基層醫療署","健康醫療",1,0,1,0,0,[]],["衞生署衞生防護中心","健康醫療",1,0,1,0,0,[]],["講醫啲 Medical Talk","健康醫療",1,0,1,0,0,[]],["醫院管理局 Hospital Authority","健康醫療",1,0,1,0,0,[]],["經濟日報","財經商業",1,1,0,0,0,[["Frankie","frankieho@hket.com","中文"]]],["AAStocks","財經商業",3,1,0,0,0,[["Coby Wu","","中文"],["（編輯部）","info@aastocks.com","中文"]]],["Asia Business Leaders","財經商業",1,0,1,0,0,[]],["AsianInvestor","財經商業",1,1,0,0,1,[["（編輯部）","subscriptions@asianinvestor.net","英文"]]],["Bloomberg Businessweek Chinese","財經商業",2,1,0,0,0,[["（編輯部）","bbwhk_cir@modernmedia.com.hk","中文"]]],["BusinessFocus","財經商業",2,1,1,0,1,[["Barlon Wu","brian.wu@businessfocus.io","中文"]]],["Capital","財經商業",2,1,1,0,1,[["（編輯部）","subscription@capital-hk.com","中文"]]],["DimPlayEat 點玩點食","財經商業",1,1,0,0,0,[["（編輯部）","info@globalbmanage.com","中文"]]],["EJ Insight","財經商業",2,1,0,0,0,[["（編輯部）","english@hkej.com","英文"]]],["HKEJ","財經商業",2,1,0,0,0,[["（編輯部）","enquiry@hkej.com","中文"],["Elsie","","中文"]]],["HKEJ Monthly","財經商業",1,1,0,0,0,[["（編輯部）","hkejmonthly@hkej.com","中文"]]],["Hong Kong Business","財經商業",1,1,0,0,0,[["（編輯部）","advertising@charltonmediamail.com","英文"]]],["Hong Kong Economic Journal","財經商業",7,6,0,0,0,[["Ka Ling Tsui","","中文"],["（編輯部）","editorial@hkej.com","中文"],["Ada Au","adaau@hkej.com","中文"],["Sylvia Lam","sylvialam@hkej.com","中文"],["Kelvin Wong","kelvinwong@hkej.com","中文"],["Louisa Lo","louisalo@hkej.com","中文"],["Walter Ng","walterng@hkej.com","中文"]]],["Hong Kong Economic Journal 信報","財經商業",1,1,0,0,0,[["Alessio Poon","alessiopoon@hkej.com","中文"]]],["Hong Kong Economic Times 經濟日報","財經商業",1,1,0,0,0,[["May Lee","maylee@hket.com","中文"]]],["JobMarket 求職廣場","財經商業",1,0,1,0,0,[]],["MARKETING-INTERACTIVE","財經商業",8,8,0,0,0,[["（編輯部）","deborahq@marketing-interactive.com","英文"],["（編輯部）","karenw@marketing-interactive.com","英文"],["（編輯部）","kareny@lighthouse-media.com","英文"],["（編輯部）","matthewe@marketing-interactive.com","英文"],["（編輯部）","naomic@marketing-interactive.com","英文"],["（編輯部）","partnership_au@marketing-interactive.com","英文"],["（編輯部）","rezwanam@marketing-interactive.com","英文"],["（編輯部）","subscriptions@marketing-interactive.com","英文"]]],["Prestige Hong Kong (ENG)","財經商業",1,1,0,0,0,[["Sheena","sheena.khemaney@burda.hk","中文"]]],["The Peak (ENG)","財經商業",1,0,0,0,0,[["Apple Mandy","","中文"]]],["iMoney","財經商業",1,1,0,0,0,[["（編輯部）","imoney@hket.com","中文"]]],["信報 HKEJ","財經商業",1,1,0,0,0,[["編輯部","editorial@hkej.com","中文"]]],["千頌C","財經商業",1,0,1,0,0,[]],["小斯（張鎌安）","財經商業",1,0,1,0,0,[]],["經濟通 ET Net","財經商業",2,1,1,0,0,[["Yan Yan Law","yylaw@etnet.com.hk","中文"]]],["香港經濟日報 HKET","財經商業",1,1,0,0,0,[["編輯部","secdept@hket.com","中文"]]],["South China Morning Post > Education","教育",1,1,0,0,0,[["William Yiu","william.yiu@scmp.com","中文"]]],["Ta Kung Pao > Education","教育",1,1,0,0,0,[["Mei Koo","abcool.abbiekoo@gmail.com","中文"]]],["The Standard > Education","教育",1,1,0,0,0,[["Hon Ting Lau","honting.lau@singtaonewscorp.com","中文"]]],["Wen Wei Po > Education & Careers","教育",1,1,0,0,0,[["Mei Ngan Lau","meingan@gmail.com","中文"]]],["01教育","教育",1,0,1,0,0,[]],["Education Major Hong Kong Education","教育",1,1,0,0,0,[["Iris Chan","iris@edumedia.hk","中文"]]],["Ming Pao > Education News","教育",1,1,0,0,0,[["Pui Yee Law","pylaw@mingpao.com","中文"]]],["PCM Student (also PCM weekly)","教育",2,1,0,0,0,[["（編輯部）","editor@plugmedia.hk","中文"],["Ka Wing","","中文"]]],["Sing Tao Daily > Education","教育",1,1,0,0,0,[["Lai Ying Fong","betty.fong@singtaonewscorp.com","中文"]]],["South China Morning Post - 南華早報","教育",3,3,0,0,0,[["Leon Lee","leon.lee@scmp.com","中文"],["Stuart Lau","stuart.lau@scmp.com","中文"],["（編輯部）","editor@education.com.hk","中文"]]],["Teen才聰衝沖 (Aha! Media)","教育",2,2,0,0,0,[["Anna Wong","anna@mysmartabc.com","中文"],["Leo Ho","leo@mysmartabc.com","中文"]]],["The Student Standard","教育",2,1,0,0,0,[["（編輯部）","school.sub@singtaonewscorp.com","英文"],["TBC","","中文"]]],["DCFever","科技數碼",4,1,1,0,1,[["（編輯部）","info@dcfever.com","中文"],["Tony","","中文"],["Jeff","","中文"]]],["Electronic Technology","科技數碼",1,1,0,0,0,[["（編輯部）","maverick@electronictechnology.com","中文"]]],["FORTUNE INSIGHT","科技數碼",1,1,1,0,1,[["Tony Chung","tony.chung@fortuneinsight.com","中文"]]],["IT Pro Magazine","科技數碼",1,1,0,0,1,[["Benny","benny@gmeida.com","中文"]]],["PC Market","科技數碼",1,1,0,0,0,[["Ching Yiu Chan","ayu@plugmedia.hk","中文"]]],["PCM 電腦廣場","科技數碼",1,0,1,0,0,[]],["Price.com.hk","科技數碼",1,1,0,0,0,[["（編輯部）","marketing@price.com.hk","中文"]]],["Techapple.com","科技數碼",3,2,0,0,0,[["（編輯部）","editor@techapple.com","中文"],["（編輯部）","enquiry@techapple.com","中文"],["Shadon","","中文"]]],["e-zone","科技數碼",1,1,1,0,0,[["（編輯部）","ezone1@hket.com","中文"]]],["hket","科技數碼",1,1,0,0,0,[["Boris Lee","borislee@hket.com","中文"]]],["今日校園","科技數碼",1,1,0,0,0,[["Maverick Luk","maverick@electronictechnology.com","中文"]]],["經濟一週 EDigest","科技數碼",1,1,0,0,0,[["Tiffany Ko","tiffanyko@nmg.com.hk","中文"]]],["香港財經時報 HKBT","科技數碼",1,1,0,0,0,[["Maurice Chan","maurice.chan@businesstimes.com.hk","中文"]]],["駕輛 UpCar","科技數碼",1,1,0,0,0,[["Wang Chun Liu","bingouno2002@gmail.com","中文"]]],["*CUP","KOL／個人",1,1,0,0,0,[["Ann Wong","ann.wong.cup@gmail.com","中文"]]],["101arts.net藝術新聞網","KOL／個人",1,1,0,0,0,[["Frances Lau","franceslauming@gmail.com","中文"]]],["A and M Diary","KOL／個人",1,1,0,0,0,[["（編輯部）","aandmdiaryhk@gmail.com","中文"]]],["APTN","KOL／個人",1,1,0,0,0,[["（編輯部）","apfaxhk@gmail.com","中文"]]],["Associated Press","KOL／個人",1,1,0,0,0,[["（編輯部）","apfaxhk@gmail.com","中文"]]],["BaMa-Channel","KOL／個人",1,1,0,0,0,[["Kath Lei","bamabusy@gmail.com","中文"]]],["Condé Nast Traveller","KOL／個人",1,1,0,0,0,[["Janice Leung Hayes","janiceleunghayes@gmail.com","中文"]]],["FHY Association","KOL／個人",2,2,0,0,0,[["Fabrice Lau","gourmetfl@yahoo.com.hk","中文"],["Herbert Lui","luiherbert@yahoo.com.hk","中文"]]],["FanPiece","KOL／個人",2,2,0,0,0,[["Dull","koko06091214@yahoo.com.hk","中文"],["Sharon Cheng","kiki_sheep@hotmail.com","中文"]]],["GDotTV","KOL／個人",1,1,0,0,0,[["Winky Cheung","cwk0715@gmail.com","中文"]]],["Headlines Magazine","KOL／個人",1,1,0,0,0,[["Manfred Wong","manfred.wong@gmail.com","中文"]]],["HongKongJetso.com - 香港 No.1 著數網","KOL／個人",1,1,0,0,0,[["（編輯部）","hkjetso2018@gmail.com","中文"]]],["Initium Media","KOL／個人",3,3,0,0,1,[["Kam Sze Cheng","ckamsze@gmail.com","中文"],["（編輯部）","editor@theinitium.com","中文"],["Shu Wei Cheung","seanzhang@theinitium.com","中文"]]],["Lianhe Zaobao HK bureau","KOL／個人",1,1,0,0,0,[["（編輯部）","yikyms@gmail.com","中文"]]],["Milk B","KOL／個人",2,2,0,0,0,[["Asta Lam","astalamc@gmail.com","中文"],["Eman Yung","yung2man@hotmail.com","中文"]]],["New Tang Dynasty Television","KOL／個人",1,1,0,0,0,[["（編輯部）","chudvcam@yahoo.com","中文"]]],["Oriental Daily 東方日報, on.cc","KOL／個人",2,2,0,0,0,[["Mr Oscar Ng","oscarnghk@gmail.com","中文"],["David","davidodn@gmail.com","中文"]]],["Radio France Internationale（RFI）","KOL／個人",1,1,0,0,0,[["（編輯部）","ytmak.rfi@gmail.com","中文"]]],["TOUCH","KOL／個人",1,1,0,0,0,[["SoSo","sosocheung123@yahoo.com.hk","中文"]]],["The Asahi Shimbun","KOL／個人",1,1,0,0,0,[["（編輯部）","asahihongkong@yahoo.com","中文"]]],["The HK HUB","KOL／個人",2,2,1,0,1,[["Jasmine Hung","jasminehungszewing@gmail.com","英文"],["編輯部","pr@thehkhub.com","英文"]]],["The Yomiuri Shimbun","KOL／個人",1,1,0,0,0,[["（編輯部）","yomiurihk2000@yahoo.com.hk","中文"]]],["Up2u","KOL／個人",1,1,0,0,0,[["Grace","grace.cultmediahk@gmail.com","中文"]]],["V1 paper","KOL／個人",1,1,0,0,0,[["（編輯部）","wendytongv1@gmail.com","中文"]]],["Yahoo Education","KOL／個人",1,1,0,0,0,[["Mr Nathan Wong","nathanwsy@yahoo.com.hk","中文"]]],["etnet Lifestyle","KOL／個人",1,1,0,0,0,[["Louise Yuen","louiselyyuen@gmail.com","中文"]]],["東網Campus","KOL／個人",1,1,0,0,0,[["Ms Li","pollylipoyi@gmail.com","中文"]]],["熱話 HOTALK","KOL／個人",1,1,0,0,0,[["（編輯部）","hotalkhk@gmail.com","中文"]]],["米紙","KOL／個人",3,3,0,0,0,[["（編輯部）","ricezi2hk@gmail.com","中文"],["Sybil Cheng","sybilcheng1003@gmail.com","中文"],["Yuki Kwok","yukikwok@hotmail.com","中文"]]],["著數鳥 JetsoBird","KOL／個人",1,1,0,0,0,[["（編輯部）","supervinvinhk@gmail.com","中文"]]],["餓底TV","KOL／個人",1,1,0,0,0,[["Wing Tung Leung","hungrytvhk@gmail.com","中文"]]],["香港輕新聞 Lite News Hong Kong","KOL／個人",1,1,0,0,0,[["（編輯部）","litenewshk@gmail.com","中文"]]],["JET Magazine","品牌品味",7,5,0,0,0,[["（編輯部）","nicwong.jet@gmail.com","中文"],["Nick Wong","","中文"],["Nic Wong","nic.wong@fromthecabin.com","中文"],["Lisa","lisa.kuang@singtaonewscorp.com","中文"],["Noel So","noel.so@singtaonewscorp.com","中文"],["（編輯部）","jet_ad@singtaonewscorp.com","中文"]]],["L'Officiel Hong Kong","品牌品味",4,2,1,0,1,[["（編輯部）","hkeditorial@lofficiel.com","英文"],["（編輯部）","hkgeneral@lofficiel.com","英文"]]],["Milk Magazine","品牌品味",7,5,1,0,1,[["（編輯部）","online@milk.com.hk","中文"],["（編輯部）","emilychan@milk.com.hk","中文"],["Czarina","cza@milk.com.hk","中文"],["Emily Chan's colleague","","中文"],["Debby","","中文"],["Jimmy Lui","jimmylui@milk.com.hk","中文"],["Eman Yung","emanyung@milk.com.hk","中文"]]],["Ming Watch","品牌品味",3,1,1,0,0,[["（編輯部）","mingwatch@omghk.com","中文"]]],["Ming's","品牌品味",3,1,1,0,0,[["（編輯部）","mings@omghk.com","中文"]]],["Perspective","品牌品味",2,1,0,0,0,[["Leona Liu","leona.liu@perspectiveglobal.com","中文"]]],["Prestige Hong Kong","品牌品味",3,1,1,0,0,[["（編輯部）","contact.prestige@burdaluxury.com","中文"]]],["men's uno Hong Kong","品牌品味",6,3,0,0,0,[["Cherry Lo","cherrylo@koomen.asia","中文"],["Charles Wong","charleswong@chicgroups.com","中文"],["Vera Cheng","marketing@chicgroups.com","中文"],["Anson Tang","","中文"]]],["號外 City Magazine","品牌品味",2,1,0,0,0,[["編輯部","citymagazine@modernmedia.com.cn","中文"]]],["18/22","未分類",1,1,0,0,0,[["Nico Tang","nico@365-media.com","中文"]]],["ACOO","未分類",1,1,1,0,1,[["Vian Ng","vianng@acoo.hk","中文"]]],["Agence France-Presse","未分類",1,1,0,0,0,[["（編輯部）","hkgbureau@afp.com","中文"]]],["Art Plus (Hong Kong)","未分類",1,1,0,0,0,[["Wan Jen Fan","afan@artmap.com.hk","中文"]]],["Arts News Network","未分類",1,1,0,0,0,[["Michelle Ng","michelle.ng@prismcreation.com","中文"]]],["Arturistic Hong Kong","未分類",1,1,0,0,0,[["（編輯部）","info@arturistic.hk","中文"]]],["Asia Times","未分類",1,1,0,0,0,[["（編輯部）","contact@atimes.com","中文"]]],["BBC World Service","未分類",1,1,0,0,0,[["（編輯部）","vivian.wu@bbc.co.uk","中文"]]],["Bauhinia Magazine","未分類",1,1,0,0,0,[["（編輯部）","info@baumag.com.hk","中文"]]],["BeautyExchange","未分類",3,2,0,0,0,[["Hazel","hazel@edgei.net","中文"],["Sona Tina","sona@edgei.net","中文"]]],["Bloomberg News","未分類",1,1,0,0,0,[["（編輯部）","hknews@bloomberg.net","中文"]]],["CNBC Asia","未分類",1,1,0,0,0,[["（編輯部）","emily.chan@cnbcasia.com","中文"]]],["CNN","未分類",1,1,0,0,1,[["（編輯部）","sinna.li@cnn.com","中文"]]],["Central News Agency (Taiwan)","未分類",1,1,0,0,0,[["（編輯部）","cnahk@cna.com.hk","中文"]]],["China Daily Asia Pacific","未分類",1,1,0,0,1,[["（編輯部）","office@chinadailyhk.com","英文"]]],["China Daily Hong Kong","未分類",1,1,0,0,1,[["Chitralekha Basu","basu@chinadailyhk.com","中文"]]],["D100","未分類",1,1,0,0,1,[["（編輯部）","info@d100.net","中文"]]],["DotDotNews","未分類",1,1,0,0,0,[["（編輯部）","contact@dotdotnews.com","中文"]]],["Dow Jones Newswires","未分類",1,1,0,0,0,[["（編輯部）","service@dowjones.com","中文"]]],["Economic Reporter","未分類",1,1,0,0,0,[["（編輯部）","edit@jdonline.com.hk","中文"]]],["Foodie (A Foodie World)","未分類",1,1,0,0,1,[["編輯部","info@afoodieworld.com","英文"]]],["Forbes Asia","未分類",1,1,0,0,1,[["（編輯部）","rolsen@forbes.com","中文"]]],["HKGPao.com","未分類",1,1,1,0,1,[["（編輯部）","info@hkgpao.com","中文"]]],["HK港生活","未分類",1,0,0,0,0,[]],["Hong Kong Moms","未分類",1,1,0,0,0,[["Kara Arnaudy","media@hongkongmoms.com.hk","中文"]]],["JIJI Press","未分類",1,1,0,0,0,[["（編輯部）","jiji@jiji.com.hk","中文"]]],["Jetso Guide 著數街","未分類",1,1,1,0,1,[["（編輯部）","hello@jetsoguide.com","中文"]]],["Jetsocome 優惠著數有獎遊戲情報","未分類",1,1,0,0,0,[["（編輯部）","info@jetsocome.net","中文"]]],["KONGGOK 港角","未分類",1,1,0,0,0,[["（編輯部）","general@konggokhk.com","中文"]]],["LINE TODAY Hong Kong","未分類",1,0,0,0,0,[]],["Lifestyle Asia Hong Kong","未分類",1,1,0,0,0,[["編輯部","lifestyleasiahk@apxluxury.com","中文"]]],["Lion Rock Daily","未分類",1,1,0,0,1,[["（編輯部）","hknews@lionrockdaily.com","中文"]]],["Localiiz","未分類",1,0,0,0,0,[["編輯部","","英文"]]],["MICHELIN Guide HK & Macau","未分類",1,1,0,0,0,[["編輯部","advertising@guide.michelin.com","英文"]]],["MONEY慳","未分類",1,1,0,0,0,[["（編輯部）","info@icorp.com.hk","中文"]]],["Mirror Post","未分類",1,1,0,0,0,[["（編輯部）","mpjb@mirrorpost.com.hk","中文"]]],["MonsterParent","未分類",1,1,0,0,0,[["（編輯部）","info@monsterparent.com","中文"]]],["NHK","未分類",1,1,0,0,0,[["（編輯部）","nhkmail@nhkhk.com","中文"]]],["Nikkei Asia","未分類",1,1,0,0,0,[["（編輯部）","coleman@nikkei.com.hk","英文"]]],["Nikkei Inc.","未分類",1,1,0,0,0,[["（編輯部）","takeshi.kihara@nex.nikkei.com","中文"]]],["Now新聞","未分類",1,1,0,0,0,[["新聞部","news@nowbnc.com","中文"]]],["POPsale","未分類",1,1,0,0,0,[["（編輯部）","info@popsalehk.com","中文"]]],["Phoenix Satellite Television","未分類",1,1,0,0,0,[["（編輯部）","hkdesk@pheonixtv.com","中文"]]],["Quamnet","未分類",1,1,0,0,0,[["（編輯部）","editorial@hk.quamnet.com","中文"]]],["Radio Free Asia","未分類",1,1,0,0,0,[["（編輯部）","leeto@rfa.org","中文"]]],["Radio Television Hong Kong (RTHK)","未分類",1,1,0,0,0,[["（編輯部）","cnews@rthk.gov.hk","中文"]]],["TMHK","未分類",1,1,0,0,1,[["（編輯部）","info@tmhk.org","中文"]]],["TVB 翡翠台","未分類",1,1,0,0,0,[["Mr Bill, Au Yeung","mail@unclebill.hk","中文"]]],["The Economist","未分類",1,1,0,0,0,[["（編輯部）","hkeditoral@economist.com","中文"]]],["The Loop HK","未分類",1,1,0,0,0,[["編輯部","edit@theloop.hk","英文"]]],["The New York Times","未分類",1,1,0,0,0,[["（編輯部）","asiapress@nytimes.com","中文"]]],["The Straits Times","未分類",1,1,0,0,0,[["（編輯部）","huangjy@sph.com.sg","中文"]]],["The Wall Street Journal","未分類",1,1,0,0,0,[["（編輯部）","wsj.ltrs@wsj.com","中文"]]],["Tiny Urban Kitchen","未分類",1,1,1,0,0,[["Jennifer Che","jen@tinyurbankitchen.com","英文"]]],["Vietnam News Agency","未分類",1,1,0,0,0,[["（編輯部）","vnaphk@vna.net.vn","中文"]]],["Xinhua News Agency","未分類",1,1,0,0,0,[["（編輯部）","chkjss@xinhua.org","中文"]]],["Youth.gov.hk","未分類",1,1,0,0,0,[["林城珠 小姐","sclam@eu.gov.hk","中文"]]],["kidults","未分類",1,1,0,0,0,[["程浩然","hoyin@cultmediahk.com","中文"]]],["mponline.hk","未分類",1,1,0,0,0,[["Jacky Tong","info@mponline.hk","中文"]]],["now新聞台（332）","未分類",1,1,0,0,0,[["（編輯部）","news@nowbnc.com","中文"]]],["now財經台（333）","未分類",1,1,0,0,0,[["（編輯部）","news@nowbnc.com","中文"]]],["«親子校園» ClassmateMagazine","未分類",1,0,0,0,0,[["Elaine Kwok","","中文"]]],["數學與科技","未分類",1,0,0,0,0,[["Ms Mui","","中文"]]],["新城電台","未分類",1,1,1,1,0,[["新聞部","generalnews@metroradio.com.hk","中文"]]],["旭茉JESSICA","未分類",1,1,0,0,0,[["編輯部","hkinfo@edipressemedia.com","中文"]]],["香港電台 RTHK","未分類",1,1,1,0,1,[["編輯部","cnews@rthk.hk","中文"]]],["01體育","體育運動",1,0,1,0,0,[]],["Emi Wong 王樂婷","體育運動",1,0,1,0,0,[]],["Fitz 運動．生活．玩樂","體育運動",1,0,1,0,0,[]],["HOY Sports","體育運動",1,0,1,0,0,[]],["Harbour Runners","體育運動",1,0,1,0,0,[]],["JumpShoot_HK","體育運動",1,0,1,0,0,[]],["Now Sports","體育運動",1,0,1,0,0,[]],["Sportaday.Club","體育運動",1,0,1,0,0,[]],["Sportsoho 運動版圖","體育運動",1,0,1,0,0,[]],["aa體Con叻","體育運動",1,0,1,0,0,[]],["中國香港足球總會","體育運動",1,0,1,0,0,[]],["星島體育","體育運動",1,0,1,0,0,[]],["睇體 ontv sports（東網）","體育運動",1,0,1,0,0,[]],["運動筆記 HK","體育運動",1,0,1,0,0,[]],["體港台 rthksports","體育運動",1,0,1,0,0,[]],["體路 Sportsroad","體育運動",1,0,1,0,0,[]]];
@@ -1244,6 +1444,150 @@ $('#again').onclick = function(){ location.reload(); };
 if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 </script>
+<script>
+/* ===== Firebean PR Portal — Step UI 增強（拖拉、字數、AI 改寫）===== */
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+
+  /* ---------- 字數 ---------- */
+  var ta = $('#text'), cc = $('#charcount');
+  function updCount(){ if (ta && cc) cc.textContent = (ta.value || '').length.toLocaleString(); }
+  if (ta){ ta.addEventListener('input', updCount); updCount(); }
+
+  /* ---------- 拖拉檔案 → #file ---------- */
+  function wireDrop(dropEl, inputEl, accept, onDone){
+    if (!dropEl || !inputEl) return;
+    ['dragenter','dragover'].forEach(function(ev){
+      dropEl.addEventListener(ev, function(e){ e.preventDefault(); dropEl.classList.add('hot'); });
+    });
+    ['dragleave','drop'].forEach(function(ev){
+      dropEl.addEventListener(ev, function(e){ e.preventDefault(); dropEl.classList.remove('hot'); });
+    });
+    dropEl.addEventListener('drop', function(e){
+      var files = Array.prototype.slice.call((e.dataTransfer || {}).files || []);
+      if (!files.length) return;
+      var ok = files.filter(function(f){ return !accept || accept.test(f.type) || accept.test(f.name); });
+      if (!ok.length){ dropEl.classList.add('hot'); return; }
+      try {
+        var dt = new DataTransfer();
+        ok.forEach(function(f){ dt.items.add(f); });
+        inputEl.files = dt.files;
+      } catch (x) {}
+      inputEl.dispatchEvent(new Event('change', { bubbles:true }));
+      dropEl.classList.add('done');
+      if (onDone) onDone(ok);
+    });
+  }
+
+  wireDrop($('#dropzone'), $('#file'), /\.(pdf|docx|txt|md)$/i, function(files){
+    var box = $('#flist');
+    if (box) box.innerHTML = files.map(function(f){
+      return '📎 ' + f.name + ' <span style="color:#5d6478">(' + Math.round(f.size/1024) + ' KB)</span>';
+    }).join('<br>');
+    // 純文字檔即時預覽頭 400 字
+    var t = files.filter(function(f){ return /\.(txt|md)$/i.test(f.name); })[0];
+    var prev = $('#docprev');
+    if (t && prev && ta){
+      var rd = new FileReader();
+      rd.onload = function(){
+        var s = String(rd.result || '');
+        if (!ta.value.trim()){ ta.value = s; updCount(); }
+        prev.innerHTML = '<div class="doctxt">' + esc(s.slice(0, 400)) +
+          (s.length > 400 ? '\n…（共 ' + s.length.toLocaleString() + ' 字）' : '') + '</div>';
+      };
+      rd.readAsText(t);
+    } else if (prev){
+      prev.innerHTML = '<div class="doctxt" style="color:#7d8399">已接收 ' + files.length +
+        ' 個檔案，AI 分析時會自動讀取內容。</div>';
+    }
+  });
+
+  wireDrop($('#carddrop'), $('#cardfile'), /^image\//i, function(files){
+    $('#carddrop').classList.add('done');
+  });
+
+  /* ---------- 貼上圖片 (Ctrl+V) ---------- */
+  document.addEventListener('paste', function(e){
+    var items = (e.clipboardData || {}).items || [];
+    for (var i = 0; i < items.length; i++){
+      if (items[i].type && items[i].type.indexOf('image') === 0){
+        var f = items[i].getAsFile();
+        if (!f) continue;
+        try {
+          var dt = new DataTransfer(); dt.items.add(f);
+          $('#cardfile').files = dt.files;
+        } catch (x) {}
+        $('#cardfile').dispatchEvent(new Event('change', { bubbles:true }));
+        $('#carddrop').classList.add('done');
+        e.preventDefault();
+        return;
+      }
+    }
+  });
+
+  /* ---------- AI 改寫 / 翻譯 ---------- */
+  var lastAI = '';
+  function esc(s){ return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function aiRun(mode, btn){
+    var text = (ta && ta.value || '').trim();
+    if (text.length < 40){
+      alert('請先貼上新聞稿內容（最少 40 字）');
+      return;
+    }
+    var btns = document.querySelectorAll('.ai-btn');
+    btns.forEach(function(b){ b.disabled = true; });
+    var stat = $('#aistat'), out = $('#aiout');
+    if (stat) stat.textContent = 'AI 改寫中…（約 10–25 秒）';
+    if (out) out.classList.add('hide');
+
+    api('POST', { action:'enhance', pin:PIN, text:text, mode:mode })
+      .then(function(d){
+        btns.forEach(function(b){ b.disabled = false; });
+        if (!d || !d.ok){
+          if (stat) stat.textContent = '❌ ' + ((d && d.error) || '失敗');
+          return;
+        }
+        lastAI = d.text || '';
+        if (stat) stat.textContent = '';
+        if ($('#aioutnote')) $('#aioutnote').textContent = d.note || '';
+        if ($('#aitext')) $('#aitext').textContent = lastAI;
+        if (out) out.classList.remove('hide');
+      })
+      .catch(function(err){
+        btns.forEach(function(b){ b.disabled = false; });
+        if (stat) stat.textContent = '❌ ' + err.message;
+      });
+  }
+
+  document.querySelectorAll('.ai-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){ aiRun(btn.getAttribute('data-mode'), btn); });
+  });
+  if ($('#aiuse')) $('#aiuse').addEventListener('click', function(){
+    if (!lastAI) return;
+    if (!confirm('用 AI 版本取代現時的新聞稿內容？（原文會被覆蓋，可用 Ctrl+Z 還原）')) return;
+    ta.value = lastAI; updCount();
+    ta.focus();
+  });
+  if ($('#aiclear')) $('#aiclear').addEventListener('click', function(){
+    $('#aiout').classList.add('hide'); lastAI = '';
+  });
+
+  /* ---------- 拖放區狀態：已有檔就標記完成 ---------- */
+  ['#file','#cardfile'].forEach(function(sel){
+    var el = $(sel);
+    if (el) el.addEventListener('change', function(){
+      if (el.files && el.files.length){
+        var d = el.closest('.drop');
+        if (d) d.classList.add('done');
+      }
+    });
+  });
+})();
+</script>
+
+
 </body>
 </html>
 
