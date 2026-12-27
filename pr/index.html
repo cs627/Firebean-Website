@@ -167,7 +167,8 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
 .fblogo span{color:#e8462c}
 .fbtag{margin-top:10px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;
   color:#8a90a2;font-weight:600}
-@media(max-width:640px){ .fbtag{letter-spacing:.16em;font-size:11.5px} }
+@media(max-width:640px){
+ .fbtag{letter-spacing:.16em;font-size:11.5px} }
 
 /* ============ 步驟卡 ============ */
 .step{margin:20px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;
@@ -191,7 +192,12 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px 22px 6px}
 @media(max-width:980px){ .grid3{grid-template-columns:1fr} }
 .col{display:flex;flex-direction:column;min-width:0}
-.colttl{font-size:12.6px;font-weight:700;color:#c8cede;margin-bottom:9px;letter-spacing:.02em}
+.colttl{font-size:19px;font-weight:800;color:#fff;margin-bottom:13px;letter-spacing:.01em;line-height:1.3}
+/* 手機：欄標題稍為收細，但仍然大字粗體 */
+@media(max-width:640px){
+  .colttl{font-size:16.5px;font-weight:800;margin-bottom:11px}
+}
+
 
 /* 拖拉區 */
 .drop{position:relative;border:2px dashed #333a4a;border-radius:12px;padding:26px 14px;
@@ -283,7 +289,7 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
     <div class="grid3">
       <!-- 左：文件 -->
       <div class="col">
-        <div class="colttl">📄 新聞稿文件</div>
+        <div class="colttl">新聞稿文件</div>
         <div class="drop" id="dropzone">
           <div class="dropico">⬆️</div>
           <div class="droptxt">拖放檔案到此<br><span>或按此選擇</span></div>
@@ -298,7 +304,7 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
 
       <!-- 中：文字 -->
       <div class="col">
-        <div class="colttl">✍️ 新聞稿內容</div>
+        <div class="colttl">新聞稿內容</div>
         <textarea id="text" class="bigtext"
           placeholder="直接貼上新聞稿／活動資料全文…&#10;&#10;例：&#10;Outback Steakhouse 夏日炭烤企劃發佈會&#10;日期：2027年1月15日&#10;時間：下午3時&#10;地點：銅鑼灣分店&#10;內容：…"></textarea>
         <div class="counter"><span id="charcount">0</span> 字</div>
@@ -306,7 +312,7 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
 
       <!-- 右：視覺 -->
       <div class="col">
-        <div class="colttl">🖼 邀請卡視覺</div>
+        <div class="colttl">邀請卡視覺</div>
         <div class="drop dropimg" id="carddrop">
           <div class="dropico">🖼</div>
           <div class="droptxt">拖放或貼上圖片<br><span>（Ctrl+V 也可）</span></div>
