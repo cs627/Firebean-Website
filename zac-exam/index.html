@@ -940,8 +940,9 @@ function learn(code,idx){
   } else {
     body=(q.parts||[]).map(pt=>{
       const key=q.id+':'+pt.label;
+      const qtext=(pt.stem||'').trim()?`<div class="pq"><b class="ql">Question</b>${fmt(pt.stem)}</div>`:'';
       return `<div class="part"><div class="part-lbl">${esc(pt.label)} · ${pt.marks} marks</div>
-        <div class="stem" style="font-size:15px">${fmt(pt.stem||'')}</div>${figHtml(pt.figure)}
+        ${qtext}${figHtml(pt.figure)}
         <div class="teach"><h4>Your answer</h4><div class="zans">${hlText(ans[key]||'(blank)',aiEntry(s,key))}</div></div>
         ${aiScheme(pt,key,s,s.ans[key])}</div>`;
     }).join('');
