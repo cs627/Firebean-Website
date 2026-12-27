@@ -561,6 +561,8 @@ function home(){
       <button class="btn sm ghost" onclick="resetAll()">Reset all</button>
     </header>
     <div class="grid">${cards}</div>
+    <h2 style="margin:32px 0 10px">📋 已完成試卷 · saved results <span id="homerecnote" style="font-size:12px;color:var(--dim);font-weight:400"></span></h2>
+    <div id="homerecs">${homeRecs()}</div>
     <p style="color:var(--dim);font-size:13px;margin-top:26px;line-height:1.8">
       Each paper runs on the real exam duration from the school timetable. Multiple choice is marked automatically.
       Short and long answers are marked against the official-style mark scheme — tick the points you actually earned.
@@ -569,6 +571,13 @@ function home(){
     <p id="bfnote" style="color:var(--ok);font-size:13px;margin-top:6px"></p>
   </div>`;
   backfillCloud();
+  const note=document.getElementById('homerecnote');
+  if(note) note.textContent='· ☁️ syncing…';
+  cloudPull(n=>{
+    const z=document.getElementById('homerecs'); if(z) z.innerHTML=homeRecs();
+    const el=document.getElementById('homerecnote');
+    if(el) el.textContent='· ☁️ '+((S.records||[]).length)+' saved';
+  });
 }
 
 /* ============ EXAM ============ */
@@ -1019,6 +1028,28 @@ function pinGate(){
     <div style="margin-top:12px"><button class="btn sm ghost" onclick="location.hash='/'">← Back</button></div>
   </div>`;
   document.getElementById('pin').addEventListener('keydown',e=>{if(e.key==='Enter')tryPin()});
+}
+
+function homeRecs(){
+  const recs=(S.records||[]).slice().sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));
+  if(!recs.length){
+    return `<div class="empty"><b>未有完成嘅試卷</b><br>
+      Zac 做完試卷，成績會自動出現喺呢度 —— 隨時撳「Go through」重溫每一題。</div>`;
+  }
+  return recs.map(r=>{
+    const t=recTotals(r);
+    const when=new Date(r.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    const pc=pct(t.total,t.max);
+    return `<div class="result" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="min-width:180px"><b style="font-size:16px">${esc(r.subject)}</b>
+        <div class="grade">${when} · MC ${r.mc}/${r.mcMax}</div></div>
+      <div><span class="big" style="font-size:26px">${t.total}</span><span style="color:var(--dim);font-size:15px">/${t.max}</span></div>
+      <div class="grade" style="color:${pc>=50?'var(--ok)':'var(--bad)'};font-weight:700;font-size:15px">${pc}%</div>
+      <div style="flex:1"></div>
+      <button class="btn sm primary" onclick="location.hash='/view/${r.id}'">Go through ▶</button>
+      <button class="btn sm ghost" onclick="location.hash='/parent/rec/${r.id}'">Detailed</button>
+    </div>`;
+  }).join('');
 }
 
 function recRows(){
