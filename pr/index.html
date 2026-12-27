@@ -958,6 +958,13 @@ $('#again').onclick = function(){ location.reload(); };
   font-weight:600;display:none;box-shadow:0 8px 26px rgba(0,0,0,.5)}
 #cdtoast.err{background:#4a1e1e;color:#ff9090}
 #cdtoast.on{display:block}
+.lt{display:inline-block;padding:2px 6px;border-radius:5px;font-size:10px;font-weight:600;white-space:nowrap}
+.lt-具名-個人信箱{background:#14432c;color:#4ade80}
+.lt-具名-部門信箱{background:#1e4a3a;color:#6fd6a0}
+.lt-具名-無信箱{background:#3a3a10;color:#d0d060}
+.lt-部門信箱{background:#1e3a5f;color:#7fb2ff}
+.lt-只有社交{background:#3a2a10;color:#e0a060}
+.lt-缺聯絡{background:#3a1e1e;color:#e08080}
 </style>
 
 <div id="cdbtn">📇 聯絡人名錄</div>
@@ -983,6 +990,15 @@ $('#again').onclick = function(){ location.reload(); };
         <option>已離職</option><option>已停用</option>
       </select>
       <select id="cdbeat"><option value="">全部 Beat</option></select>
+      <select id="cdlt">
+        <option value="">全部聯絡類型</option>
+        <option>具名-個人信箱</option>
+        <option>具名-部門信箱</option>
+        <option>具名-無信箱</option>
+        <option>部門信箱</option>
+        <option>只有社交</option>
+        <option>缺聯絡</option>
+      </select>
       <button class="ghost" id="cdreload" type="button" style="font-size:13px">↻ 重載</button>
     </div>
     <div id="cdmeta">載入中…</div>
@@ -991,7 +1007,7 @@ $('#again').onclick = function(){ location.reload(); };
         <thead><tr>
           <th style="width:62px">ID</th><th style="width:170px">媒體</th><th style="width:110px">姓名</th>
           <th style="width:100px">職位</th><th style="width:180px">Email</th><th style="width:100px">電話</th>
-          <th style="width:74px">狀態</th><th style="width:88px">最後接觸</th><th style="width:190px">動作</th>
+          <th style="width:74px">狀態</th><th style="width:104px">聯絡類型</th><th style="width:88px">最後接觸</th><th style="width:190px">動作</th>
         </tr></thead>
         <tbody id="cdrows"></tbody>
       </table>
@@ -1086,17 +1102,21 @@ $('#again').onclick = function(){ location.reload(); };
     var q = ($('#cdq').value || '').toLowerCase().trim();
     var st = $('#cdst').value;
     var beat = $('#cdbeat').value;
+    var lt = ($('#cdlt') || {}).value || '';
     var rows = CD.rows.filter(function(r){
       if (st && (r.狀態 || '') !== st) return false;
       if (beat && (r.Beat分類 || '') !== beat) return false;
+      if (lt && (r.聯絡類型 || '') !== lt) return false;
       if (q){
         var hay = [r.媒體,r.姓名,r.Email,r.IG,r.職位,r.Beat分類,r.電話].join(' ').toLowerCase();
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
     });
+    var named = rows.filter(function(r){ return (r.聯絡類型 || '').indexOf('具名') === 0; }).length;
     $('#cdmeta').textContent = '顯示 ' + rows.length + ' / ' + CD.rows.length + ' 個聯絡人'
-      + (st || beat || q ? '（已篩選）' : '');
+      + '（其中具名 ' + named + ' 個）'
+      + (st || beat || lt || q ? '　·　已篩選' : '');
     var html = rows.map(function(r){
       var cls = 'st-' + (r.狀態 || '待聯絡');
       return '<tr data-id="' + e(r.id) + '">'
@@ -1107,6 +1127,7 @@ $('#again').onclick = function(){ location.reload(); };
         + '<td class="em">' + e((r.Email || '').substring(0,32)) + '</td>'
         + '<td style="font-size:11.5px">' + e(r.電話 || '') + '</td>'
         + '<td><span class="cdtag ' + cls + '">' + e(r.狀態 || '') + '</span></td>'
+        + '<td><span class="lt lt-' + (r.聯絡類型 || '缺聯絡') + '">' + e(r.聯絡類型 || '—') + '</span></td>'
         + '<td style="font-size:11px;color:#8a90a2">' + e(r.最後接觸 || '') + '</td>'
         + '<td>' + actionLinks(r)
         + '<span class="cdico" title="編輯" data-act="edit" style="background:#243024">✏️</span>'
@@ -1201,6 +1222,7 @@ $('#again').onclick = function(){ location.reload(); };
   $('#cdq').oninput = render;
   $('#cdst').onchange = render;
   $('#cdbeat').onchange = render;
+  if ($('#cdlt')) $('#cdlt').onchange = render;
   $('#cdrows').onclick = function(ev){
     var el = ev.target.closest('[data-act]');
     if (!el) return;
