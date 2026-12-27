@@ -1440,13 +1440,17 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
   // ---- wire up ----
   $('#cdbtn').onclick = function(){
     $('#cdov').classList.add('on');
-    document.body.classList.add('cd-open');   // 收起浮動按鈕，免擋住面板頂部
+    document.body.classList.add('cd-open');
+    // 直接落 inline display:none —— CSS 選擇器曾出現被覆蓋嘅情況，inline 一定生效，
+    // 確保浮動按鈕唔會浮在面板上蓋住「+ 新增聯絡人」同「↻ 重載」。
+    this.style.display = 'none';
     if (!CD.loaded) load();
   };
   $('#cdclose').onclick = function(){
     $('#cdov').classList.remove('on');
     $('#cdfrm').classList.remove('on');
     document.body.classList.remove('cd-open');
+    $('#cdbtn').style.display = '';            // 恢復浮動按鈕
   };
   $('#cdreload').onclick = load;
   $('#cdadd').onclick = function(){ openForm(null); };
@@ -1470,6 +1474,7 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
       $('#cdov').classList.remove('on');
       $('#cdfrm').classList.remove('on');
       document.body.classList.remove('cd-open');
+      $('#cdbtn').style.display = '';
     }
   });
 })();
