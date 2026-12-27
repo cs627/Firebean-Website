@@ -1118,7 +1118,7 @@ $('#again').onclick = function(){ location.reload(); };
 
   function load(){
     $('#cdmeta').textContent = '載入中…';
-    call({ action:'listcontacts', pin:PIN, limit:500, include_dead:false })
+    call({ action:'listcontacts', pin:PIN, limit:2000, include_dead:false })
       .then(function(d){
         if (!d || !d.ok){ toast('載入失敗：' + ((d && d.error) || '未知'), 1); return; }
         CD.rows = d.rows || [];
