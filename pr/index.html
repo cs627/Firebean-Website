@@ -903,6 +903,319 @@ $('#send').onclick = function(){
 $('#again').onclick = function(){ location.reload(); };
 </script>
 
+<!-- CD-PANEL -->
+<!-- ===== 聯絡人名錄 Contact Directory — added 2026-12-27 ===== -->
+<style>
+#cdbtn{position:fixed;right:18px;bottom:18px;z-index:900;background:linear-gradient(135deg,#e8462c,#ff7a45);
+  color:#fff;font-weight:700;font-size:13.5px;padding:12px 18px;border-radius:999px;cursor:pointer;
+  box-shadow:0 6px 22px rgba(232,70,44,.45);user-select:none;letter-spacing:.3px}
+#cdbtn:hover{transform:translateY(-1px)}
+#cdov{position:fixed;inset:0;background:rgba(8,10,16,.86);z-index:1000;display:none;overflow:auto;padding:20px}
+#cdov.on{display:block}
+#cdwrap{max-width:1440px;margin:0 auto;background:#12141c;border:1px solid #2a2d3a;border-radius:14px;overflow:hidden}
+#cdhead{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #2a2d3a;
+  background:linear-gradient(180deg,#191c26,#12141c);flex-wrap:wrap}
+#cdhead h2{margin:0;font-size:16px;color:#fff;font-weight:700}
+#cdhead .sp{flex:1}
+#cdbody{padding:14px 20px 22px}
+#cdfilters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+#cdfilters input,#cdfilters select{background:#0d0f16;border:1px solid #2f3342;color:#e8eaf0;
+  border-radius:8px;padding:9px 11px;font-size:13px;font-family:inherit}
+#cdfilters input{flex:1;min-width:200px}
+#cdmeta{font-size:12px;color:#8a90a2;margin-bottom:9px}
+#cdtable{width:100%;border-collapse:collapse;font-size:12.5px;color:#d6dae6}
+#cdtable th{text-align:left;padding:8px 7px;border-bottom:1px solid #2a2d3a;color:#8a90a2;
+  font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;position:sticky;top:0;background:#12141c}
+#cdtable td{padding:7px;border-bottom:1px solid #1d2029;vertical-align:middle}
+#cdtable tr:hover td{background:#171a23}
+#cdtable .nm{color:#fff;font-weight:600}
+#cdtable .md{color:#b8bece}
+#cdtable .em{font-family:ui-monospace,monospace;font-size:11.5px;color:#7fb2ff}
+.cdtag{display:inline-block;padding:2px 7px;border-radius:5px;font-size:10.5px;font-weight:600}
+.st-待聯絡{background:#2b3040;color:#a8b0c4}.st-已發送{background:#1e3a5f;color:#7fb2ff}
+.st-已回覆{background:#1e4a3a;color:#6fd6a0}.st-已確認{background:#14432c;color:#4ade80}
+.st-已出席{background:#3d3410;color:#f0c060}.st-需跟進{background:#4a2a10;color:#ffa060}
+.st-已拒絕{background:#4a1e1e;color:#ff8080}.st-退信{background:#3a1e1e;color:#e07070}
+.st-缺聯絡{background:#2b3040;color:#8890a4}.st-已離職{background:#42203a;color:#d090cc}
+.st-已停用{background:#241820;color:#7a6070}.st-可用{background:#2b3040;color:#a8b0c4}
+.st-待審核{background:#3a2f10;color:#e0c060}
+.cdico{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+  border-radius:6px;background:#1d2130;margin-right:3px;cursor:pointer;font-size:13px;
+  border:1px solid #2a2f3e;text-decoration:none;transition:.12s}
+.cdico:hover{background:#2a3040;transform:scale(1.1)}
+.cdico.off{opacity:.22;pointer-events:none}
+#cdfrm{display:none;padding:16px 20px 22px;border-top:1px solid #2a2d3a;background:#0f1119}
+#cdfrm.on{display:block}
+#cdfrm .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px}
+#cdfrm label{display:block;font-size:11.5px;color:#8a90a2;margin-bottom:4px}
+#cdfrm input,#cdfrm select,#cdfrm textarea{width:100%;background:#0d0f16;border:1px solid #2f3342;
+  color:#e8eaf0;border-radius:7px;padding:8px 10px;font-size:13px;font-family:inherit;box-sizing:border-box}
+#cdfrm textarea{min-height:62px;resize:vertical}
+#cdfrm .req{color:#ff7a45}
+#cdfrm .acts{margin-top:14px;display:flex;gap:9px}
+#cdtoast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:1200;
+  background:#14432c;color:#4ade80;padding:11px 20px;border-radius:9px;font-size:13px;
+  font-weight:600;display:none;box-shadow:0 8px 26px rgba(0,0,0,.5)}
+#cdtoast.err{background:#4a1e1e;color:#ff9090}
+#cdtoast.on{display:block}
+</style>
+
+<div id="cdbtn">📇 聯絡人名錄</div>
+<div id="cdtoast"></div>
+
+<div id="cdov">
+ <div id="cdwrap">
+  <div id="cdhead">
+    <h2>📇 媒體聯絡人名錄</h2>
+    <span style="font-size:11.5px;color:#8a90a2">PT 可直接新增／編輯，會即時寫入 Google Sheet</span>
+    <span class="sp"></span>
+    <button class="ghost" id="cdadd" type="button" style="font-size:13px">＋ 新增聯絡人</button>
+    <button class="ghost" id="cdclose" type="button" style="font-size:13px">✕ 關閉</button>
+  </div>
+  <div id="cdbody">
+    <div id="cdfilters">
+      <input id="cdq" placeholder="搜尋 媒體 / 姓名 / Email / IG / 職位…" autocomplete="off">
+      <select id="cdst">
+        <option value="">全部狀態</option>
+        <option>待聯絡</option><option>已發送</option><option>已回覆</option>
+        <option>已確認</option><option>已出席</option><option>需跟進</option>
+        <option>已拒絕</option><option>退信</option><option>缺聯絡</option>
+        <option>已離職</option><option>已停用</option>
+      </select>
+      <select id="cdbeat"><option value="">全部 Beat</option></select>
+      <button class="ghost" id="cdreload" type="button" style="font-size:13px">↻ 重載</button>
+    </div>
+    <div id="cdmeta">載入中…</div>
+    <div style="max-height:56vh;overflow:auto;border:1px solid #22262f;border-radius:9px">
+      <table id="cdtable">
+        <thead><tr>
+          <th style="width:62px">ID</th><th style="width:170px">媒體</th><th style="width:110px">姓名</th>
+          <th style="width:100px">職位</th><th style="width:180px">Email</th><th style="width:100px">電話</th>
+          <th style="width:74px">狀態</th><th style="width:88px">最後接觸</th><th style="width:190px">動作</th>
+        </tr></thead>
+        <tbody id="cdrows"></tbody>
+      </table>
+    </div>
+  </div>
+  <div id="cdfrm">
+    <div style="font-size:13.5px;color:#fff;font-weight:700;margin-bottom:12px" id="cdfrmttl">新增聯絡人</div>
+    <div class="grid">
+      <div><label>媒體 <span class="req">*</span></label><input id="f_媒體" placeholder="例：U Magazine"></div>
+      <div><label>姓名</label><input id="f_姓名" placeholder="例：陳小明"></div>
+      <div><label>職位</label><input id="f_職位" placeholder="例：Editor"></div>
+      <div><label>Email</label><input id="f_Email" placeholder="editor@example.com"></div>
+      <div><label>電話</label><input id="f_電話" placeholder="9123 4567"></div>
+      <div><label>WhatsApp</label><input id="f_WhatsApp" placeholder="85291234567"></div>
+      <div><label>Instagram</label><input id="f_IG" placeholder="@handle"></div>
+      <div><label>Facebook</label><input id="f_FB" placeholder="page 名或 URL"></div>
+      <div><label>Threads</label><input id="f_Threads" placeholder="@handle"></div>
+      <div><label>LinkedIn</label><input id="f_LinkedIn" placeholder="handle 或 URL"></div>
+      <div><label>大分類</label><select id="f_大分類">
+        <option>生活品牌</option><option>港聞</option><option>娛樂</option><option>親子</option>
+        <option>教育</option><option>醫</option><option>經濟</option><option>科技</option>
+        <option>KOL／個人</option><option>未分類</option></select></div>
+      <div><label>媒體類型</label><select id="f_媒體類型">
+        <option>網媒</option><option>報紙</option><option>雜誌</option><option>電視</option>
+        <option>電台</option><option>通訊社</option><option>KOL/自媒體</option><option>未分類</option></select></div>
+      <div><label>Beat 分類</label><input id="f_Beat分類" placeholder="例：飲食"></div>
+      <div><label>優先級</label><select id="f_優先級"><option>B</option><option>A</option><option>C</option></select></div>
+      <div><label>語言</label><select id="f_語言"><option>中文</option><option>英文</option><option>中英</option></select></div>
+      <div><label>狀態</label><select id="f_狀態">
+        <option>待聯絡</option><option>已發送</option><option>已回覆</option><option>已確認</option>
+        <option>已出席</option><option>需跟進</option><option>已拒絕</option><option>退信</option>
+        <option>缺聯絡</option><option>已離職</option><option>已停用</option></select></div>
+    </div>
+    <div style="margin-top:11px"><label>備註</label><textarea id="f_備註"
+      placeholder="例：2026-12-27 WhatsApp 確認出席，要 2 個位"></textarea></div>
+    <div class="acts">
+      <button id="cdsave">儲存</button>
+      <button class="ghost" id="cdcancel" type="button">取消</button>
+      <span style="font-size:11.5px;color:#8a90a2;align-self:center" id="cdfrmhint"></span>
+    </div>
+  </div>
+ </div>
+</div>
+
+<script>
+(function(){
+  var CD = { rows: [], editing: null, loaded: false };
+
+  function $(s){ return document.querySelector(s); }
+  function toast(msg, isErr){
+    var t = $('#cdtoast'); t.textContent = msg;
+    t.className = 'on' + (isErr ? ' err' : '');
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.className = ''; }, 3600);
+  }
+  function e(s){ return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  // Reuse the portal's own api() — it already handles the text/plain CORS trick
+  // that Apps Script requires (application/json triggers a preflight Apps Script
+  // does not answer).
+  function call(payload){
+    return api('POST', payload);
+  }
+
+  function actionLinks(r){
+    var L = r.links || {}, out = [];
+    var mail = r.Email ? 'mailto:' + encodeURIComponent(r.Email) : '';
+    out.push(mail
+      ? '<a class="cdico" title="寄 Email" href="' + mail + '">📧</a>'
+      : '<span class="cdico off" title="冇 email">📧</span>');
+    out.push(L.ig
+      ? '<a class="cdico" title="Instagram DM" target="_blank" href="' + L.ig + '">💬</a>'
+      : '<span class="cdico off" title="冇 IG">💬</span>');
+    out.push(L.whatsapp
+      ? '<a class="cdico" title="WhatsApp" target="_blank" href="' + L.whatsapp + '">🟢</a>'
+      : '<span class="cdico off" title="冇電話">🟢</span>');
+    out.push(L.fb
+      ? '<a class="cdico" title="Facebook Messenger" target="_blank" href="' + L.fb + '">📘</a>'
+      : (L.fbSearch
+        ? '<a class="cdico" title="Facebook 搜尋媒體" target="_blank" href="' + L.fbSearch + '">🔎</a>'
+        : '<span class="cdico off" title="冇 FB">📘</span>'));
+    out.push(L.linkedin
+      ? '<a class="cdico" title="LinkedIn" target="_blank" href="' + L.linkedin + '">💼</a>'
+      : '<span class="cdico off" title="冇 LinkedIn">💼</span>');
+    out.push(L.threads
+      ? '<a class="cdico" title="Threads" target="_blank" href="' + L.threads + '">🧵</a>'
+      : '<span class="cdico off" title="冇 Threads">🧵</span>');
+    return out.join('');
+  }
+
+  function render(){
+    var q = ($('#cdq').value || '').toLowerCase().trim();
+    var st = $('#cdst').value;
+    var beat = $('#cdbeat').value;
+    var rows = CD.rows.filter(function(r){
+      if (st && (r.狀態 || '') !== st) return false;
+      if (beat && (r.Beat分類 || '') !== beat) return false;
+      if (q){
+        var hay = [r.媒體,r.姓名,r.Email,r.IG,r.職位,r.Beat分類,r.電話].join(' ').toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    $('#cdmeta').textContent = '顯示 ' + rows.length + ' / ' + CD.rows.length + ' 個聯絡人'
+      + (st || beat || q ? '（已篩選）' : '');
+    var html = rows.map(function(r){
+      var cls = 'st-' + (r.狀態 || '待聯絡');
+      return '<tr data-id="' + e(r.id) + '">'
+        + '<td style="font-family:ui-monospace,monospace;font-size:11px;color:#6b7285">' + e(r.id) + '</td>'
+        + '<td class="md">' + e(r.媒體) + '</td>'
+        + '<td class="nm">' + e(r.姓名 || '—') + '</td>'
+        + '<td style="font-size:11.5px;color:#9aa2b4">' + e((r.職位 || '').substring(0,22)) + '</td>'
+        + '<td class="em">' + e((r.Email || '').substring(0,32)) + '</td>'
+        + '<td style="font-size:11.5px">' + e(r.電話 || '') + '</td>'
+        + '<td><span class="cdtag ' + cls + '">' + e(r.狀態 || '') + '</span></td>'
+        + '<td style="font-size:11px;color:#8a90a2">' + e(r.最後接觸 || '') + '</td>'
+        + '<td>' + actionLinks(r)
+        + '<span class="cdico" title="編輯" data-act="edit" style="background:#243024">✏️</span>'
+        + '<span class="cdico" title="停用（移去已停用）" data-act="arch" style="background:#34202a">🗑</span>'
+        + '</td></tr>';
+    }).join('');
+    $('#cdrows').innerHTML = html || '<tr><td colspan="9" style="padding:26px;text-align:center;color:#6b7285">冇符合嘅聯絡人</td></tr>';
+  }
+
+  function load(){
+    $('#cdmeta').textContent = '載入中…';
+    call({ action:'listcontacts', pin:PIN, limit:500, include_dead:false })
+      .then(function(d){
+        if (!d || !d.ok){ toast('載入失敗：' + ((d && d.error) || '未知'), 1); return; }
+        CD.rows = d.rows || [];
+        CD.loaded = true;
+        var beats = {};
+        CD.rows.forEach(function(r){ if (r.Beat分類) beats[r.Beat分類] = 1; });
+        var sel = $('#cdbeat');
+        sel.innerHTML = '<option value="">全部 Beat</option>' +
+          Object.keys(beats).sort().map(function(b){ return '<option>' + e(b) + '</option>'; }).join('');
+        render();
+      })
+      .catch(function(err){ toast('載入失敗：' + err.message, 1); });
+  }
+
+  function openForm(row){
+    CD.editing = row || null;
+    $('#cdfrmttl').textContent = row ? ('編輯 ' + row.id + ' — ' + row.媒體) : '新增聯絡人';
+    $('#cdfrmhint').textContent = row ? '' : '媒體必須填寫，Email 或電話最少填一個';
+    ['媒體','姓名','職位','Email','電話','WhatsApp','IG','FB','Threads','LinkedIn','Beat分類','備註']
+      .forEach(function(k){ $('#f_' + k).value = row ? (row[k] || '') : ''; });
+    ['大分類','媒體類型','優先級','語言','狀態'].forEach(function(k){
+      $('#f_' + k).value = row ? (row[k] || $('#f_' + k).options[0].value) : $('#f_' + k).options[0].value;
+    });
+    $('#cdfrm').classList.add('on');
+    $('#f_媒體').focus();
+  }
+
+  function save(){
+    var fields = {};
+    ['媒體','姓名','職位','Email','電話','WhatsApp','IG','FB','Threads','LinkedIn',
+     '大分類','媒體類型','Beat分類','優先級','語言','狀態','備註']
+      .forEach(function(k){ fields[k] = $('#f_' + k).value.trim(); });
+    if (!fields['媒體']){ toast('媒體名稱必須填寫', 1); return; }
+    if (!fields['Email'] && !fields['電話'] && !fields['WhatsApp']){
+      toast('Email 或電話最少填一個', 1); return;
+    }
+    var payload;
+    if (CD.editing){
+      payload = { action:'updatecontact', pin:PIN, id:CD.editing.id, fields:fields };
+    } else {
+      payload = { action:'addcontact', pin:PIN, contact:fields };
+    }
+    $('#cdsave').disabled = true;
+    call(payload).then(function(d){
+      $('#cdsave').disabled = false;
+      if (!d || !d.ok){
+        var msg = (d && d.error) || '未知錯誤';
+        if (d && d.duplicate) msg += '（現有 ' + d.duplicate.id + '：' + (d.duplicate.媒體||'') + ' ' + (d.duplicate.姓名||'') + '）';
+        toast(msg, 1); return;
+      }
+      toast(CD.editing ? ('已更新 ' + CD.editing.id) : ('已新增 ' + d.id + ' → 已寫入 Google Sheet'));
+      $('#cdfrm').classList.remove('on');
+      load();
+    }).catch(function(err){
+      $('#cdsave').disabled = false;
+      toast('儲存失敗：' + err.message, 1);
+    });
+  }
+
+  function archive(id, label){
+    if (!confirm('確定停用 ' + id + '（' + label + '）？\n會抄去「已停用」tab 並將狀態改為「已停用」，唔會真刪。')) return;
+    call({ action:'archivecontact', pin:PIN, id:id, reason:'Webapp 手動停用' })
+      .then(function(d){
+        if (!d || !d.ok){ toast('停用失敗：' + ((d && d.error) || ''), 1); return; }
+        toast('已停用 ' + id + '（已移去「已停用」tab）');
+        load();
+      });
+  }
+
+  // ---- wire up ----
+  $('#cdbtn').onclick = function(){
+    $('#cdov').classList.add('on');
+    if (!CD.loaded) load();
+  };
+  $('#cdclose').onclick = function(){ $('#cdov').classList.remove('on'); $('#cdfrm').classList.remove('on'); };
+  $('#cdreload').onclick = load;
+  $('#cdadd').onclick = function(){ openForm(null); };
+  $('#cdcancel').onclick = function(){ $('#cdfrm').classList.remove('on'); };
+  $('#cdsave').onclick = save;
+  $('#cdq').oninput = render;
+  $('#cdst').onchange = render;
+  $('#cdbeat').onchange = render;
+  $('#cdrows').onclick = function(ev){
+    var el = ev.target.closest('[data-act]');
+    if (!el) return;
+    var tr = el.closest('tr'), id = tr.getAttribute('data-id');
+    var row = CD.rows.filter(function(r){ return r.id === id; })[0];
+    if (!row) return;
+    if (el.getAttribute('data-act') === 'edit') openForm(row);
+    if (el.getAttribute('data-act') === 'arch') archive(id, row.媒體 + ' ' + (row.姓名 || ''));
+  };
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape'){ $('#cdov').classList.remove('on'); $('#cdfrm').classList.remove('on'); }
+  });
+})();
+</script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script>
