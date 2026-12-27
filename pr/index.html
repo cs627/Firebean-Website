@@ -149,8 +149,9 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
     <h2>① 提交新聞稿 / 活動資料</h2>
     <p class="why">支援 PDF、Word (.docx)、純文字。AI 會讀取內容、抽取活動資料，並配對相關媒體。</p>
     <div class="row" style="margin-bottom:12px">
-      <input type="file" id="file" accept=".pdf,.docx,.txt,.md">
+      <input type="file" id="file" accept=".pdf,.docx,.txt,.md" multiple>
       <span style="color:var(--dim);font-size:12.5px" id="fstat"></span>
+      <div id="flist" style="font-size:12px;color:var(--dim);margin-top:6px;line-height:1.6"></div>
     </div>
     <textarea id="text" placeholder="或者直接貼上新聞稿內容…"></textarea>
     <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
@@ -454,18 +455,39 @@ function readDocx(file){
   }).then(function(r){ return r.value; });
 }
 $('#file').addEventListener('change', function(){
-  var f = this.files[0]; if(!f) return;
+  var files = Array.prototype.slice.call(this.files || []);
+  if(!files.length) return;
   $('#fstat').textContent = '讀取中…';
-  var p;
-  if(/\.pdf$/i.test(f.name))       p = readPdf(f);
-  else if(/\.docx$/i.test(f.name)) p = readDocx(f);
-  else                             p = f.text();
-  p.then(function(t){
-    $('#text').value = t.trim();
-    $('#fstat').textContent = '已讀取 ' + t.trim().length + ' 字元';
-  }).catch(function(e){
-    $('#fstat').textContent = '讀取失敗，請直接貼上內容';
-    console.error(e);
+  $('#flist').innerHTML = '';
+  // A press kit usually arrives as several documents (release + fact sheet + schedule), so read
+  // them all and join them in the order chosen — the AI then sees one combined brief.
+  Promise.all(files.map(function(f){
+    var p;
+    if(/\.pdf$/i.test(f.name))       p = readPdf(f);
+    else if(/\.docx$/i.test(f.name)) p = readDocx(f);
+    else                             p = f.text();
+    return p.then(function(t){
+      return { name: f.name, ok: true, text: (t || '').trim() };
+    }).catch(function(e){
+      console.error(f.name, e);
+      return { name: f.name, ok: false, text: '' };
+    });
+  })).then(function(res){
+    var okFiles = res.filter(function(r){ return r.ok && r.text; });
+    var joined = okFiles.map(function(r){
+      return '===== ' + r.name + ' =====\n' + r.text;
+    }).join('\n\n');
+    $('#text').value = joined;
+    var total = joined.length;
+    $('#fstat').textContent = okFiles.length === res.length
+      ? '已讀取 ' + res.length + ' 個檔案 · ' + total + ' 字元'
+      : '已讀取 ' + okFiles.length + '/' + res.length + ' 個檔案 · ' + total + ' 字元';
+    $('#flist').innerHTML = res.map(function(r){
+      return '<div>' + (r.ok ? '✔' : '✘') + ' ' + esc(r.name)
+        + (r.ok ? ' <span style="color:#6b6b78">(' + r.text.length + ' 字)</span>' : ' 讀取失敗') 
+        + '</div>';
+    }).join('');
+    if(!okFiles.length) $('#fstat').textContent = '讀取失敗，請直接貼上內容';
   });
 });
 
