@@ -254,6 +254,17 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
 .beatrow{padding:14px 22px 4px}
 .bigbtn{font-size:18.1px!important;padding:13px 30px!important;font-weight:800!important}
 
+/* 每位記者度身草稿預覽 */
+.pcard{border:1px solid #2e3550;border-radius:11px;margin-bottom:11px;overflow:hidden;background:#0e1119}
+.pcard .ph{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:10px 13px;
+  background:#151b2c;border-bottom:1px solid #2e3550;font-size:13px}
+.pcard .ph b{color:#fff}
+.pcard .ph .pai{background:#14432c;color:#4ade80;font-size:11px;padding:2px 7px;border-radius:5px;font-weight:700}
+.pcard .ph .ptpl{background:#3a3a10;color:#d0d060;font-size:11px;padding:2px 7px;border-radius:5px;font-weight:700}
+.pcard .psub{padding:8px 13px 0;font-size:12.5px;color:#8fb4ff;font-family:ui-monospace,monospace}
+.pcard pre{margin:0;padding:11px 13px 13px;font-size:12.8px;line-height:1.75;color:#dfe3ee;
+  white-space:pre-wrap;word-break:break-word;font-family:inherit}
+
 /* ============ 手機 ============ */
 @media(max-width:640px){
   .stephead{padding:16px 15px 13px;gap:11px}
@@ -443,8 +454,13 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
                    style="width:230px;display:inline-block"></label>
         </div>
         <div class="row" style="margin-top:15px">
+          <button id="aiprev" class="ghost" type="button">👁 預覽 AI 度身草稿（前 4 位）</button>
           <button id="send" class="bigbtn">確認發送</button>
           <button class="ghost" id="again" type="button">重新開始</button>
+        </div>
+        <div id="prevbox" class="hide" style="margin-top:14px">
+          <div id="prevmeta" class="aihint" style="margin-bottom:10px"></div>
+          <div id="prevlist"></div>
         </div>
         <div class="card hide" id="cresult" style="margin-top:14px">
           <h3>發送結果</h3>
@@ -1090,6 +1106,45 @@ function render(d){
     $('#draft').textContent = t;
   }
 }
+
+// 預覽 AI 度身草稿（唔會發信）
+var pvEl = document.getElementById('aiprev');
+if (pvEl) pvEl.onclick = function(){
+  var box = document.getElementById('prevbox');
+  var meta = document.getElementById('prevmeta');
+  var list = document.getElementById('prevlist');
+  pvEl.disabled = true; pvEl.textContent = '⏳ AI 度身撰寫中…（約 20–40 秒）';
+  if (meta) meta.textContent = '';
+  if (list) list.innerHTML = '';
+  if (box) box.classList.remove('hide');
+  var esc2 = function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+
+  api('POST', { action:'draftpreview', pin:PIN, analysis:state.analysis,
+                recipients:state.recipients, mode: state.analysis.is_invitation?'invite':'release',
+                press_text: (document.getElementById('text') || {}).value || '', limit:4 })
+    .then(function(d){
+      pvEl.disabled = false; pvEl.textContent = '👁 預覽 AI 度身草稿（前 4 位）';
+      if (!d || !d.ok){ if (meta) meta.textContent = '❌ ' + ((d && d.error) || '失敗'); return; }
+      if (meta) meta.innerHTML = '顯示前 <b>' + d.total + '</b> 位 — AI 度身成功 <b>' + d.ai_count +
+        '/' + d.total + '</b> · 模型 <code style="color:#8fb4ff">' + esc2(d.model||'') + '</code>' +
+        '　（未發送任何郵件）';
+      if (list) list.innerHTML = (d.drafts||[]).map(function(x){
+        return '<div class="pcard"><div class="ph">' +
+          '<b>' + esc2(x.outlet || '—') + '</b>' +
+          '<span>' + esc2(x.name || '（編輯部）') + '</span>' +
+          '<span style="color:#8a90a2">Beat: ' + esc2(x.beat || '—') + '</span>' +
+          '<span style="color:#8a90a2">' + esc2(x.lang || '') + '</span>' +
+          '<span class="' + (x.ai ? 'pai' : 'ptpl') + '">' + (x.ai ? 'AI 度身' : '模板') + '</span>' +
+          '</div>' +
+          (x.subject ? '<div class="psub">主旨：' + esc2(x.subject) + '</div>' : '') +
+          '<pre>' + esc2(x.body || '') + '</pre></div>';
+      }).join('');
+    })
+    .catch(function(e){
+      pvEl.disabled = false; pvEl.textContent = '👁 預覽 AI 度身草稿（前 4 位）';
+      if (meta) meta.textContent = '❌ ' + e.message;
+    });
+};
 
 $('#send').onclick = function(){
   if(!state){ showErr('請先分析文件。'); return; }
