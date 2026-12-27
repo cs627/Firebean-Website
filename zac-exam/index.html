@@ -151,6 +151,10 @@ sup{font-size:.72em;vertical-align:super;line-height:0}
 .pill.blank{background:rgba(150,160,175,.16);color:#a9b6c6}
 .qbig{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
 .big-stem{font-size:19px;line-height:1.55;margin-bottom:16px}
+.pq{background:rgba(255,255,255,.045);border-left:3px solid #55617a;padding:9px 13px;border-radius:7px;
+    margin:6px 0 11px;font-size:15px;line-height:1.5}
+.pq b.ql{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8b97b0;
+    margin-bottom:4px;font-weight:700}
 .opt-why{font-size:13.5px;color:var(--dim);margin-top:4px;line-height:1.5}
 .tag{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
      padding:3px 8px;border-radius:20px;white-space:nowrap}
@@ -806,7 +810,9 @@ function renderReviewQ(q,s){
   } else {
     const parts=q.parts||[];
     yourAns=parts.map(pt=>{ const k=q.id+':'+pt.label;
-      return `<div class="part"><div class="part-lbl">${esc(pt.label)}</div>${figHtml(pt.figure)}
+      const qtext=(pt.stem||'').trim()?`<div class="pq"><b class="ql">Question</b>${fmt(pt.stem)}</div>`:'';
+      return `<div class="part"><div class="part-lbl">${esc(pt.label)} <span style="color:var(--dim);font-weight:500">[${pt.marks} mark${pt.marks>1?'s':''}]</span></div>
+      ${qtext}${figHtml(pt.figure)}
       <div class="teach"><h4>Your answer</h4><div class="zans">${hlText(s.ans[k]||'(blank)',aiEntry(s,k))}</div></div>
       ${aiScheme(pt,k,s,s.ans[k])}</div>`; }).join('');
     inner=yourAns;
@@ -1183,7 +1189,10 @@ function renderRecQ(q,rec){
   } else {
     inner=(q.parts||[]).map(pt=>{
       const key=q.id+':'+pt.label;
-      return `<div class="part"><div class="part-lbl">${esc(pt.label)}</div>${figHtml(pt.figure)}
+      const qtext = (pt.stem||'').trim()
+        ? `<div class="pq"><b class="ql">Question</b>${fmt(pt.stem)}</div>` : '';
+      return `<div class="part"><div class="part-lbl">${esc(pt.label)} <span style="color:var(--dim);font-weight:500">[${pt.marks} mark${pt.marks>1?'s':''}]</span></div>
+        ${qtext}${figHtml(pt.figure)}
         <div class="explain"><h4>Zac's answer</h4><div class="zans">${hlText(ans[key]||'(blank)',(rec.ai||{})[key])}</div></div>
         ${recScheme(pt,key,rec)}</div>`;
     }).join('');
