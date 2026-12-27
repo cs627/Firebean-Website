@@ -522,12 +522,16 @@ function home(){
   let cards='';
   PAPERS.slice().sort((a,b)=>a.exam.date.localeCompare(b.exam.date)).forEach(p=>{
     const s=st(p.code), max=paperMax(p);
-    const done=s.submitted;
+    const recs=(S.records||[]).filter(r=>r.code===p.code).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));
+    const best=recs[0];
+    const cloudScore=best?recTotals(best).total:null;
+    const done=s.submitted||!!best;
+    const shown=best?cloudScore:s.score;
     const d=new Date(p.exam.date+'T'+p.exam.start);
     const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];
     const nice=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
     cards+=`<div class="card" onclick="location.hash='/exam/${p.code}'">
-      <span class="pill ${done?'done':''}">${done?'✓ '+s.score+'/'+max:'Not started'}</span>
+      <span class="pill ${done?'done':''}">${done?'✓ '+shown+'/'+max:'Not started'}</span>
       ${done?`<span class="pill go" onclick="event.stopPropagation();location.hash='/learn/${p.code}/0'">Go through ▶</span>`:''}
       <h3>${esc(p.subject)}</h3>
       <div class="meta">
@@ -1035,7 +1039,7 @@ function recRows(){
       </td></tr>`;
   });
   return `<table class="rec">
-    <thead><tr><th>Subject</th><th>Taken</th><th>MC</th><th>Self</th><th>Total</th><th>%</th><th></th></tr></thead>
+    <thead><tr><th>Subject</th><th>Taken</th><th>MC</th><th>AI marks</th><th>Total</th><th>%</th><th></th></tr></thead>
     <tbody>${rows}</tbody></table>`;
 }
 
@@ -1074,19 +1078,19 @@ function parent(){
       <button class="btn sm ghost" onclick="sessionStorage.removeItem('pin');location.hash='/'">Lock</button>
     </header>
     <h2 style="margin:26px 0 10px">Results <span id="cloudnote" style="font-size:12px;color:var(--dim);font-weight:400"></span></h2>
-    ${recRows()}
+    <div id="reczone">${recRows()}</div>
     <h2 style="margin:34px 0 10px">Answer key — every question</h2>
     ${body}</div>`;
-  if(!window.__cloudPulled){
-    window.__cloudPulled=1;
-    const note=document.getElementById('cloudnote');
-    if(note) note.textContent='· checking cloud…';
-    cloudPull(n=>{
-      const el=document.getElementById('cloudnote');
-      if(el) el.textContent = n? `· ☁️ ${n} new from cloud` : '· ☁️ up to date';
-      if(n) parent();
-    });
-  }
+  const note=document.getElementById('cloudnote');
+  if(note) note.textContent='· ☁️ checking…';
+  const paint=(n)=>{
+    const el=document.getElementById('cloudnote');
+    if(el) el.textContent='· ☁️ 已同步 '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+(n?` · ${n} 份新成績`:'');
+    if(n){ const z=document.getElementById('reczone'); if(z) z.innerHTML=recRows() }
+  };
+  cloudPull(paint);
+  clearInterval(window.__parPoll);
+  window.__parPoll=setInterval(()=>{ if(location.hash.startsWith('/parent')) cloudPull(paint); else clearInterval(window.__parPoll) }, 20000);
 }
 function syncNow(){
   const el=document.getElementById('cloudnote');
