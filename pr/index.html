@@ -608,17 +608,44 @@ function dmMark(outlet, ch, handle, status, silent){
   if(!silent) renderDm();
 }
 function dmGo(outlet, ch, handle, idx){
-  var url = ch === 'ig' ? 'https://instagram.com/' + handle.replace(/^@/,'')
-          : ch === 'fb' ? (handle.indexOf('http')===0 ? handle
-                          : 'https://facebook.com/' + handle.replace(/^@/,''))
-          : 'https://threads.net/@' + handle.replace(/^@/,'');
+  var h = String(handle || '').replace(/^@/, '').trim();
+  var url;
+  if(ch === 'ig'){
+    // /m/<user> opens the DM composer directly, skipping the profile page and its Message button.
+    url = 'https://ig.me/m/' + h;
+  } else if(ch === 'fb'){
+    if(handle.indexOf('http') === 0){
+      // facebook.com/<page> → messenger.com/t/<page> opens the thread instead of the Page.
+      url = handle.replace(/^https?:\/\/(www\.)?facebook\.com\//, 'https://m.me/')
+                  .replace(/\/+$/, '');
+    } else {
+      url = 'https://m.me/' + h;
+    }
+  } else {
+    // Threads has no DM; the profile is as far as a link can go.
+    url = 'https://threads.net/@' + h;
+  }
   var en = idx % 5 === 1;                       // mix in English for English-language outlets
   var txt = dmMsg(outlet, idx, en);
-  try { navigator.clipboard.writeText(txt); } catch(e) {}
+  // The page cannot type into Instagram's composer (different origin, so the browser blocks it).
+  // Putting the text on the clipboard is the closest legal step: one paste, then Send.
+  var copied = false;
+  try {
+    navigator.clipboard.writeText(txt);
+    copied = true;
+  } catch(e) {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try { copied = document.execCommand('copy'); } catch(x) {}
+    document.body.removeChild(ta);
+  }
   window.open(url, '_blank', 'noopener');
   dmMark(outlet, ch, handle, 'sent', true);
   renderDm();
-  showOk('已複製私訊文案並開啟 ' + outlet + ' 的專頁 —— 貼上、Send，然後按「有回覆」或「要廣告」。');
+  showOk(copied
+    ? '已開啟 ' + outlet + ' 的私訊視窗，文案已複製 —— 在對話框按 Ctrl+V（Mac：⌘V）貼上，然後按 Send。'
+    : '已開啟 ' + outlet + ' 的私訊視窗。自動複製失敗，請按「複製文案」再貼上。');
 }
 function renderDm(){
   var sw = $('#socialwrap'); if(!sw || !state) return;
@@ -655,7 +682,7 @@ function renderDm(){
         :s==='sent'?'已發':s==='no'?'婉拒':'')+'</span></td>';
     }
     return '<tr><td>'+esc(c.outlet)+'</td><td style="font-size:11.5px;color:var(--dim)">'
-      + esc(c.beat)+'</td>' + cell('ig','IG') + cell('fb','FB') + cell('threads','TH')
+      + esc(c.beat)+'</td>' + cell('ig','IG DM') + cell('fb','FB DM') + cell('threads','TH')
       + '<td style="white-space:nowrap">'
       + '<button class="dmmk" data-o="'+esc(c.outlet)+'" data-st="reply" title="有回覆">✓</button>'
       + '<button class="dmmk" data-o="'+esc(c.outlet)+'" data-st="ads" title="要求廣告／收費">$</button>'
