@@ -1116,10 +1116,20 @@ $('#again').onclick = function(){ location.reload(); };
 <!-- CD-PANEL -->
 <!-- ===== 聯絡人名錄 Contact Directory — added 2026-12-27 ===== -->
 <style>
-#cdbtn{position:fixed;right:18px;bottom:18px;z-index:900;background:linear-gradient(135deg,#e8462c,#ff7a45);
-  color:#fff;font-weight:700;font-size:13.5px;padding:12px 18px;border-radius:999px;cursor:pointer;
-  box-shadow:0 6px 22px rgba(232,70,44,.45);user-select:none;letter-spacing:.3px}
-#cdbtn:hover{transform:translateY(-1px)}
+/* 聯絡人名錄：置於頁頭右上角（原本係右下角浮動 pill） */
+#cdbtn{position:fixed;top:16px;right:20px;z-index:1100;
+  background:rgba(20,23,33,.92);backdrop-filter:blur(10px);
+  border:1px solid #333a4a;color:#e8eaf0;font-weight:700;font-size:13px;
+  padding:10px 16px;border-radius:10px;cursor:pointer;user-select:none;
+  letter-spacing:.02em;display:flex;align-items:center;gap:7px;
+  box-shadow:0 4px 18px rgba(0,0,0,.45);transition:.16s}
+#cdbtn:hover{background:linear-gradient(135deg,#e8462c,#ff7a45);border-color:#e8462c;
+  color:#fff;transform:translateY(-1px);box-shadow:0 6px 22px rgba(232,70,44,.42)}
+#cdbtn .cddot{width:7px;height:7px;border-radius:50%;background:#4ade80;flex:0 0 auto}
+#cdbtn:hover .cddot{background:#fff}
+@media(max-width:640px){
+  #cdbtn{top:10px;right:10px;font-size:11.5px;padding:8px 12px;gap:5px}
+}
 #cdov{position:fixed;inset:0;background:rgba(8,10,16,.86);z-index:1000;display:none;overflow:auto;padding:20px}
 #cdov.on{display:block}
 #cdwrap{max-width:1440px;margin:0 auto;background:#12141c;border:1px solid #2a2d3a;border-radius:14px;overflow:hidden}
@@ -1177,7 +1187,7 @@ $('#again').onclick = function(){ location.reload(); };
 .lt-缺聯絡{background:#3a1e1e;color:#e08080}
 </style>
 
-<div id="cdbtn">📇 聯絡人名錄</div>
+<div id="cdbtn" title="媒體聯絡人名錄 — 搜尋、新增、編輯、DM"><span class="cddot"></span>📇 聯絡人名錄</div>
 <div id="cdtoast"></div>
 
 <div id="cdov">
