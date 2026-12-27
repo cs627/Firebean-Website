@@ -1,22 +1,6 @@
 {
-  "week": "2026-12-14 ~ 2026-12-24",
+  "week": "2026-12-16 ~ 2026-12-24",
   "items": [
-    {
-      "date": "2026-12-14",
-      "source": "Facebook (官方)",
-      "title": "FB 粉絲留言（William Pang）：聖誕到 Outback 銅鑼灣店用餐，讚聖誕音樂氣氛、節日菜單豐富、菜式夠熱",
-      "summary": "留言原文：「Visit OutBack Causeway Bay branch tonight with my Malasia friends. Christmas music created a wonderful atmosphere, and the festive menu was extensive. Even though it's still sweltering but dishes were hot enough.」留言者為該專頁 Top fan，出現在 2026-12-11 11:12「美食到會套餐 限時『盛』誕優惠」帖文之下，Facebook 顯示時間為「1d」（頁面對 12-11 帖文顯示「3d」，故「1d」落在 2026-12-13 至 12-14 之間；本列採 12-14 為記錄日，無法精確至單一日），當時 2 個讚。內容屬顧客個人用餐體驗陳述，未經獨立核實；語氣正面，反映銅鑼灣店聖誕佈置與期間限定套餐在節日期間獲顧客主動公開稱讚。",
-      "link": "https://www.facebook.com/outbacksteakhousehk",
-      "sentiment": "positive"
-    },
-    {
-      "date": "2026-12-14",
-      "source": "Outback 官方網站",
-      "title": "【官網 12-14 更新版】聖誕到會多重禮遇：滿 $3,000 免運、送可口可樂分享歡樂派對套裝＋$100 現金券、加購 6 罐汽水多送 2 罐",
-      "summary": "Outback 官方網站「最新消息及推廣」頁 2026-12-14 更新版：聖誕到會多重禮遇，優惠期 2026-12-11 至 12-31——(1) 網上訂購滿 HK$3,000 即享免運費直送府上；(2) 惠顧任何到會套餐即送「可口可樂™ 分享歡樂派對套裝」乙份及 Outback $100 現金優惠券乙張；(3) 加購可口可樂或無糖可口可樂（6 罐裝）額外多送 2 罐；官網另註明節日派對訂單「每日限量供應，數量有限，送完即止」。與 2026-12-11 官方 FB 帖文版本比較：官網版把贈品由「可口可樂派對影相道具」升級為「分享歡樂派對套裝」，並新增「6 罐裝加購多送 2 罐」的加購誘因，同時保留 $100 現金券及滿 $3,000 免運。對品牌的意義：(1) 到會是 Outback 12 月唯一能與酒店自助餐正面搶家庭／公司派對預算的產品線，官網把優惠由「單次折扣」改成「加購階梯」，用可口可樂聯乘拉高每單件數與客單價，比直接減價更保護堂食價格體系；(2) 但官網版本完全未提 OB1226 全單 88 折碼（該碼只在 FB 及 HKET 報道出現），同一檔優惠在官網／社交／媒體三個渠",
-      "link": "https://www.outback.com.hk/news-and-promotions/page/1?lang=tc",
-      "sentiment": "positive"
-    },
     {
       "date": "2026-12-16",
       "source": "OpenRice",
@@ -58,6 +42,14 @@
       "sentiment": "positive"
     },
     {
+      "date": "2026-12-21",
+      "source": "Instagram (官方 @outbacksteakhousehk)",
+      "title": "官方 IG「聖誕我想收嘅倒數月曆 be like」Reel：迷因式倒數月曆帶出聖誕大餐（384 讚，本月官方 IG 最高互動帖）",
+      "summary": "Outback 香港官方 Instagram（@outbacksteakhousehk，已驗證帳號）於 2026-12-21 19:50（HKT）發佈 Reel「【聖誕我想收嘅倒數月曆be like】」，以「香水？化妝品？護膚品？呢啲我全都……要」的倒數月曆迷因開場，轉折帶出「仲要去埋 Outback 食一餐豐盛嘅聖誕大餐」，逐項展示滋味餐湯、前菜沙律、精選主菜（配蒸龍蝦尾）、精緻甜品，以及可加購的 Golden Noel／Cranberry Rose Fizz 聖誕特飲，並提示「即刻 book 定枱」。帖文獲 384 個讚、0 留言，是 12 月官方 IG 帖文中互動最高的一條（對比 12-17 開箱短片 12 讚、12-11 到會 Reel 540 讚）。對品牌的意義：(1) 這是本月唯一以「禮物／倒數月曆」節慶語境切入、而非直接報價的官方創意帖，迷因式軟性內容的互動遠高於產品開箱帖（384 vs 12 讚），值得作為 2027 年節日內容範本；(2) 帖文不標價格、只作訂座引導，與同期第三方媒體（Guru Lifestyle／LINE HK）以「$488 起」報價的帖文分工清晰；",
+      "link": "https://www.instagram.com/reel/DhNaNpdJRl4",
+      "sentiment": "positive"
+    },
+    {
       "date": "2026-12-22",
       "source": "am730",
       "title": "am730「網上熱話」：冬至祖父帶全家食薩莉亞引熱議，網民留言「上次做冬同阿嫲食 Outback」",
@@ -88,7 +80,7 @@
   "coverage": {
     "target_sources": 46,
     "checked_sources": 0,
-    "new_records": 10,
+    "new_records": 9,
     "limitations": []
   }
 }

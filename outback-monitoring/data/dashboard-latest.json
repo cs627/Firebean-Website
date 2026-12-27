@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-26T17:05:08.533645+00:00",
+  "generatedAt": "2026-12-27T17:04:56.319234+00:00",
   "run": {
-    "runDate": "2026-12-27",
+    "runDate": "2026-12-28",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-27"
+      "to": "2026-12-28"
     },
     "alerts": [
       {
@@ -1551,17 +1551,6 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback,澳美客"
-    },
-    {
-      "date": "2026-08-27",
-      "source": "Threads (@hungrytv.hk)",
-      "platform": "社交媒體",
-      "title": "餓底TV轉載Outback慢燒牛扒熟度爭議 — 15.7K views",
-      "summary": "餓底TV於Threads轉載網民Outback用餐經驗：點選美式慢燒安格斯肉眼牛扒五成熟，上檯呈現近乎生牛肉半透明鮮紅色，要求重做後由全生直接跳到九成乾柴。牛扒KOL meat_dee回應指Prime rib採用low and slow慢焗做法。帖文獲15,700+ views、21 likes、6 replies。此為二次傳播，原始投訴帖文日期待確認。",
-      "link": "https://www.threads.com/@hungrytv.hk/post/DY8thm0CPVN/",
-      "sentiment": "negative",
-      "sentiment_label": "負面",
-      "keywords": "Outback, 慢燒牛扒, 熟度投訴"
     },
     {
       "date": "2026-08-27",
@@ -3267,6 +3256,17 @@
       "sentiment": "neutral",
       "sentiment_label": "中性",
       "keywords": "Outback, 聖誕到會, OB1226, 88折, JobMarket, 求職廣場, 招聘"
+    },
+    {
+      "date": "2026-12-21",
+      "source": "Instagram (官方 @outbacksteakhousehk)",
+      "platform": "社交媒體",
+      "title": "官方 IG「聖誕我想收嘅倒數月曆 be like」Reel：迷因式倒數月曆帶出聖誕大餐（384 讚，本月官方 IG 最高互動帖）",
+      "summary": "Outback 香港官方 Instagram（@outbacksteakhousehk，已驗證帳號）於 2026-12-21 19:50（HKT）發佈 Reel「【聖誕我想收嘅倒數月曆be like】」，以「香水？化妝品？護膚品？呢啲我全都……要」的倒數月曆迷因開場，轉折帶出「仲要去埋 Outback 食一餐豐盛嘅聖誕大餐」，逐項展示滋味餐湯、前菜沙律、精選主菜（配蒸龍蝦尾）、精緻甜品，以及可加購的 Golden Noel／Cranberry Rose Fizz 聖誕特飲，並提示「即刻 book 定枱」。帖文獲 384 個讚、0 留言，是 12 月官方 IG 帖文中互動最高的一條（對比 12-17 開箱短片 12 讚、12-11 到會 Reel 540 讚）。對品牌的意義：(1) 這是本月唯一以「禮物／倒數月曆」節慶語境切入、而非直接報價的官方創意帖，迷因式軟性內容的互動遠高於產品開箱帖（384 vs 12 讚），值得作為 2027 年節日內容範本；(2) 帖文不標價格、只作訂座引導，與同期第三方媒體（Guru Lifestyle／LINE HK）以「$488 起」報價的帖文分工清晰；(3) 12-23 至 12-27 套餐供應期已結束，此帖屬節慶尾聲曝光。屬本日補獲（12-21 發佈），非本日新發佈。",
+      "link": "https://www.instagram.com/reel/DhNaNpdJRl4",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, 聖誕套餐, 倒數月曆, 官方IG, 聖誕大餐, 訂座"
     }
   ],
   "stores": [
@@ -4927,6 +4927,18 @@
       "link": "https://www.am730.com.hk/%E7%94%9F%E6%B4%BB/1070712/%E5%A4%A7%E5%96%9C%E5%B1%8B%E9%96%8B%E6%B8%AF%E5%BC%8F%E5%B9%B3%E6%B0%91%E6%89%92%E6%88%BF%E5%89%AF%E7%B7%9A-%E9%87%91%E5%96%9C-118%E8%B5%B7%E9%90%B5%E6%9D%BF%E9%A4%90%E5%85%8D%E5%8A%A0%E4%B8%80%E5%8F%A6%E5%8A%A0-8%E9%A3%B2%E5%93%81%E7%84%A1%E9%99%90%E7%BA%8C%E6%B7%BB-%E6%9C%89%E7%89%87-%E5%A4%9A%E5%9C%96-",
       "branchCount": "1（葵芳新都會廣場）",
       "expansion": "新副線首店；大喜屋集團 2026 年內另開兩間「千海水產」，以「金喜」對撼金鳳等港式扒房"
+    },
+    {
+      "date": "2026-12-24",
+      "competitor": "名寶石餐廳（Tiffany Restaurant，太子花墟）",
+      "type": "結業/市場變化",
+      "title": "香港01 平安夜直擊：名寶石最後一個平安夜訂座爆滿，負責人做足 60 年「明年終可陪老婆」，生意按年升 40–50%",
+      "summary": "香港01 於 2026-12-24 報道：太子老牌扒房「名寶石餐廳」明年 3 月 31 日結業，平安夜（24 日）傍晚 6 時門外已貼「今晚預約額滿」告示、店內座無虛席。在店工作 60 多年的負責人陳先生表示，平安夜及聖誕節（24、25 日）訂位早於上周初額滿；餐廳自公布結業後吸引大批熟客重臨，近日生意額較去年同期升 40% 至 50%，更有移居美國的老顧客專程回港光顧。餐廳今年聖誕套餐維持去年價格（每位 HK$488，含聖誕特飲、大蝦皇及牛扒），陳先生指「唔會趁呢個時間收貴啲」，並笑言明年終於可陪妻子外出吃聖誕大餐。熟客范小姐（光顧逾 30 年）表示明年或改為預訂聖誕到會在家慶祝。餐廳前身為 1965 年開業的「紅寶石餐廳」。對 Outback 的意義：(1) 老牌扒房結業反而製造「最後一次」需求，正是 Outback 10 間分店在節慶檔期可借鏡的情感行銷課題——同期 Outback 以價格優惠（88 折、$100 券）作主打，缺少故事維度；(2) 名寶石聖誕套餐每位 $488 與 Outback 聖誕套餐 $488 起同價，顯示中價扒房價格帶競爭激烈，其太子／旺角客源結業後有機會流向同區對手，值得留意旺角 MOKO 店 1 月客流；(3) 報道數字（生意升 40–50%）與星島 12-20 報道的「七至八成」不一致，屬不同時間點／不同媒體估算，兩者均為受訪者自述、未經獨立核實。",
+      "sentiment": "正面",
+      "source": "香港01",
+      "link": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60425629/%E5%B9%B3%E5%AE%89%E5%A4%9C-%E5%A4%AA%E5%AD%90%E5%90%8D%E5%AF%B6%E7%9F%B3%E9%A4%90%E5%BB%B3%E7%88%86%E6%BB%BF-%E5%BA%97%E5%93%A1%E5%81%9A%E8%B6%B360%E5%B9%B4-%E6%98%8E%E5%B9%B4%E8%81%96%E8%AA%95%E7%B5%82%E5%8F%AF%E9%99%AA%E8%80%81%E5%A9%86",
+      "branchCount": "1（太子花墟，2027-03-31 結業）",
+      "expansion": "結業倒數：聖誕及結業前訂座全部爆滿，結業後品牌正式落幕"
     }
   ],
   "trend": [
@@ -5120,7 +5132,7 @@
     },
     {
       "date": "2026-08-27",
-      "count": 14
+      "count": 13
     },
     {
       "date": "2026-08-30",
@@ -5412,6 +5424,10 @@
     },
     {
       "date": "2026-12-18",
+      "count": 1
+    },
+    {
+      "date": "2026-12-21",
       "count": 1
     },
     {
