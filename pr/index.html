@@ -454,6 +454,23 @@ function render(d){
 
   // social-only recipients: Meta forbids API cold-DMs, so give staff a two-click manual route
   var social = m.filter(function(c){ return c.ig || c.fb || c.threads; });
+  // One row per outlet: several journalists at the same outlet share the same account, and
+  // listing them repeatedly makes the DM list look longer than the actual work.
+  var byOutlet = {}, socialDedup = [];
+  social.forEach(function(c){
+    var k = (c.outlet || '').trim().toLowerCase();
+    if(!byOutlet[k]){ byOutlet[k] = c; socialDedup.push(c); return; }
+    var e = byOutlet[k];
+    e.ig = e.ig || c.ig; e.fb = e.fb || c.fb; e.threads = e.threads || c.threads;
+  });
+  social = socialDedup;
+  // Counts must match the list staff actually works from, so report outlets not contacts.
+  ch.ig      = social.filter(function(c){ return c.ig; }).length;
+  ch.fb      = social.filter(function(c){ return c.fb; }).length;
+  ch.threads = social.filter(function(c){ return c.threads; }).length;
+  $('#ch-ig').textContent = ch.ig;
+  $('#ch-fb').textContent = ch.fb;
+  $('#ch-th').textContent = ch.threads;
   var sw = $('#socialwrap');
   if(!social.length){
     sw.innerHTML = '<p class="why" style="margin:12px 0 0">呢批記者未有社交帳號資料 —— '
