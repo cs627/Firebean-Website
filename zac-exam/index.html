@@ -402,15 +402,15 @@ function earned(rec,key,sch){
   return n;
 }
 function recTotals(rec){
-  let self=0;
+  let ai=0;
   PAPERS.filter(p=>p.code===rec.code).forEach(p=>{
     p.sections.forEach(sec=>sec.questions.forEach(q=>{
       if(q.type==='mc') return;
-      if(q.type==='short') self+=earned(rec,q.id,q.scheme);
-      else (q.parts||[]).forEach(pt=>{ self+=earned(rec,q.id+':'+pt.label,pt.scheme) });
+      if(q.type==='short') ai+=earned(rec,q.id,q.scheme);
+      else (q.parts||[]).forEach(pt=>{ ai+=earned(rec,q.id+':'+pt.label,pt.scheme) });
     }));
   });
-  return {self, total:rec.mc+self, max:rec.max||100};
+  return {ai, self:ai, total:rec.mc+ai, max:rec.max||100};
 }
 function exportResults(){
   const data={student:'Chan Yuk Hei, Zac', school:'Korean International School',
@@ -460,7 +460,7 @@ function copySummary(id){
   const rec=(S.records||[]).find(r=>r.id===id); if(!rec) return;
   const t=recTotals(rec);
   const txt=`${rec.subject} — mock exam result\nScore: ${t.total}/${t.max} (${pct(t.total,t.max)}%)\n`+
-            `Multiple choice: ${rec.mc}/${rec.mcMax}\nSelf-marked: ${t.self}\n`+
+            `Multiple choice: ${rec.mc}/${rec.mcMax}\nAI-marked: ${t.ai}\n`+
             `Taken: ${new Date(rec.at).toLocaleString('en-GB')}`;
   const box=document.createElement('div');
   box.style.cssText='position:fixed;inset:0;background:rgba(6,10,16,.72);display:flex;align-items:center;'+
@@ -787,7 +787,7 @@ function review(p,s){
   </div></div>
   <div class="score">
     <div>MC auto-marked: <b>${mcGot}/${mcMax}</b></div>
-    <div id="aistat">🤖 AI-marked: <b id="selfmark">0</b></div>
+    <div id="aistat"><b id="aistat2">🤖 AI 自動批改中…</b></div>
     <div class="spacer"></div>
     <div>TOTAL <b id="total">0</b> / ${paperMax(p)} <span id="pctv" class="grade"></span></div>
   </div>`;
@@ -826,30 +826,9 @@ function renderReviewQ(q,s){
   </div>`;
 }
 
-function schemeBlock(obj,s,key,compact){
-  const sch=obj.scheme||[];
-  const pts=sch.map((x,i)=>{
-    const id=`mk_${key}_${i}`.replace(/[^A-Za-z0-9_]/g,'_');
-    return `<label class="tick"><input type="checkbox" data-key="${esc(key)}" data-pts="${x.mark}" id="${id}"
-      ${s.marked&&s.marked[key+'_'+i]?'checked':''} onchange="tickMark(this)"><span>${esc(x.point)} <b style="color:var(--ok)">[${x.mark}]</b></span></label>`;
-  }).join('');
-  return `<div class="scheme"><h4>Mark scheme — tick what you earned</h4>
-    <ul style="list-style:none;padding:0;margin:0 0 10px">${pts}</ul>
-    ${obj.answer?`<div style="font-size:14px"><b>Model answer:</b> ${esc(obj.answer)}</div>`:''}
-    ${obj.accept&&obj.accept.length?`<div style="font-size:13px;color:var(--dim);margin-top:6px">Also accept: ${obj.accept.map(esc).join(' · ')}</div>`:''}
-  </div>`;
-}
-
-function tickMark(el){
-  const p=curPaper(), s=st(p.code);
-  s.marked=s.marked||{};
-  s.marked[el.dataset.key+'_'+el.id.split('_').pop()]=el.checked;
-  save(); recalc(p,s);
-}
-
 function recalc(p,s){
   const {mcGot,mcMax}=autoMark(p,s);
-  let self=0;
+  let self=0; /* AI marks (short + long) */
   p.sections.forEach(sec=>sec.questions.forEach(q=>{
     if(q.type==='mc') return;
     if(q.type==='short') self+=aiEarned(s,q.id,q.scheme||[]);
@@ -858,10 +837,25 @@ function recalc(p,s){
   const tot=mcGot+self, max=paperMax(p);
   s.score=tot; s.max=max; save();
   if(s.submitted){ try{ currentRec(p,s) }catch(e){} }
-  const t=document.getElementById('total'), sm=document.getElementById('selfmark'),
+  const t=document.getElementById('total'), sm=document.getElementById('aistat2'),
         pc=document.getElementById('pctv'), lv=document.getElementById('live');
   if(t) t.textContent=tot;
-  if(sm) sm.textContent=self;
+  if(sm){
+    let need=0, got=0;
+    p.sections.forEach(sec=>sec.questions.forEach(q=>{
+      if(q.type==='mc') return;
+      const blocks = q.type==='short' ? [[q.id,q.scheme||[]]]
+                   : (q.parts||[]).map(pt=>[q.id+':'+pt.label, pt.scheme||[]]);
+      blocks.forEach(([k,sch])=>{
+        if(!sch.length) return;
+        if(!String((s.ans||{})[k]||'').trim()) return;   // blanks never get marked
+        need++; if(aiEntry(s,k)) got++;
+      });
+    }));
+    sm.textContent = (need && got>=need)
+      ? `✅ AI 自動批改完成 — ${self} 分`
+      : `🤖 AI 自動批改中… ${got}/${need} 題`;
+  }
   if(pc) pc.textContent=`(${pct(tot,max)}%)`;
   if(lv) lv.textContent=`${pct(tot,max)}%`;
 }
@@ -1032,7 +1026,7 @@ function recRows(){
       <td><b>${esc(r.subject)}</b></td>
       <td style="white-space:nowrap">${when}</td>
       <td style="text-align:center">${r.mc}/${r.mcMax}</td>
-      <td style="text-align:center">${t.self}</td>
+      <td style="text-align:center">${t.ai}</td>
       <td style="text-align:center"><b>${t.total}/${t.max}</b></td>
       <td style="text-align:center"><b style="color:${pct(t.total,t.max)>=50?'var(--ok)':'var(--bad)'}">${pct(t.total,t.max)}%</b></td>
       <td style="white-space:nowrap">
@@ -1135,7 +1129,7 @@ function viewRec(id){
         <div><div class="big">${t.total}<span style="font-size:22px;color:var(--dim)">/${t.max}</span></div><div class="grade">Total</div></div>
         <div><div class="big">${pct(t.total,t.max)}%</div><div class="grade">Percentage</div></div>
         <div><div class="big">${rec.mc}<span style="font-size:22px;color:var(--dim)">/${rec.mcMax}</span></div><div class="grade">Multiple choice</div></div>
-        <div><div class="big">${t.self}</div><div class="grade">AI-marked</div></div>
+        <div><div class="big">${t.ai}</div><div class="grade">AI-marked</div></div>
       </div>
       <div class="grade" style="margin-top:10px">${new Date(rec.at).toLocaleString('en-GB')} · ${esc(p.exam.date)} · ${fmtDur(p.exam.duration_min)}</div>
     </div>
@@ -1163,7 +1157,7 @@ function parentRec(id){
         <div><div class="big">${t.total}<span style="font-size:22px;color:var(--dim)">/${t.max}</span></div><div class="grade">Total</div></div>
         <div><div class="big">${pct(t.total,t.max)}%</div><div class="grade">Percentage</div></div>
         <div><div class="big">${rec.mc}<span style="font-size:22px;color:var(--dim)">/${rec.mcMax}</span></div><div class="grade">Multiple choice</div></div>
-        <div><div class="big">${t.self}</div><div class="grade">Self-marked</div></div>
+        <div><div class="big">${t.ai}</div><div class="grade">AI-marked</div></div>
       </div>
       <div class="grade" style="margin-top:10px">Taken ${new Date(rec.at).toLocaleString('en-GB')} · ${esc(p.exam.date)} · ${fmtDur(p.exam.duration_min)}</div>
     </div>
