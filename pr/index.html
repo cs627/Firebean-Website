@@ -1167,11 +1167,28 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
 .st-缺聯絡{background:#2b3040;color:#8890a4}.st-已離職{background:#42203a;color:#d090cc}
 .st-已停用{background:#241820;color:#7a6070}.st-可用{background:#2b3040;color:#a8b0c4}
 .st-待審核{background:#3a2f10;color:#e0c060}
-.cdico{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
-  border-radius:6px;background:#1d2130;margin-right:3px;cursor:pointer;font-size:13px;
-  border:1px solid #2a2f3e;text-decoration:none;transition:.12s}
-.cdico:hover{background:#2a3040;transform:scale(1.1)}
-.cdico.off{opacity:.22;pointer-events:none}
+.cdico{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;
+  border-radius:7px;background:#1d2130;margin-right:3px;cursor:pointer;
+  border:1px solid #2a2f3e;text-decoration:none;transition:.12s;padding:0}
+.cdico svg{width:15px;height:15px;display:block;flex:0 0 auto}
+.cdico:hover{transform:scale(1.12);border-color:currentColor}
+.cdico.off{opacity:.20;pointer-events:none}
+/* 品牌色 */
+.cdico.mail{color:#8fb4ff}
+.cdico.ig{color:#c13584}
+.cdico.wa{color:#25d366}
+.cdico.fb{color:#1877f2}
+.cdico.li{color:#0a66c2}
+.cdico.th{color:#e8eaf0}
+.cdico.edit{color:#7fd6a0}
+.cdico.del{color:#ff8080}
+.cdico:hover.ig{background:#3a1830}
+.cdico:hover.wa{background:#10301f}
+.cdico:hover.fb{background:#132a45}
+.cdico:hover.mail{background:#182338}
+.cdico:hover.li{background:#102a44}
+.cdico:hover.edit{background:#14301f}
+.cdico:hover.del{background:#3a1c1c}
 #cdfrm{display:none;padding:16px 20px 22px;border-top:1px solid #2a2d3a;background:#0f1119}
 #cdfrm.on{display:block}
 #cdfrm .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px}
@@ -1300,29 +1317,81 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
     return api('POST', payload);
   }
 
+  // 品牌色 SVG 圖示（用 fill/stroke = currentColor，顏色由 CSS class 控制）
+  var ICO = {
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+        + 'stroke-linecap="round" stroke-linejoin="round">'
+        + '<rect x="2" y="4.5" width="20" height="15" rx="2.5"/>'
+        + '<path d="M2.5 7.5 12 13.5 21.5 7.5"/></svg>',
+    ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+      + 'stroke-linecap="round" stroke-linejoin="round">'
+      + '<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>'
+      + '<circle cx="12" cy="12" r="4.2"/>'
+      + '<circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" fill="currentColor">'
+      + '<path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16'
+      + '-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6'
+      + '.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21'
+      + '-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08'
+      + 'c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41'
+      + '.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21'
+      + '-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9'
+      + 'a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0 0 12.05 0'
+      + 'C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01'
+      + 'c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42Z"/></svg>',
+    fb: '<svg viewBox="0 0 24 24" fill="currentColor">'
+      + '<path d="M24 12.07C24 5.44 18.63.07 12 .07S0 5.44 0 12.07c0 5.99 4.39 10.95 10.13 11.85v-8.38H7.08'
+      + 'v-3.47h3.05V9.43c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.69.24 2.69.24v2.95h-1.51c-1.49 0-1.96.93-1.96 1.88'
+      + 'v2.25h3.33l-.53 3.47h-2.8v8.38C19.61 23.02 24 18.05 24 12.07Z"/></svg>',
+    li: '<svg viewBox="0 0 24 24" fill="currentColor">'
+      + '<path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05'
+      + 'c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Z'
+      + 'M7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45'
+      + 'c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>',
+    th: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+      + 'stroke-linecap="round" stroke-linejoin="round">'
+      + '<circle cx="12" cy="12" r="9.5"/>'
+      + '<path d="M8 12a4 4 0 1 0 4 4V9.5c0-1.6 1-2.6 2.2-2.6 1.2 0 2.1.9 2.1 2.1"/></svg>',
+    edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+      + 'stroke-linecap="round" stroke-linejoin="round">'
+      + '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+      + 'stroke-linecap="round" stroke-linejoin="round">'
+      + '<path d="M3 6h18"/><path d="M8 6V4h8v2"/>'
+      + '<path d="M6 6v14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V6"/></svg>'
+  };
+
+  function ico(cls, title, href, icon){
+    if (href){
+      return '<a class="cdico ' + cls + '" title="' + title + '" target="_blank" href="'
+        + href + '" rel="noopener">' + ICO[icon] + '</a>';
+    }
+    return '<span class="cdico off ' + cls + '" title="' + title + '">' + ICO[icon] + '</span>';
+  }
+
   function actionLinks(r){
     var L = r.links || {}, out = [];
     var mail = r.Email ? 'mailto:' + encodeURIComponent(r.Email) : '';
+    // Email（深藍信封）
     out.push(mail
-      ? '<a class="cdico" title="寄 Email" href="' + mail + '">📧</a>'
-      : '<span class="cdico off" title="冇 email">📧</span>');
-    out.push(L.ig
-      ? '<a class="cdico" title="Instagram DM" target="_blank" href="' + L.ig + '">💬</a>'
-      : '<span class="cdico off" title="冇 IG">💬</span>');
-    out.push(L.whatsapp
-      ? '<a class="cdico" title="WhatsApp" target="_blank" href="' + L.whatsapp + '">🟢</a>'
-      : '<span class="cdico off" title="冇電話">🟢</span>');
-    out.push(L.fb
-      ? '<a class="cdico" title="Facebook Messenger" target="_blank" href="' + L.fb + '">📘</a>'
-      : (L.fbSearch
-        ? '<a class="cdico" title="Facebook 搜尋媒體" target="_blank" href="' + L.fbSearch + '">🔎</a>'
-        : '<span class="cdico off" title="冇 FB">📘</span>'));
-    out.push(L.linkedin
-      ? '<a class="cdico" title="LinkedIn" target="_blank" href="' + L.linkedin + '">💼</a>'
-      : '<span class="cdico off" title="冇 LinkedIn">💼</span>');
-    out.push(L.threads
-      ? '<a class="cdico" title="Threads" target="_blank" href="' + L.threads + '">🧵</a>'
-      : '<span class="cdico off" title="冇 Threads">🧵</span>');
+      ? '<a class="cdico mail" title="寄 Email：' + r.Email + '" href="' + mail + '">' + ICO.mail + '</a>'
+      : '<span class="cdico off mail" title="冇 email">' + ICO.mail + '</span>');
+    // Instagram（紫）
+    out.push(ico('ig', L.ig ? 'Instagram DM' : '冇 IG 帳號', L.ig, 'ig'));
+    // WhatsApp（綠）
+    out.push(ico('wa', L.whatsapp ? 'WhatsApp' : '冇電話', L.whatsapp, 'wa'));
+    // Facebook（藍）—— 冇個人檔案就退到搜尋媒體
+    if (L.fb) out.push(ico('fb', 'Facebook Messenger', L.fb, 'fb'));
+    else if (L.fbSearch) out.push('<a class="cdico fb" title="Facebook 搜尋此媒體" target="_blank" href="'
+      + L.fbSearch + '" rel="noopener">' + ICO.fb + '</a>');
+    else out.push('<span class="cdico off fb" title="冇 FB">' + ICO.fb + '</span>');
+    // LinkedIn
+    out.push(ico('li', L.linkedin ? 'LinkedIn' : '冇 LinkedIn', L.linkedin, 'li'));
+    // Threads
+    out.push(ico('th', L.threads ? 'Threads' : '冇 Threads', L.threads, 'th'));
+    // 編輯 / 刪除（沿用面板原有嘅 data-act 事件委派，唔另開全域函數）
+    out.push('<span class="cdico edit" title="編輯聯絡人" data-act="edit">' + ICO.edit + '</span>');
+    out.push('<span class="cdico del" title="移至已停用" data-act="arch">' + ICO.del + '</span>');
     return out.join('');
   }
 
@@ -1357,10 +1426,7 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
         + '<td><span class="cdtag ' + cls + '">' + e(r.狀態 || '') + '</span></td>'
         + '<td><span class="lt lt-' + (r.聯絡類型 || '缺聯絡') + '">' + e(r.聯絡類型 || '—') + '</span></td>'
         + '<td style="font-size:11px;color:#8a90a2">' + e(r.最後接觸 || '') + '</td>'
-        + '<td>' + actionLinks(r)
-        + '<span class="cdico" title="編輯" data-act="edit" style="background:#243024">✏️</span>'
-        + '<span class="cdico" title="停用（移去已停用）" data-act="arch" style="background:#34202a">🗑</span>'
-        + '</td></tr>';
+        + '<td>' + actionLinks(r) + '</td></tr>';
     }).join('');
     $('#cdrows').innerHTML = html || '<tr><td colspan="9" style="padding:26px;text-align:center;color:#6b7285">冇符合嘅聯絡人</td></tr>';
   }
