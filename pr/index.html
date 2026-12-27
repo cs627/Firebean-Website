@@ -1101,6 +1101,7 @@ $('#send').onclick = function(){
   var btn = this; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 發送中…';
   api('POST', {action:'send', pin:PIN, analysis:state.analysis,
     recipients:state.recipients, mode: state.analysis.is_invitation?'invite':'release',
+    press_text: ($('#text') || {}).value || '',
     limit:+$('#limit').value||20, per_hour:+$('#perhour').value||20,
     card_b64: cardUpload.b64 || '', card_mime: cardUpload.mime || '', test_to:testTo}).then(function(d){
     btn.disabled = false; btn.textContent = '確認發送';
