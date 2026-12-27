@@ -232,6 +232,12 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
 .aibtnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ai-btn{font-size:12.4px!important;padding:8px 14px!important}
 .ai-btn:disabled{opacity:.45;cursor:wait}
+.aiinstr{margin-bottom:11px}
+.aiinstr label{display:block;font-size:11.8px;color:#8f97ab;margin-bottom:5px;font-weight:600}
+.aiinstr textarea{width:100%;box-sizing:border-box;background:#0b0e15;border:1px solid #2e3550;
+  color:#e8eaf0;border-radius:9px;padding:9px 11px;font-size:12.6px;font-family:inherit;
+  line-height:1.6;resize:vertical}
+.aiinstr textarea:focus{outline:0;border-color:#4a7dff}
 .aiout{margin-top:12px;border:1px solid #2e3550;border-radius:10px;overflow:hidden;background:#0b0e15}
 .aiouthead{display:flex;gap:9px;align-items:center;padding:9px 12px;background:#151b2c;
   font-size:11.8px;color:#a8b4d0;border-bottom:1px solid #2e3550}
@@ -320,6 +326,10 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
         <span class="aibadge">AI</span>
         <strong>改寫 / 翻譯新聞稿</strong>
         <span class="aihint">AI 只會改文筆，唔會改任何事實（日期、地點、價錢、人名全部保留）</span>
+      </div>
+      <div class="aiinstr">
+        <label for="aiinstr">📝 AI 指示 / 要求（選填）—— 話佢知你想點改</label>
+        <textarea id="aiinstr" rows="2" placeholder="例：突出飲食角度、語氣正式啲、針對生活版記者、不要太 hard sell、加入可持續發展角度、重點寫主廚背景…"></textarea>
       </div>
       <div class="aibtnrow">
         <button class="ghost ai-btn" data-mode="enhance" type="button">✨ 優化原文</button>
@@ -1542,7 +1552,8 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
     if (stat) stat.textContent = 'AI 改寫中…（約 10–25 秒）';
     if (out) out.classList.add('hide');
 
-    api('POST', { action:'enhance', pin:PIN, text:text, mode:mode })
+    var instr = ($('#aiinstr') && $('#aiinstr').value || '').trim();
+    api('POST', { action:'enhance', pin:PIN, text:text, mode:mode, instruction:instr })
       .then(function(d){
         btns.forEach(function(b){ b.disabled = false; });
         if (!d || !d.ok){
