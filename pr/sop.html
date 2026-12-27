@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firebean PR 系統 · 操作指引</title>
+<style>
+  :root{--bg:#0b0b0d;--card:#15171c;--line:#26262e;--fg:#e8e8ee;--dim:#8c8c98;--red:#c8202a;
+        --green:#7fd39b;--gold:#f0c674;--blue:#8fb0f0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,
+       "Noto Sans HK","Segoe UI",Helvetica,Arial,sans-serif;line-height:1.68;padding:0 0 60px}
+  header{background:#0f1013;border-bottom:1px solid var(--line);padding:16px 24px;
+         display:flex;justify-content:space-between;align-items:baseline}
+  header h1{font-size:16px;font-weight:700}
+  header span{font-size:12.5px;color:var(--dim)}
+  .wrap{max-width:820px;margin:0 auto;padding:26px 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;
+        padding:22px 24px;margin-bottom:16px}
+  h2{font-size:15px;font-weight:700;margin-bottom:13px;color:var(--fg)}
+  h2 .n{display:inline-block;width:23px;height:23px;line-height:23px;text-align:center;
+        background:var(--red);border-radius:6px;font-size:12.5px;margin-right:9px}
+  p{font-size:13.5px;color:#b9b9c6;margin-bottom:10px}
+  ol,ul{margin:0 0 6px 20px}
+  li{font-size:13.5px;color:#b9b9c6;margin-bottom:7px}
+  code{background:#0d1014;border:1px solid #232830;border-radius:5px;padding:1.5px 6px;
+       font-size:12.5px;color:#9fd3a8;font-family:ui-monospace,Menlo,monospace}
+  .link{display:inline-block;background:#16213a;border:1px solid #243a63;color:#8fb0f0;
+        padding:7px 15px;border-radius:8px;text-decoration:none;font-size:13.5px;
+        font-weight:600;margin:4px 0}
+  .warn{background:#241a14;border:1px solid #4a3520;border-radius:9px;padding:13px 15px;
+        font-size:13px;color:#e0c08a;margin:12px 0}
+  .ok{background:#132218;border:1px solid #1f4429;border-radius:9px;padding:13px 15px;
+      font-size:13px;color:#95d6ab;margin:12px 0}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  th{text-align:left;color:var(--dim);font-weight:600;padding:7px 10px;
+     border-bottom:1px solid var(--line);font-size:12px}
+  td{padding:8px 10px;border-bottom:1px solid #1b1f26;color:#c4c4d0}
+  .kbd{background:#1d2430;border:1px solid #2b3a52;border-radius:4px;padding:1px 6px;
+       font-size:12px;color:#a9c0e0;font-family:ui-monospace,monospace}
+  .pill{display:inline-block;font-size:10.5px;padding:1.5px 6px;border-radius:4px;
+        background:#1d2430;color:#8fa4c0;border:1px solid #28313d}
+  .pill.e{background:#16291c;color:#7fd39b;border-color:#22512f}
+  .pill.i{background:#2a1626;color:#e79bd1;border-color:#4d2440}
+  .pill.f{background:#16213a;color:#8fb0f0;border-color:#243a63}
+  .pill.t{background:#241f14;color:#dcc08a;border-color:#463a22}
+</style></head><body>
+
+<header><h1>Firebean PR 系統 · 操作指引</h1><span>媒體邀請自動化</span></header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>系統連結</h2>
+    <a class="link" href="https://firebean.net/pr/" target="_blank">🔗 https://firebean.net/pr/</a>
+    <p style="margin-top:10px">存取密碼：<code>1110</code>（登入後 7 日內免再輸入）</p>
+    <p>發件人：<code>pr@firebean.net</code>　·　回覆會自動送到公關部全體同事</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">1</span>發送媒體邀請（Email）</h2>
+    <ol>
+      <li>開 <a href="https://firebean.net/pr/" style="color:#8fb0f0">firebean.net/pr/</a>，輸入密碼 <code>1110</code></li>
+      <li><b>上載新聞稿</b> —— 可一次選多個檔案（PDF / Word / 文字），亦可以直接貼上內容</li>
+      <li><b>上載邀請卡視覺</b> —— 獨立按鈕，選好會即時預覽（只接受 JPG / PNG，建議 200-300 KB）</li>
+      <li><b>勾選媒體類型</b> —— 例如「飲食」「生活消費」。留空＝由 AI 判斷</li>
+      <li>核對下方<b>卡片清單</b> —— 確認媒體數量和記者人數是否合理</li>
+      <li>按 <b>「開始 AI 分析」</b>，等 10-25 秒</li>
+      <li>核對 AI 抽出的日期、時間、地點、RSVP 截止日 —— <b>錯資料會令所有邀請出錯</b></li>
+      <li>先在「測試收件人」填自己的 email，按「確認發送」確認收到</li>
+      <li>確認 OK 後清空測試收件人 → 正式發送</li>
+    </ol>
+    <div class="ok">邀請卡會<b>直接顯示在電郵正文</b>，唔會變成附件 —— 記者端看起來就是正常邀請信。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>社交媒體 DM（人手發送）</h2>
+    <p>Meta 禁止程式自動發送陌生私訊，所以 IG / FB 需要人手按 Send。系統已把步驟減到最短：</p>
+    <ol>
+      <li>AI 分析完成後，拉到「社交 DM 工作台」</li>
+      <li>按 <b>[IG DM]</b> 或 <b>[FB DM]</b></li>
+      <li>系統會自動做兩件事：<br>
+          ① 複製私訊文案到剪貼板<br>
+          ② 開啟對方的對話輸入視窗</li>
+      <li>在對話框按 <span class="kbd">Ctrl+V</span>（Mac：<span class="kbd">⌘V</span>）貼上</li>
+      <li>按 <b>Send</b></li>
+      <li>回到 Portal 按結果：
+          <span class="pill">✓ 有回覆</span>
+          <span class="pill">$ 要廣告／收費</span>
+          <span class="pill">✕ 婉拒</span></li>
+    </ol>
+    <div class="warn">
+      <b>重要：</b>「要廣告／收費」唔係拒絕，係<b>商業線索</b>—— 一定要按 <b>$</b> 記錄下來，
+      之後可以跟進報價。
+    </div>
+    <table>
+      <tr><th>渠道</th><th>每人每日安全上限</th><th>原因</th></tr>
+      <tr><td>Instagram</td><td>30 個</td><td>超過會被限制私訊功能</td></tr>
+      <tr><td>Facebook</td><td><b>10 個</b></td><td>官方明文配額</td></tr>
+      <tr><td>Threads</td><td>8 個</td><td>只能經 App 手動發</td></tr>
+    </table>
+    <p style="font-size:12.5px;color:#8c8c98">
+      建議 4 位同事分擔 166 個 IG 帳號 → 每人約 41 個 × 15 秒 ≈ 10 分鐘
+    </p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>睇媒體名單（卡片 + 排序）</h2>
+    <p>勾選媒體類型後，下方會顯示媒體卡片。每張卡顯示：</p>
+    <table>
+      <tr><th>位置</th><th>內容</th></tr>
+      <tr><td>第一行</td><td>媒體名稱</td></tr>
+      <tr><td>第二行</td><td>類別 · 記者人數</td></tr>
+      <tr><td>第三行</td><td>
+        <span class="pill e">Email 6</span>
+        <span class="pill i">IG</span>
+        <span class="pill f">FB</span>
+        <span class="pill t">TH</span>
+        —— 有咩聯絡渠道一眼睇到
+      </td></tr>
+    </table>
+    <p style="margin-top:12px">上面有 <b>6 個排序按鈕</b>：</p>
+    <ul>
+      <li><b>推薦排序</b> —— 渠道最多、記者最多的排前</li>
+      <li><b>Email 多→少</b> —— 想最大化觸及人數時用</li>
+      <li><b>有 Instagram / Facebook / Threads</b> —— 想走社交渠道時用</li>
+      <li><b>名稱 A→Z</b></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">4</span>發送紀律（避免被當垃圾郵件）</h2>
+    <table>
+      <tr><th>項目</th><th>建議</th></tr>
+      <tr><td>第一批</td><td><b>20 封</b>，每小時 20 封</td></tr>
+      <tr><td>24 小時後</td><td>檢查有冇退信，清理無效地址</td></tr>
+      <tr><td>第 2-3 日</td><td>加大到 50 封</td></tr>
+      <tr><td>第 2 週起</td><td>每日 50-100 封</td></tr>
+    </table>
+    <div class="warn">
+      <b>唔好一次發幾百封</b> —— 會被 Google 判定為垃圾郵件，影響 <code>pr@firebean.net</code>
+      日後所有郵件的送達率。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">5</span>遇到問題點算</h2>
+    <table>
+      <tr><th>情況</th><th>解決</th></tr>
+      <tr><td>登入後顯示「未能連接後端」</td><td>等 5 秒再刷新一次（後端需 4-6 秒回應）</td></tr>
+      <tr><td>AI 分析失敗</td><td>確認內容最少 40 字，或直接貼上文字</td></tr>
+      <tr><td>邀請卡冇顯示</td><td>確認上載時見到「✔ 已備妥」</td></tr>
+      <tr><td>電郵入了垃圾郵件</td><td>通知 Dickson，需要設定 DKIM</td></tr>
+      <tr><td>IG / FB 按鈕開唔到對話</td><td>先登入自己的 IG / FB 帳號</td></tr>
+      <tr><td>被限制私訊</td><td>停 24-48 小時，之後減半發送量</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>記住三件事</h2>
+    <ol>
+      <li><b>核對 AI 抽出的資料</b> —— 日期地點錯了，所有邀請都錯</li>
+      <li><b>「要廣告」要按 $</b> —— 那是生意，不是拒絕</li>
+      <li><b>唔好一次發太多</b> —— 慢比被封好</li>
+    </ol>
+  </div>
+
+</div></body></html>
