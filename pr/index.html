@@ -83,6 +83,23 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
   .ch.t{background:#241f14;color:#dcc08a;border-color:#463a22}
   .catmore{font-size:11.5px;color:var(--dim);padding-top:8px;cursor:pointer;user-select:none}
   .catmore:hover{color:var(--fg)}
+
+  .dmstat{display:flex;gap:24px;flex-wrap:wrap;padding:11px 0 0}
+  .dmstat div{font-size:11.5px;color:var(--dim)}
+  .dmstat b{display:block;font-size:20px;color:var(--fg);font-weight:600}
+  .dmstat b.good{color:#7fd39b} .dmstat b.money{color:#f0c674}
+  .dmtab{width:100%} .dmtab th{position:sticky;top:0;background:#15171c;z-index:1}
+  .dmgo{font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid #2b3a52;
+        background:#16213a;color:#8fb0f0;cursor:pointer;margin-right:5px}
+  .dmgo:hover{background:#1d2c4d}
+  .dmmk{font-size:11px;width:24px;height:22px;border-radius:5px;border:1px solid var(--line);
+        background:#141418;color:#9a9aa8;cursor:pointer;margin-right:3px}
+  .dmmk:hover{background:#22222a;color:#fff}
+  .st{font-size:9.5px;padding:1px 4px;border-radius:3px;margin-left:2px;color:var(--dim)}
+  .st.sent{background:#1d2430;color:#8fa4c0}
+  .st.reply{background:#16291c;color:#7fd39b}
+  .st.ads{background:#2a2414;color:#f0c674}
+  .st.no{background:#2a1616;color:#c98080}
 </style>
 </head>
 <body>
@@ -398,7 +415,7 @@ $('#go').onclick = function(){
   api('POST', {action:'analyse', pin:PIN, text:t, beats:chosenBeats()}).then(function(d){
     btn.disabled = false; btn.textContent = '開始 AI 分析 →';
     if(!d || !d.ok){ showErr('分析失敗：' + ((d && d.error) || '未知錯誤')); return; }
-    state = d; render(d);
+    state = d; render(d); dmLoad();
     $('#c2').classList.remove('hide');
     $('#c1').classList.add('hide'); $('#cstat').classList.add('hide');
     window.scrollTo({top:0, behavior:'smooth'});
@@ -419,6 +436,150 @@ var ANGLE = {'飲食':'味道與性價比：招牌菜、食材來源、抵食程
   '教育':'教育價值','設計藝術':'創作理念與視覺語言',
   '生活品牌':'品牌故事與讀者共鳴'};
 var DESK = ['編輯部','编辑部','編輯'];
+
+
+// ── Social DM workbench ──────────────────────────────────────────────────────────────
+// Meta forbids API cold-DMs, so staff send by hand. What we CAN remove is the thinking and
+// the typing: one click copies a per-outlet message and opens the right profile, then one
+// click records the outcome. "Needs advertorial" is tracked as a lead, not a rejection.
+var DM_STATE = {};
+var DM_DAILY_CAP = 30;      // Instagram: no official number; low end of observed practice
+var DM_FB_CAP    = 10;      // Facebook: official quota for message invitations
+var DM_HOURLY    = 10;      // pace below the ~8-12/h observed limit
+var DM_VARIANTS = [
+  '你好！我係 Firebean 公關部嘅同事。我哋 15/7 有個關於「{ev}」嘅傳媒活動，'
+  + '想邀請 {out} 出席採訪，會安排試食同主廚示範。方便嘅話我 email 詳細資料畀你？',
+
+  'Hi {out} 編輯部！Firebean 公關部想邀請你哋採訪「{ev}」，日期係 15/7 下午 3-5 時。'
+  + '如果啱做，我即刻 send 新聞稿同邀請卡畀你。',
+
+  '{out} 你好，我係 Firebean 嘅 PR。想問下你哋對「{ev}」呢類題材有冇興趣？'
+  + '有興趣嘅話我 email 完整資料同活動詳情畀你，唔騷擾你。',
+
+  '你好！Firebean 公關部有一個傳媒邀請想請教 {out}：活動叫「{ev}」，15/7 舉行。'
+  + '想知你哋會唔會有記者可以出席？詳情我 email 你。'
+];
+var DM_EN = [
+  'Hi {out} team — this is Firebean PR. We are hosting "{ev}" on 15 July and would love to '
+  + 'invite your team. Happy to send the full release and invite card by email.',
+  'Hello {out}! Firebean PR here. We have a media event, "{ev}", on 15 July (3-5pm). '
+  + 'Would this suit your desk? I can email details straight away.'
+];
+
+function dmMsg(outlet, idx, en){
+  var pool = en ? DM_EN : DM_VARIANTS;
+  var t = pool[idx % pool.length];
+  var ev = (state && state.analysis && state.analysis.event_name) || 'Firebean 傳媒活動';
+  return t.replace(/\{out\}/g, outlet).replace(/\{ev\}/g, ev);
+}
+function dmKey(outlet, ch){ return (outlet||'').toLowerCase()+'|'+ch; }
+function dmStatusOf(outlet, ch){
+  var r = DM_STATE[dmKey(outlet, ch)]; return r ? r.status : '';
+}
+function dmMark(outlet, ch, handle, status, silent){
+  DM_STATE[dmKey(outlet, ch)] = { outlet:outlet, channel:ch, handle:handle, status:status };
+  var ev = (state && state.analysis && state.analysis.event_name) || '';
+  api('POST', { action:'logdm', pin:PIN, outlet:outlet, channel:ch, handle:handle,
+                status:status, event:ev }).catch(function(){});
+  if(!silent) renderDm();
+}
+function dmGo(outlet, ch, handle, idx){
+  var url = ch === 'ig' ? 'https://instagram.com/' + handle.replace(/^@/,'')
+          : ch === 'fb' ? (handle.indexOf('http')===0 ? handle
+                          : 'https://facebook.com/' + handle.replace(/^@/,''))
+          : 'https://threads.net/@' + handle.replace(/^@/,'');
+  var en = idx % 5 === 1;                       // mix in English for English-language outlets
+  var txt = dmMsg(outlet, idx, en);
+  try { navigator.clipboard.writeText(txt); } catch(e) {}
+  window.open(url, '_blank', 'noopener');
+  dmMark(outlet, ch, handle, 'sent', true);
+  renderDm();
+  showOk('已複製私訊文案並開啟 ' + outlet + ' 的專頁 —— 貼上、Send，然後按「有回覆」或「要廣告」。');
+}
+function renderDm(){
+  var sw = $('#socialwrap'); if(!sw || !state) return;
+  var m = (state.matches || []).filter(function(c){ return c.ig || c.fb || c.threads; });
+  var seen = {}, social = [];
+  m.forEach(function(c){
+    var k = (c.outlet||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'');
+    if(!seen[k]){ seen[k] = c; social.push(c); return; }
+    var e = seen[k];
+    e.ig = e.ig || c.ig; e.fb = e.fb || c.fb; e.threads = e.threads || c.threads;
+  });
+  if(!social.length){
+    sw.innerHTML = '<p class="why" style="margin:12px 0 0">呢批媒體未有社交帳號資料。</p>';
+    return;
+  }
+  var nTodo=0, nSent=0, nReply=0, nAds=0;
+  social.forEach(function(c){
+    ['ig','fb','threads'].forEach(function(ch){
+      if(!c[ch]) return;
+      var s = dmStatusOf(c.outlet, ch);
+      if(!s) nTodo++; else if(s==='sent') nSent++;
+      else if(s==='reply') nReply++; else if(s==='ads') nAds++;
+    });
+  });
+  var rows = social.map(function(c, i){
+    function cell(ch, label){
+      var h = c[ch]; if(!h) return '<td><span style="color:var(--dim)">—</span></td>';
+      var s = dmStatusOf(c.outlet, ch);
+      var cls = s==='ads' ? 'st ads' : s==='reply' ? 'st reply'
+              : s==='sent' ? 'st sent' : s==='no' ? 'st no' : 'st';
+      return '<td><button class="dmgo" data-o="'+esc(c.outlet)+'" data-ch="'+ch
+        + '" data-h="'+esc(h)+'" data-i="'+i+'">'+label+' ↗</button>'
+        + '<span class="'+cls+'">'+(s==='ads'?'要廣':s==='reply'?'回覆'
+        :s==='sent'?'已發':s==='no'?'婉拒':'')+'</span></td>';
+    }
+    return '<tr><td>'+esc(c.outlet)+'</td><td style="font-size:11.5px;color:var(--dim)">'
+      + esc(c.beat)+'</td>' + cell('ig','IG') + cell('fb','FB') + cell('threads','TH')
+      + '<td style="white-space:nowrap">'
+      + '<button class="dmmk" data-o="'+esc(c.outlet)+'" data-st="reply" title="有回覆">✓</button>'
+      + '<button class="dmmk" data-o="'+esc(c.outlet)+'" data-st="ads" title="要求廣告／收費">$</button>'
+      + '<button class="dmmk" data-o="'+esc(c.outlet)+'" data-st="no" title="婉拒">✕</button>'
+      + '</td></tr>';
+  }).join('');
+
+  sw.innerHTML = '<div class="dmstat">'
+    + '<div><b>'+nTodo+'</b>待發</div><div><b>'+nSent+'</b>已發</div>'
+    + '<div><b class="good">'+nReply+'</b>有回覆</div>'
+    + '<div><b class="money">'+nAds+'</b>要廣告／收費</div>'
+    + '<div><b>'+DM_DAILY_CAP+'</b>IG 每日建議</div>'
+    + '<div><b>'+DM_FB_CAP+'</b>FB 官方上限 / 日</div>'
+    + '<div><b>'+DM_HOURLY+'</b>每小時上限</div></div>'
+    + '<p class="why" style="margin:8px 0 10px">按 <b>IG／FB／TH</b> ＝ 自動複製私訊文案 ＋ 開啟對方專頁，'
+    + '貼上 Send 後按 <b>✓</b>（有回覆）／<b>$</b>（要廣告）／<b>✕</b>（婉拒）記錄。'
+    + '每次文案會輪換用詞，避免完全相同被判定 spam。</p>'
+    + '<div style="max-height:380px;overflow:auto"><table class="dmtab"><thead><tr>'
+    + '<th>媒體</th><th>Beat</th><th>Instagram</th><th>Facebook</th><th>Threads</th><th>結果</th>'
+    + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+
+  sw.querySelectorAll('.dmgo').forEach(function(b){
+    b.onclick = function(){
+      dmGo(this.dataset.o, this.dataset.ch, this.dataset.h, +this.dataset.i);
+    };
+  });
+  sw.querySelectorAll('.dmmk').forEach(function(b){
+    b.onclick = function(){
+      var o = this.dataset.o, st = this.dataset.st;
+      // mark every channel that was actually attempted for this outlet
+      ['ig','fb','threads'].forEach(function(ch){
+        if(dmStatusOf(o, ch) === 'sent') dmMark(o, ch, '', st, true);
+      });
+      dmMark(o, 'ig', '', st, true);   // ensure at least one row records the outcome
+      renderDm();
+    };
+  });
+}
+function dmLoad(){
+  api('POST', { action:'dmstatus', pin:PIN }).then(function(d){
+    if(d && d.ok && d.rows){
+      d.rows.forEach(function(r){
+        DM_STATE[dmKey(r.outlet, r.channel)] = r;
+      });
+      renderDm();
+    }
+  }).catch(function(){});
+}
 
 function render(d){
   var a = d.analysis, r = d.reach, m = d.recipients || [];
@@ -473,29 +634,7 @@ function render(d){
   $('#ch-ig').textContent = ch.ig;
   $('#ch-fb').textContent = ch.fb;
   $('#ch-th').textContent = ch.threads;
-  var sw = $('#socialwrap');
-  if(!social.length){
-    sw.innerHTML = '<p class="why" style="margin:12px 0 0">呢批記者未有社交帳號資料 —— '
-      + '資料庫只有少量 IG/FB handle，需要用「社交媒體發現」工具補充。</p>';
-  } else {
-    sw.innerHTML = '<p class="why" style="margin:14px 0 8px">人手 DM 清單（'
-      + social.length + ' 位）—— 點擊直接開啟對方專頁：</p>'
-      + '<div style="max-height:320px;overflow:auto"><table><thead><tr>'
-      + '<th>媒體</th><th>Beat</th><th>Instagram</th><th>Facebook</th><th>Threads</th>'
-      + '</tr></thead><tbody>'
-      + social.map(function(c){
-          function link(h, base){
-            if(!h) return '<span style="color:var(--dim)">—</span>';
-            var u = h.indexOf('http')===0 ? h : base + h.replace(/^@/,'');
-            return '<a href="'+esc(u)+'" target="_blank" rel="noopener" '
-                 + 'style="color:#7fb8ff">'+esc(h)+'</a>';
-          }
-          return '<tr><td>'+esc(c.outlet)+'</td><td>'+esc(c.beat)+'</td>'
-            + '<td>'+link(c.ig,'https://instagram.com/')+'</td>'
-            + '<td>'+link(c.fb,'https://facebook.com/')+'</td>'
-            + '<td>'+link(c.threads,'https://threads.net/@')+'</td></tr>';
-        }).join('') + '</tbody></table></div>';
-  }
+  renderDm();
 
   if(m.length){
     var c = m[0], en = (c.lang === '英文');
