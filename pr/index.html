@@ -1646,6 +1646,24 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
 
   /* ---------- AI 改寫 / 翻譯 ---------- */
   var lastAI = '';
+
+  // 版本組：同一份新聞稿嘅原文／優化版／英文版／中文版全部歸去 GSheet 同一行。
+  // 用原文 hash 做 key，所以在同一個稿上面連環改幾次都係同一組。
+  // 用戶如果改咗原文（唔係撳「套用」帶入），就開新一組。
+  var aiGroup = '';
+  var aiAppliedFromAI = false;
+
+  function hashText(s){
+    var h = 5381;
+    for (var i = 0; i < s.length; i++){ h = ((h << 5) + h + s.charCodeAt(i)) | 0; }
+    return 'G' + Math.abs(h).toString(36).toUpperCase();
+  }
+  if (ta){
+    ta.addEventListener('input', function(){
+      if (aiAppliedFromAI){ aiAppliedFromAI = false; return; }
+      aiGroup = '';   // 原文真係改過 → 下一輪開新版本組
+    });
+  }
   function esc(s){ return String(s == null ? '' : s)
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
@@ -1662,7 +1680,9 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
     if (out) out.classList.add('hide');
 
     var instr = ($('#aiinstr') && $('#aiinstr').value || '').trim();
-    api('POST', { action:'enhance', pin:PIN, text:text, mode:mode, instruction:instr })
+    if (!aiGroup) aiGroup = hashText(text);   // 同一份稿沿用同一版本組
+    api('POST', { action:'enhance', pin:PIN, text:text, mode:mode,
+                  instruction:instr, group:aiGroup })
       .then(function(d){
         btns.forEach(function(b){ b.disabled = false; });
         if (!d || !d.ok){
@@ -1673,8 +1693,12 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
         if (stat) stat.textContent = '';
         if ($('#aioutnote')){
           var n = d.note || '';
-          if (d.saved && d.version) n += '  ·  ✅ 已存入 GSheet（' + d.version + '）';
-          else if (d.savedError) n += '  ·  ⚠️ 存檔失敗：' + d.savedError;
+          if (d.saved && d.version){
+            n += '  ·  ✅ 已存入 GSheet「AI改寫記錄」版本組 ' + d.version;
+            n += '（原文／優化版／英文版／中文版同屬一行）';
+          } else if (d.savedError){
+            n += '  ·  ⚠️ 存檔失敗：' + d.savedError;
+          }
           $('#aioutnote').textContent = n;
         }
         if ($('#aitext')) $('#aitext').textContent = lastAI;
@@ -1692,6 +1716,7 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
   if ($('#aiuse')) $('#aiuse').addEventListener('click', function(){
     if (!lastAI) return;
     if (!confirm('用 AI 版本取代現時的新聞稿內容？（原文會被覆蓋，可用 Ctrl+Z 還原）')) return;
+    aiAppliedFromAI = true;      // 唔好因為呢次改動而開新版本組
     ta.value = lastAI; updCount();
     ta.focus();
   });
