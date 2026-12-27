@@ -239,6 +239,7 @@ const pct=(a,b)=>b?Math.round(a/b*100):0;
 
 /* ============ CLOUD SYNC ============ */
 let cloudTimer=null, cloudState='idle';
+function stripAi(rec){ const o=Object.assign({},rec); delete o.ai; return o }
 function cloudPush(rec){
   if(!CLOUD) return;
   clearTimeout(cloudTimer);
@@ -247,7 +248,7 @@ function cloudPush(rec){
       cloudState='sending';
       fetch(CLOUD,{method:'POST',mode:'no-cors',
         headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify({subject:rec.subject, record:rec})})
+        body:JSON.stringify({subject:rec.subject, record:stripAi(rec)})})
         .then(()=>{ cloudState='sent'; paintCloud() })
         .catch(()=>{ cloudState='offline'; paintCloud() });
     }catch(e){ cloudState='offline'; paintCloud() }
@@ -495,7 +496,7 @@ function backfillCloud(){
     try{
       fetch(CLOUD,{method:'POST',mode:'no-cors',
         headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify({subject:r.subject,record:r})}).catch(()=>{});
+        body:JSON.stringify({subject:r.subject,record:stripAi(r)})}).catch(()=>{});
     }catch(e){}
   });
   const el=document.getElementById('bfnote');
