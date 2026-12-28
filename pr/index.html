@@ -455,12 +455,27 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
         </div>
         <div class="row" style="margin-top:15px">
           <button id="aiprev" class="ghost" type="button">👁 預覽 AI 度身草稿（前 4 位）</button>
+          <button id="emailprev" class="ghost icobtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M2.5 7.5 12 13.5 21.5 7.5"/></svg>預覽最終電郵（唔會發送）</button>
           <button id="send" class="bigbtn">確認發送</button>
           <button class="ghost" id="again" type="button">重新開始</button>
         </div>
         <div id="prevbox" class="hide" style="margin-top:14px">
           <div id="prevmeta" class="aihint" style="margin-bottom:10px"></div>
           <div id="prevlist"></div>
+        </div>
+        <div id="eprevbox" class="hide" style="margin-top:14px">
+          <div class="epwrap">
+            <div class="ephead">
+              <span class="epbadge">未發送任何郵件</span>
+              <span style="font-size:15.6px;color:#8a90a2">記者實際會收到的完整電郵（主旨＋純文字＋HTML）</span>
+              <span class="sp"></span>
+              <div class="eptabs">
+                <button class="eptab on" id="eptext" type="button">純文字</button>
+                <button class="eptab" id="ephtmlb" type="button">HTML 預覽</button>
+              </div>
+            </div>
+            <div id="epbody"></div>
+          </div>
         </div>
         <div class="card hide" id="cresult" style="margin-top:14px">
           <h3>發送結果</h3>
@@ -1303,6 +1318,35 @@ if (pvEl) pvEl.onclick = function(){
     });
 };
 
+// ── 活動記錄（Campaign）───────────────────────────────────────────────────────────
+// 發送前先建立／更新活動記錄，同事之後可以在右上角「活動看板」接手同一個活動。
+var CAMP_WARN = '';
+function campaignTitle(){
+  var a = (state && state.analysis) || {};
+  return a.event_name || a.title || a.headline
+       || ('媒體邀請 ' + new Date().toISOString().slice(0, 10));
+}
+// A campaign record is bookkeeping — it must never block the actual send.
+function saveCampaignBeforeSend(){
+  if(!state || !state.analysis) return Promise.resolve('');
+  return api('POST', {
+    action:'savecampaign', pin:PIN,
+    title: campaignTitle(),
+    release_url: releaseLink(),
+    recipients_count: (state.recipients || []).length,
+    press_text: ($('#text') || {}).value || '',
+    analysis: state.analysis,
+    recipient_ids: (state.recipients || []).map(function(r){ return r && r.id; }).filter(Boolean),
+    operator: '',
+    campaign_id: state.campaign_id || ''
+  }).then(function(d){
+    if(d && d.ok && d.campaign_id){ state.campaign_id = d.campaign_id; return ''; }
+    return '⚠ 活動記錄未建立：' + ((d && d.error) || '未知') + '（發送照常進行）';
+  }).catch(function(e){
+    return '⚠ 活動記錄未建立：' + e.message + '（發送照常進行）';
+  });
+}
+
 $('#send').onclick = function(){
   if(!state){ showErr('請先分析文件。'); return; }
   var testTo = $('#testto').value.trim();
@@ -1311,17 +1355,25 @@ $('#send').onclick = function(){
      + ' 位記者發送？此操作無法撤回。');
   if(!confirm(msg)) return;
   var btn = this; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 發送中…';
-  api('POST', {action:'send', pin:PIN, analysis:state.analysis,
-    recipients:state.recipients, mode: state.analysis.is_invitation?'invite':'release',
-    press_text: ($('#text') || {}).value || '',
-    release_url: releaseLink(),
-    limit:+$('#limit').value||20, per_hour:+$('#perhour').value||20,
-    card_b64: cardUpload.b64 || '', card_mime: cardUpload.mime || '', test_to:testTo}).then(function(d){
+  CAMP_WARN = '';
+  saveCampaignBeforeSend().then(function(w){
+    if(w) CAMP_WARN = w;
+    return api('POST', {action:'send', pin:PIN, analysis:state.analysis,
+      recipients:state.recipients, mode: state.analysis.is_invitation?'invite':'release',
+      press_text: ($('#text') || {}).value || '',
+      release_url: releaseLink(),
+      campaign_id: state.campaign_id || '',
+      limit:+$('#limit').value||20, per_hour:+$('#perhour').value||20,
+      card_b64: cardUpload.b64 || '', card_mime: cardUpload.mime || '', test_to:testTo});
+  }).then(function(d){
     btn.disabled = false; btn.textContent = '確認發送';
     if(!d || !d.ok){ showErr('發送失敗：' + ((d && d.error) || '未知')); return; }
     $('#sr-sent').textContent = d.sent;
     $('#sr-fail').textContent = d.failed;
-    $('#sr-log').textContent  = (d.log || []).join('\n');
+    var lines = [];
+    if(CAMP_WARN) lines.push(CAMP_WARN);
+    else if(state.campaign_id) lines.push('活動記錄：' + state.campaign_id + '（右上角「活動看板」可接手）');
+    $('#sr-log').textContent  = lines.concat(d.log || []).join('\n');
     $('#cresult').classList.remove('hide');
     $('#cresult').scrollIntoView({behavior:'smooth'});
     showOk('已發送 ' + d.sent + ' 封。');
@@ -1348,12 +1400,135 @@ $('#again').onclick = function(){ location.reload(); };
   font-size:14.5px;padding:6px 12px;border-radius:7px;cursor:pointer;font-family:inherit}
 .relbtn:hover{background:#3a4459;border-color:#4b5872}
 .relbtn:disabled{opacity:.55;cursor:default}
+/* ===== 活動看板 Campaign Board ＋ 最終電郵預覽 — added 2026-12-28 ===== */
+/* 右上角兩粒 pill 用一個 flex 容器排隊，避免用固定 right 值互相疊住（手機版尤其重要） */
 #cdbtn{position:fixed;top:16px;right:20px;z-index:1100;
   background:rgba(20,23,33,.92);backdrop-filter:blur(10px);
   border:1px solid #333a4a;color:#e8eaf0;font-weight:700;font-size:16.2px;
   padding:10px 16px;border-radius:10px;cursor:pointer;user-select:none;
   letter-spacing:.02em;display:flex;align-items:center;gap:7px;
   box-shadow:0 4px 18px rgba(0,0,0,.45);transition:.16s}
+#topbar{position:fixed;top:16px;right:20px;z-index:1100;display:flex;gap:9px;align-items:center}
+#topbar #cdbtn{position:static;top:auto;right:auto}
+#cmpbtn{background:rgba(20,23,33,.92);backdrop-filter:blur(10px);
+  border:1px solid #333a4a;color:#e8eaf0;font-weight:700;font-size:16.2px;
+  padding:10px 16px;border-radius:10px;cursor:pointer;user-select:none;
+  letter-spacing:.02em;display:flex;align-items:center;gap:7px;
+  box-shadow:0 4px 18px rgba(0,0,0,.45);transition:.16s}
+#cmpbtn:hover{background:linear-gradient(135deg,#e8462c,#ff7a45);border-color:#e8462c;
+  color:#fff;transform:translateY(-1px);box-shadow:0 6px 22px rgba(232,70,44,.42)}
+#cmpbtn .cddot{width:7px;height:7px;border-radius:50%;background:#8fb4ff;flex:0 0 auto}
+#cmpbtn:hover .cddot{background:#fff}
+#cmpbtn svg{width:17px;height:17px;display:block;flex:0 0 auto}
+body.cmp-open #topbar{display:none!important}
+#cmpov{position:fixed;inset:0;background:rgba(8,10,16,.86);z-index:1250;display:none;overflow:auto;padding:20px}
+#cmpov.on{display:block}
+#cmpwrap{max-width:1720px;margin:0 auto;background:#12141c;border:1px solid #2a2d3a;
+  border-radius:14px;overflow:hidden}
+#cmphead{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #2a2d3a;
+  background:linear-gradient(180deg,#191c26,#12141c);flex-wrap:wrap}
+#cmphead h2{margin:0;font-size:20px;color:#fff;font-weight:700;display:flex;align-items:center;gap:9px}
+#cmphead h2 svg{width:21px;height:21px;display:block;color:#ff7a45;flex:0 0 auto}
+#cmphead .sp{flex:1}
+#cmpbody{padding:14px 20px 24px}
+#cmpmeta{font-size:16.5px;color:#8a90a2;margin-bottom:13px}
+#cmpsum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+#cmpsum div{background:#0d0f16;border:1px solid #2a3140;border-radius:11px;padding:12px 15px}
+#cmpsum .n{font-size:24px;font-weight:700;color:#fff;display:block;line-height:1.2}
+#cmpsum .l{font-size:15px;color:#8a90a2}
+.cmpitem{margin-bottom:9px}
+.cmprow{display:grid;
+  grid-template-columns:minmax(230px,2.3fr) minmax(90px,1fr) minmax(150px,1.4fr)
+                      minmax(120px,1fr) minmax(80px,.7fr) minmax(150px,1.4fr) auto;
+  gap:12px;align-items:center;padding:13px 15px;border:1px solid #222735;border-radius:11px;
+  background:#0f1119;transition:.15s}
+.cmprow:hover{border-color:#3a4459;background:#12151f}
+.cmpcell{font-size:15.6px;color:#cfd4de;min-width:0;line-height:1.5}
+.cmpcell .l{display:block;font-size:12.4px;color:#6b7285;letter-spacing:.5px;
+  text-transform:uppercase;margin-bottom:3px;font-weight:600}
+.cmpcell .ttl{color:#fff;font-weight:700;font-size:16.8px;line-height:1.35;word-break:break-word}
+.cmpcell .cid{display:block;font-family:ui-monospace,monospace;font-size:13.2px;
+  color:#6b7285;margin-top:3px;font-weight:400}
+.cmpst{display:inline-block;padding:3px 9px;border-radius:6px;font-size:14.2px;font-weight:600;
+  background:#1e3a5f;color:#7fb2ff;white-space:nowrap}
+.cmpst.done{background:#14432c;color:#4ade80}
+.cmpst.bad{background:#4a1e1e;color:#ff9090}
+.cmpbar{height:6px;background:#222735;border-radius:99px;overflow:hidden;margin-top:7px}
+.cmpbar i{display:block;height:100%;background:linear-gradient(90deg,#e8462c,#ff7a45)}
+.cmpacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.cmpacts button{font-size:15.6px;padding:8px 14px;border-radius:8px;border:1px solid #3a4459;
+  background:#2b3344;color:#e8eaf0;font-weight:700;cursor:pointer;font-family:inherit;
+  transition:.14s;white-space:nowrap}
+.cmpacts button:hover{background:#3a4459}
+.cmpacts button.go{background:#e8462c;border-color:#e8462c;color:#fff}
+.cmpacts button.go:hover{background:#ff5a3c}
+.cmpacts button:disabled{opacity:.5;cursor:default}
+.cmpdetail{background:#0b0d13;border:1px solid #222735;border-radius:10px;
+  padding:13px 15px;margin-top:9px}
+.cmpdetail h4{margin:0 0 8px;font-size:15.6px;color:#cfd4de;font-weight:700}
+.cmpdlinfo{font-size:15.2px;color:#8a90a2;margin-bottom:11px;word-break:break-all}
+.cmpdlinfo a{color:#8fb4ff;text-decoration:none}
+.cmpdlinfo a:hover{text-decoration:underline}
+.cmpscroll{overflow-x:auto}
+#cmptable{width:100%;border-collapse:collapse;font-size:15px;color:#d6dae6}
+#cmptable th{text-align:left;padding:9px 8px;border-bottom:1px solid #2a2d3a;color:#8a90a2;
+  font-weight:600;font-size:14.4px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+#cmptable td{padding:9px 8px;border-bottom:1px solid #1d2029;vertical-align:top}
+#cmptable tr:hover td{background:#12151f}
+#cmptable td.em{font-family:ui-monospace,monospace;font-size:14.6px;color:#7fb2ff;word-break:break-all}
+.cmpempty{padding:32px;text-align:center;color:#6b7285;font-size:16.5px;
+  border:1px dashed #2a3040;border-radius:11px}
+.cmpempty.sm{padding:20px}
+/* ---- 預覽最終電郵 ---- */
+.ghost.icobtn{display:inline-flex;align-items:center;gap:8px}
+.ghost.icobtn svg{width:17px;height:17px;display:block;flex:0 0 auto}
+.epwrap{margin-top:0;background:#0f1119;border:1px solid #222735;border-radius:11px;overflow:hidden}
+.ephead{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:12px 15px;
+  border-bottom:1px solid #222735;background:#12151f}
+.ephead .sp{flex:1}
+.epbadge{background:#3a2a10;color:#f0c060;font-weight:700;font-size:14.4px;
+  padding:4px 11px;border-radius:6px;white-space:nowrap}
+.eptabs{display:flex;gap:7px}
+.eptab{background:#222735;border:1px solid #2f3546;color:#c9c9d4;font-size:15.6px;font-weight:700;
+  padding:7px 14px;border-radius:8px;cursor:pointer;font-family:inherit;transition:.14s}
+.eptab:hover{background:#2f3546}
+.eptab.on{background:#e8462c;border-color:#e8462c;color:#fff}
+.epmeta{padding:13px 15px;display:flex;flex-direction:column;gap:8px}
+.epsub{color:#fff;font-weight:700;font-size:16.5px;word-break:break-word}
+.epaa{display:flex;gap:20px;flex-wrap:wrap;font-size:15.6px;color:#b8bece}
+.epaa b{color:#fff}
+.epbody{padding:0 15px 15px}
+.epbody pre{max-height:430px}
+#epframe{width:100%;height:480px;border:1px solid #2a3040;border-radius:9px;background:#fff;display:block}
+@media(max-width:1100px){
+  /* 三欄兩行：活動名佔一整行，其餘欄位自動排落去 —— 唔可以為咗慳位而收起「建立時間／最後更新」 */
+  .cmprow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cmprow .cmpcell.ttlwrap{grid-column:1/-1}
+}
+@media(max-width:760px){
+  #topbar{top:10px;right:10px;left:10px;gap:6px;justify-content:flex-end}
+  #topbar #cdbtn,#topbar #cmpbtn{font-size:14.4px;padding:8px 11px;gap:5px}
+  #cmpbtn svg,#topbar #cdbtn .cddot{width:15px;height:15px}
+  #cmpov{padding:9px}
+  #cmphead{padding:12px 13px;gap:8px}
+  #cmphead h2{font-size:16.8px}
+  #cmphead h2 svg{width:18px;height:18px}
+  #cmpbody{padding:12px 13px 18px}
+  #cmpsum{grid-template-columns:repeat(2,1fr);gap:8px}
+  #cmpsum div{padding:10px 12px}
+  #cmpsum .n{font-size:20px}
+  .cmprow{grid-template-columns:1fr;gap:9px;padding:13px}
+  .cmpacts{justify-content:flex-start}
+  .cmpacts button{flex:1 1 40%}
+  #cmptable{font-size:13.8px}
+  #cmptable{min-width:600px}
+  .ephead{padding:11px 12px}
+  .epmeta{padding:12px}
+  .epbody{padding:0 12px 12px}
+  .epaa{gap:12px;font-size:15px}
+  .eptab{font-size:14.4px;padding:7px 11px}
+  #epframe{height:400px}
+}
 #cdbtn:hover{background:linear-gradient(135deg,#e8462c,#ff7a45);border-color:#e8462c;
   color:#fff;transform:translateY(-1px);box-shadow:0 6px 22px rgba(232,70,44,.42)}
 #cdbtn .cddot{width:7px;height:7px;border-radius:50%;background:#4ade80;flex:0 0 auto}
@@ -1439,8 +1614,29 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
 .lt-缺聯絡{background:#3a1e1e;color:#e08080}
 </style>
 
+<div id="topbar">
+<div id="cmpbtn" title="活動看板 — 已建立的媒體邀請活動、進度、逐位記者發送記錄"><span class="cddot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.6" height="18" rx="1.8"/><rect x="13.4" y="3" width="7.6" height="11" rx="1.8"/></svg>活動看板</div>
 <div id="cdbtn" title="媒體聯絡人名錄 — 搜尋、新增、編輯、DM"><span class="cddot"></span>📇 聯絡人名錄</div>
+</div>
 <div id="cdtoast"></div>
+
+<!-- ===== 活動看板 overlay ===== -->
+<div id="cmpov">
+ <div id="cmpwrap">
+  <div id="cmphead">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.6" height="18" rx="1.8"/><rect x="13.4" y="3" width="7.6" height="11" rx="1.8"/></svg>活動看板 Media Invitations</h2>
+    <span style="font-size:14.4px;color:#8a90a2">每個活動都記錄新聞稿、分析、收件人同逐位記者發送記錄</span>
+    <span class="sp"></span>
+    <button class="ghost" id="cmpreload" type="button" style="font-size:16.2px">↻ 重載</button>
+    <button class="ghost" id="cmpclose" type="button" style="font-size:16.2px">✕ 關閉</button>
+  </div>
+  <div id="cmpbody">
+    <div id="cmpsum"></div>
+    <div id="cmpmeta">載入中…</div>
+    <div id="cmplist"></div>
+  </div>
+ </div>
+</div>
 
 <div id="cdov">
  <div id="cdwrap">
@@ -1948,7 +2144,6 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
   if ($('#aiclear')) $('#aiclear').addEventListener('click', function(){
     $('#aiout').classList.add('hide'); lastAI = '';
   });
-
   /* ---------- 拖放區狀態：已有檔就標記完成 ---------- */
   ['#file','#cardfile'].forEach(function(sel){
     var el = $(sel);
@@ -1962,6 +2157,342 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
 })();
 </script>
 
+<script>
+/* ===== 活動看板 Campaign Board ＋ 預覽最終電郵 — added 2026-12-28 =====
+   Reads the portal's own globals (api / PIN / state / releaseLink / showOk / showErr)
+   so a campaign opened from the board can be carried on without a second backend. */
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  function e(s){ return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function call(p){ return api('POST', p); }
+  function num(v){ var n = parseInt(v, 10); return isNaN(n) ? 0 : n; }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  // Staff read these times in Hong Kong, so format in HKT regardless of the device timezone.
+  var HKF = null;
+  try {
+    HKF = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Hong_Kong', year:'numeric',
+      month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false });
+  } catch(x){ HKF = null; }
+  // Backend timestamps arrive as a JS Date string ("Mon Dec 28 2026 13:29:52 GMT+0800 …").
+  function fmtTime(s){
+    if(!s) return '—';
+    var d = new Date(s);
+    if(isNaN(d.getTime())) return String(s).replace(/\s*GMT.*$/, '');
+    if(HKF){
+      var p = {};
+      HKF.formatToParts(d).forEach(function(x){ p[x.type] = x.value; });
+      return p.year + '-' + p.month + '-' + p.day + ' ' + (p.hour === '24' ? '00' : p.hour) + ':' + p.minute;
+    }
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate())
+         + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  var CMP = { rows: [], loaded: false, detail: {}, busy: false };
+
+  function statusBadge(s){
+    var t = String(s || '');
+    var cls = /^ok/i.test(t) ? ' done' : (/fail|失敗|error/i.test(t) ? ' bad' : '');
+    return '<span class="cmpst' + cls + '">' + e(t || '—') + '</span>';
+  }
+  function cell(label, html, extraCls){
+    return '<div class="cmpcell' + (extraCls ? ' ' + extraCls : '') + '">'
+         + '<span class="l">' + e(label) + '</span>' + html + '</div>';
+  }
+  function sumCell(n, l){
+    return '<div><span class="n">' + n + '</span><span class="l">' + e(l) + '</span></div>';
+  }
+
+  function item(r){
+    var tot = num(r.total), em = num(r.emailed), dm = num(r.dmed);
+    var pct = tot ? Math.min(100, Math.round(em / tot * 100)) : 0;
+    var cid = e(r.campaign_id || '');
+    return '<div class="cmpitem" data-cid="' + cid + '">'
+      + '<div class="cmprow">'
+      +   cell('活動', '<span class="ttl">' + e(r.title || '（未命名活動）') + '</span>'
+             + '<span class="cid">' + cid + '</span>', 'ttlwrap')
+      +   cell('建立者', e(r.owner || '—'))
+      +   cell('建立時間', e(fmtTime(r.created)))
+      +   cell('電郵 sent / total',
+             '<span style="color:#fff;font-weight:700">' + em + ' / ' + tot + '</span>'
+             + statusBadge(r.status || '進行中')
+             + '<span class="cmpbar"><i style="width:' + pct + '%"></i></span>')
+      +   cell('DM', '<span style="color:#fff;font-weight:700">' + dm + '</span>')
+      +   cell('最後更新', e(fmtTime(r.updated)))
+      +   '<div class="cmpacts">'
+      +     '<button class="go" type="button" data-act="resume" title="接手此活動：還原新聞稿、分析同連結">繼續</button>'
+      +     '<button type="button" data-act="detail" title="逐位記者發送記錄">詳情</button>'
+      +   '</div>'
+      + '</div>'
+      + '</div>';
+  }
+
+  function render(){
+    var rows = CMP.rows || [];
+    var mailSum = 0, mailTot = 0, dmSum = 0;
+    rows.forEach(function(r){ mailSum += num(r.emailed); mailTot += num(r.total); dmSum += num(r.dmed); });
+    $('#cmpsum').innerHTML = sumCell(rows.length, '活動總數') + sumCell(mailSum, '已發電郵')
+      + sumCell(mailTot, '收件人總數') + sumCell(dmSum, '已發 DM');
+    if(!rows.length){
+      $('#cmpmeta').textContent = '未有活動';
+      $('#cmplist').innerHTML = '<div class="cmpempty">未有活動。'
+        + '在 Step03 按「確認發送」後，系統會自動建立活動記錄，之後在這裡可以接手。</div>';
+      return;
+    }
+    $('#cmpmeta').textContent = '顯示 ' + rows.length + ' 個活動（最新在最上）　·　按「繼續」接手活動，按「詳情」睇逐位記者發送記錄';
+    $('#cmplist').innerHTML = rows.map(item).join('');
+  }
+
+  function load(){
+    $('#cmpmeta').textContent = '載入中…';
+    call({ action:'campaigns', pin:PIN }).then(function(d){
+      if(!d || !d.ok){
+        $('#cmpmeta').textContent = '載入失敗：' + ((d && d.error) || '未知');
+        $('#cmplist').innerHTML = '';
+        return;
+      }
+      CMP.rows = d.campaigns || [];
+      CMP.loaded = true;
+      CMP.detail = {};
+      render();
+    }).catch(function(err){
+      $('#cmpmeta').textContent = '載入失敗：' + err.message;
+      $('#cmplist').innerHTML = '';
+    });
+  }
+
+  function detailHtml(d){
+    var rows = d.log || [];
+    var info = '<div class="cmpdlinfo">新聞稿連結：'
+      + (d.release_url
+          ? '<a href="' + e(d.release_url) + '" target="_blank" rel="noopener">' + e(d.release_url) + '</a>'
+          : '（未發佈）')
+      + '　·　新聞稿全文 ' + ((d.press_text || '').length) + ' 字'
+      + '　·　狀態 ' + e(d.status || '—')
+      + '　·　建立者 ' + e(d.owner || '—')
+      + '　·　建立時間 ' + e(fmtTime(d.created)) + '</div>';
+    var head = '<h4>逐位記者發送記錄　·　' + e(d.campaign_id || '') + '　·　收件人 '
+      + num(d.total) + ' 位　·　已記錄 ' + rows.length + ' 條</h4>';
+    if(!rows.length){
+      return info + head + '<div class="cmpempty sm">未有發送記錄 —— 測試發送（填測試收件人）亦會記錄在此。</div>';
+    }
+    var t = '<div class="cmpscroll"><table id="cmptable"><thead><tr>'
+      + '<th>時間</th><th>姓名</th><th>媒體</th><th>Email</th><th>狀態</th><th>操作人</th>'
+      + '</tr></thead><tbody>'
+      + rows.map(function(r){
+          var subj = r.subject ? ' title="主旨：' + e(r.subject) + '"' : '';
+          return '<tr' + subj + '>'
+            + '<td style="white-space:nowrap;color:#9aa2b4">' + e(fmtTime(r.time)) + '</td>'
+            + '<td style="color:#fff">' + e(r.name || '（編輯部）') + '</td>'
+            + '<td>' + e(r.outlet || '—') + '</td>'
+            + '<td class="em">' + e(r.email || '—') + '</td>'
+            + '<td>' + statusBadge(r.status)
+              + (r.kind ? ' <span style="font-size:13.4px;color:#8a90a2">' + e(r.kind) + '</span>' : '')
+              + '</td>'
+            + '<td>' + e(r.operator || '—') + '</td>'
+            + '</tr>';
+        }).join('')
+      + '</tbody></table></div>';
+    return info + head + t;
+  }
+
+  function fillDetail(box, cid){
+    if(CMP.detail[cid]){ box.innerHTML = detailHtml(CMP.detail[cid]); return; }
+    call({ action:'campaign', pin:PIN, campaign_id:cid }).then(function(d){
+      if(!d || !d.ok){ box.innerHTML = '<h4>載入失敗：' + e((d && d.error) || '未知') + '</h4>'; return; }
+      CMP.detail[cid] = d;
+      box.innerHTML = detailHtml(d);
+    }).catch(function(err){
+      box.innerHTML = '<h4>載入失敗：' + e(err.message) + '</h4>';
+    });
+  }
+
+  function toggleDetail(itemEl, cid){
+    var box = itemEl.querySelector('.cmpdetail');
+    if(box && !box.classList.contains('hide')){ box.classList.add('hide'); return; }
+    if(!box){
+      box = document.createElement('div');
+      box.className = 'cmpdetail';
+      itemEl.appendChild(box);
+    }
+    box.classList.remove('hide');
+    box.innerHTML = '<h4>載入發送記錄…</h4>';
+    fillDetail(box, cid);
+  }
+
+  // 接手活動：把新聞稿、AI 分析、連結還原，之後同一活動繼續發送（send 會帶 campaign_id）。
+  function resume(cid, btn){
+    if(CMP.busy) return;
+    CMP.busy = true;
+    var old = btn ? btn.textContent : '';
+    if(btn){ btn.disabled = true; btn.textContent = '載入中…'; }
+    // Take whatever data the board already fetched for the details panel, else ask the backend.
+    var cached = CMP.detail[cid];
+    var get = cached && cached.press_text != null
+      ? Promise.resolve(cached)
+      : call({ action:'campaign', pin:PIN, campaign_id:cid });
+    get.then(function(d){
+      if(btn){ btn.disabled = false; btn.textContent = old; }
+      CMP.busy = false;
+      if(!d || !d.ok){ showErr('載入活動失敗：' + ((d && d.error) || '未知')); return; }
+      CMP.detail[cid] = d;
+      var a = d.analysis;
+      if(typeof a === 'string' && a.length){ try { a = JSON.parse(a); } catch(x){ a = null; } }
+      if(!a) a = null;
+      if(!state) state = {};
+      if(a) state.analysis = a;
+      state.campaign_id = cid;
+      // Reverse-engineer state.release from release_url so releaseLink() starts working again.
+      var url = d.release_url || '';
+      var tok = url.split('t=')[1] || '';
+      state.release = { url: url, link: url, token: tok, short: '' };
+      if(!state.recipients) state.recipients = [];
+
+      var ta = document.getElementById('text');
+      var restored = false;
+      if(ta && d.press_text){ ta.value = d.press_text; restored = true;
+        try { ta.dispatchEvent(new Event('input', { bubbles: true })); } catch(x){} }
+
+      close();
+      var name = d.title || cid;
+      var ready = !!a && (state.recipients || []).length > 0;
+      if(ready){
+        showOk('已載入活動：' + name + '，可繼續發送（活動編號 ' + cid + '）。');
+      } else {
+        showOk('已載入活動：' + name
+          + (restored ? '（新聞稿內容已還原）' : '')
+          + '　——　請按「開始 AI 分析 →」重新產生收件人，再按「確認發送」，'
+          + '系統會繼續更新同一個活動（' + cid + '）。');
+      }
+      try { window.scrollTo({ top:0, behavior:'smooth' }); } catch(x){ window.scrollTo(0, 0); }
+    }).catch(function(err){
+      if(btn){ btn.disabled = false; btn.textContent = old; }
+      CMP.busy = false;
+      showErr('載入活動失敗：' + err.message);
+    });
+  }
+
+  function open(){
+    var c1 = $('#cdov');
+    if(c1 && c1.classList.contains('on')){          // 兩個 overlay 唔可以同時開
+      c1.classList.remove('on');
+      document.body.classList.remove('cd-open');
+      var b = $('#cdbtn'); if(b) b.style.display = '';
+    }
+    $('#cmpov').classList.add('on');
+    document.body.classList.add('cmp-open');
+    if(!CMP.loaded) load(); else render();
+  }
+  function close(){
+    $('#cmpov').classList.remove('on');
+    document.body.classList.remove('cmp-open');
+  }
+
+  var cb = $('#cmpbtn');
+  if(cb) cb.onclick = open;
+  var ccl = $('#cmpclose');
+  if(ccl) ccl.onclick = close;
+  var crl = $('#cmpreload');
+  if(crl) crl.onclick = function(){ CMP.detail = {}; load(); };
+  var cov = $('#cmpov');
+  if(cov) cov.onclick = function(ev){ if(ev.target === cov) close(); };
+  var clist = $('#cmplist');
+  if(clist) clist.onclick = function(ev){
+    var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if(!el) return;
+    var itemEl = el.closest('.cmpitem'); if(!itemEl) return;
+    var cid = itemEl.getAttribute('data-cid');
+    var act = el.getAttribute('data-act');
+    if(act === 'detail') toggleDetail(itemEl, cid);
+    if(act === 'resume') resume(cid, el);
+  };
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape' && cov && cov.classList.contains('on')) close();
+  });
+
+  /* ---------- 預覽最終電郵（唔會發送）—— 顯示記者實際會收到嘅整封電郵 ---------- */
+  var EP = { d: null };
+  function paintPreview(r0){
+    var d = EP.d;
+    var mode = (state && state.analysis && state.analysis.is_invitation) ? 'invite' : 'release';
+    $('#epbody').innerHTML =
+      '<div class="epmeta">'
+      + '<div class="epsub">主旨：' + e(d.subject || '（無主旨）') + '</div>'
+      + '<div style="font-size:15.6px;color:#b8bece">樣本收件人：<b style="color:#fff">'
+        + e(d.name || r0.name || '（編輯部）') + '</b>　·　' + e(d.outlet || r0.outlet || '')
+        + '　·　' + e(d.to || r0.email || '') + '</div>'
+      + '<div class="epaa">'
+      +   '<span>全封字數 <b>' + num(d.total_chars) + '</b></span>'
+      +   '<span>引言（按記者度身）<b>' + num(d.pitch_chars) + '</b> 字</span>'
+      +   '<span>新聞稿全文 <b>' + num(d.release_chars) + '</b> 字</span>'
+      +   '<span>模式 <b>' + (mode === 'invite' ? '邀請（invite）' : '新聞稿（release）') + '</b></span>'
+      +   '<span>附新聞稿連結 <b>' + (d.has_release ? '是' : '否') + '</b></span>'
+      + '</div>'
+      + '</div>'
+      + '<div class="epbody">'
+      +   '<div id="epplain"><pre>' + e(d.text || '') + '</pre></div>'
+      +   '<div id="ephtml" class="hide"></div>'
+      + '</div>';
+    // The HTML half goes into a fully sandboxed iframe: remote markup must not run anything.
+    var f = document.createElement('iframe');
+    f.id = 'epframe';
+    f.setAttribute('sandbox', '');
+    f.setAttribute('title', '最終電郵 HTML 預覽（未發送）');
+    f.srcdoc = d.html || '<!DOCTYPE html><html><body style="font:15px sans-serif;padding:20px">（後端未提供 HTML 版本）</body></html>';
+    var host = document.getElementById('ephtml');
+    if(host) host.appendChild(f);
+    epTab('text');
+  }
+  function epTab(which){
+    var pl = document.getElementById('epplain'), ht = document.getElementById('ephtml');
+    var bt = document.getElementById('eptext'), bh = document.getElementById('ephtmlb');
+    if(!pl || !ht || !bt || !bh) return;
+    var isHtml = (which === 'html');
+    pl.classList.toggle('hide', isHtml);
+    ht.classList.toggle('hide', !isHtml);
+    bt.classList.toggle('on', !isHtml);
+    bh.classList.toggle('on', isHtml);
+  }
+  var bt = document.getElementById('eptext');
+  if(bt) bt.onclick = function(){ epTab('text'); };
+  var bh = document.getElementById('ephtmlb');
+  if(bh) bh.onclick = function(){ epTab('html'); };
+
+  var EB = document.getElementById('emailprev');
+  if(EB) EB.onclick = function(){
+    if(!state || !state.analysis){ showErr('請先分析文件，然後才預覽最終電郵。'); return; }
+    var r0 = (state.recipients || [])[0];
+    if(!r0){ showErr('未有收件人 —— 請先按「開始 AI 分析 →」。'); return; }
+    var box = document.getElementById('eprevbox');
+    var body = document.getElementById('epbody');
+    if(box) box.classList.remove('hide');
+    if(body) body.innerHTML = '<div class="epmeta" style="color:#8a90a2">正在生成最終電郵…</div>';
+    EB.disabled = true;
+    var oldTxt = EB.innerHTML;
+    call({ action:'previewemail', pin:PIN,
+           analysis: state.analysis,
+           mode: state.analysis.is_invitation ? 'invite' : 'release',
+           press_text: ($('#text') || {}).value || '',
+           release_url: releaseLink(),
+           recipient: { outlet: r0.outlet, name: r0.name, email: r0.email, lang: r0.lang } })
+      .then(function(d){
+        EB.disabled = false;
+        if(!d || !d.ok){
+          if(body) body.innerHTML = '<div class="epmeta" style="color:#ff9090">生成失敗：'
+            + e((d && d.error) || '未知') + '</div>';
+          return;
+        }
+        EP.d = d;
+        paintPreview(r0);
+      })
+      .catch(function(err){
+        EB.disabled = false; EB.innerHTML = oldTxt;
+        if(body) body.innerHTML = '<div class="epmeta" style="color:#ff9090">生成失敗：'
+          + e(err.message) + '</div>';
+      });
+  };
+})();
+</script>
 
 </body>
 </html>
