@@ -1086,6 +1086,22 @@ function releaseLink(){
 }
 var SHORTLINK_LIVE = false;   // flip to true after firebean.net/pr/r/ is published
 
+// Delivery is not proven when Gmail accepts the message — the recipient's server can still
+// reject it minutes later. This pulls those notices back into the send log so the portal
+// never shows "OK" for an address that never received anything.
+function checkBounces(silent){
+  return api('POST', { action:'syncbounces', pin:PIN, days:14 }).then(function(d){
+    if(!d || !d.ok) return [];
+    if(d.marked > 0){
+      showErr('發現 ' + d.marked + ' 封退信：'
+        + (d.bounces || []).map(function(b){ return b.email + '（' + b.code + '）'; }).join('、'));
+    } else if(!silent){
+      showOk('已檢查最近 14 日退信：暫時冇新退信。');
+    }
+    return d.bounces || [];
+  }).catch(function(){ return []; });
+}
+
 function releasePanel(){
   var r = state && state.release;
   var url = r && (r.url || r.link);
@@ -1464,7 +1480,10 @@ $('#send').onclick = function(){
         + '（合共 ' + realCount + ' 封）</div>';
     }
     showOk((totalSent + totalFailed >= realCount ? '已全部發送 ' : '已發送 ')
-      + totalSent + ' 封' + (totalFailed ? '，' + totalFailed + ' 封失敗' : '') + '。');
+      + totalSent + ' 封' + (totalFailed ? '，' + totalFailed + ' 封失敗' : '') + '。'
+      + '　45 秒後會自動檢查有冇退信。');
+    // Immediate rejections usually land within a minute; check once unattended.
+    setTimeout(function(){ checkBounces(true); }, 45000);
   }
 
   function step(){
