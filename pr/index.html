@@ -1568,6 +1568,19 @@ $('#again').onclick = function(){ location.reload(); };
 .objopt.on .objsub{color:#c39aa0}
 @media (max-width:760px){ .objopts{grid-template-columns:1fr} .objopt .objname{font-size:16.5px} }
 
+/* 活動詳情統計 chips */
+.cmpchips{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 12px}
+.cmpchips .chip{font-size:13.8px;font-weight:700;padding:5px 12px;border-radius:99px;
+  border:1px solid #2a3140;background:#141821;color:#cfd4de}
+.cmpchips .chip.ok{border-color:#1f5b3a;background:#12241a;color:#6ee7a8}
+.cmpchips .chip.bad{border-color:#5b2026;background:#241315;color:#ff8a94}
+.cmpchips .chip.todo{border-color:#3a4459;color:#9aa2b4}
+.cmpchips .chip.warn{border-color:#5b4a1f;background:#241f12;color:#e8c46e}
+.st{font-size:13.4px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.st.good{background:#12241a;color:#6ee7a8}
+.st.bad{background:#241315;color:#ff8a94}
+.st.todo{background:#181d28;color:#8a90a2}
+
 /* 發送進度 */
 #sendprog{margin:14px 0 0;padding:14px 16px;background:#141821;border:1px solid #2a3140;
   border-radius:10px}
@@ -2447,33 +2460,68 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
 
   function detailHtml(d){
     var rows = d.log || [];
+    var recips = d.recipients || [];
     var info = '<div class="cmpdlinfo">新聞稿連結：'
       + (d.release_url
           ? '<a href="' + e(d.release_url) + '" target="_blank" rel="noopener">' + e(d.release_url) + '</a>'
           : '（未發佈）')
       + '　·　新聞稿全文 ' + ((d.press_text || '').length) + ' 字'
-      + '　·　狀態 ' + e(d.status || '—')
       + '　·　建立者 ' + e(d.owner || '—')
       + '　·　建立時間 ' + e(fmtTime(d.created)) + '</div>';
-    var head = '<h4>逐位記者發送記錄　·　' + e(d.campaign_id || '') + '　·　收件人 '
-      + num(d.total) + ' 位　·　已記錄 ' + rows.length + ' 條</h4>';
-    if(!rows.length){
-      return info + head + '<div class="cmpempty sm">未有發送記錄 —— 測試發送（填測試收件人）亦會記錄在此。</div>';
+
+    // Count from the send log so the numbers always match what actually happened.
+    var nSent = 0, nBounce = 0, nFail = 0;
+    rows.forEach(function(r){
+      var st = String(r.status || '');
+      if(st.indexOf('退信') === 0) nBounce++;
+      else if(st === 'OK') nSent++;
+      else nFail++;
+    });
+
+    if(!recips.length && !rows.length){
+      return info + '<h4>逐位記者發送記錄　·　' + e(d.campaign_id || '') + '</h4>'
+        + '<div class="cmpempty sm">未有發送記錄 —— 測試發送（填測試收件人）亦會記錄在此。</div>';
     }
+
+    // Prefer the full target list: "who has NOT been sent" is the question the office
+    // actually asks, and that only exists if we render the untouched recipients too.
+    var list = recips.length ? recips : rows.map(function(r){
+      return { name: r.name, outlet: r.outlet, email: r.email, status: r.status,
+               sent_at: r.time, code: String(r.status||'').indexOf('退信')===0
+                 ? String(r.status).replace('退信 ','') : '', beat: r.kind };
+    });
+    var nTodo = 0;
+    list.forEach(function(r){ if(!r.status || r.status === '未發送') nTodo++; });
+
+    var head = '<h4>逐位記者狀態　·　' + e(d.campaign_id || '')
+      + '　·　收件人 ' + num(list.length) + ' 位</h4>'
+      + '<div class="cmpchips">'
+      +   '<span class="chip ok">已發送 ' + nSent + '</span>'
+      +   '<span class="chip bad">退信 ' + nBounce + '</span>'
+      +   (nFail ? '<span class="chip bad">失敗 ' + nFail + '</span>' : '')
+      +   '<span class="chip todo">未發送 ' + nTodo + '</span>'
+      +   (d.total && num(d.total) > list.length
+            ? '<span class="chip warn">活動記錄寫入時未存名單（' + num(d.total) + ' 位）</span>' : '')
+      + '</div>';
+
     var t = '<div class="cmpscroll"><table id="cmptable"><thead><tr>'
-      + '<th>時間</th><th>姓名</th><th>媒體</th><th>Email</th><th>狀態</th><th>操作人</th>'
+      + '<th>#</th><th>姓名</th><th>媒體</th><th>Email</th><th>狀態</th><th>時間</th>'
       + '</tr></thead><tbody>'
-      + rows.map(function(r){
-          var subj = r.subject ? ' title="主旨：' + e(r.subject) + '"' : '';
-          return '<tr' + subj + '>'
-            + '<td style="white-space:nowrap;color:#9aa2b4">' + e(fmtTime(r.time)) + '</td>'
+      + list.map(function(r, i){
+          var st = String(r.status || '未發送');
+          var badge = st.indexOf('退信') === 0
+            ? '<span class="st bad">' + e(st) + '</span>'
+            : (st === 'OK' ? '<span class="st good">已發送</span>'
+            : (st === '未發送' ? '<span class="st todo">未發送</span>'
+            : statusBadge(st)));
+          return '<tr>'
+            + '<td style="color:#6b7280">' + (i + 1) + '</td>'
             + '<td style="color:#fff">' + e(r.name || '（編輯部）') + '</td>'
             + '<td>' + e(r.outlet || '—') + '</td>'
             + '<td class="em">' + e(r.email || '—') + '</td>'
-            + '<td>' + statusBadge(r.status)
-              + (r.kind ? ' <span style="font-size:13.4px;color:#8a90a2">' + e(r.kind) + '</span>' : '')
-              + '</td>'
-            + '<td>' + e(r.operator || '—') + '</td>'
+            + '<td>' + badge + '</td>'
+            + '<td style="white-space:nowrap;color:#9aa2b4">'
+            + e(r.sent_at ? fmtTime(r.sent_at) : '—') + '</td>'
             + '</tr>';
         }).join('')
       + '</tbody></table></div>';
