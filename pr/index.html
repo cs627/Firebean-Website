@@ -881,6 +881,10 @@ $('#go').onclick = function(){
     btn.disabled = false; btn.textContent = '開始 AI 分析 →';
     if(!d || !d.ok){ showErr('分析失敗：' + ((d && d.error) || '未知錯誤')); return; }
     state = d; render(d); dmLoad();
+    // English outlets must receive an English release, not an English subject over a Chinese
+    // body. Translate once here and every send carries both editions.
+    state.press_text_en = '';
+    makeEnglish(t);
     publishRelease().then(function(){ renderDm(); });
     $('#c2').classList.remove('hide');
     $('#c1').classList.add('hide'); $('#cstat').classList.add('hide');
@@ -1109,6 +1113,25 @@ function awaitLinkDms(cid){
       + ((d.outlets || []).length > 8 ? ' 等' : '') + '　（唔會重複 DM）');
     return d.linked;
   }).catch(function(){ return 0; });
+}
+
+// Build the English edition once per release and keep it in state for every send.
+function makeEnglish(zh){
+  var box = document.getElementById('enstat');
+  if(box) box.textContent = '英文版：產生中…';
+  return api('POST', { action:'translate', pin:PIN, press_text: zh })
+    .then(function(d){
+      if(d && d.ok && d.en){
+        state.press_text_en = d.en;
+        if(box) box.textContent = '英文版：✔ 已備妥（' + d.en.length + ' 字，英文媒體會收到此版本）';
+      } else {
+        state.press_text_en = '';
+        if(box) box.textContent = '英文版：✗ 未能產生（' + ((d && (d.error || d.note)) || '未知') + '）';
+      }
+    }).catch(function(e){
+      state.press_text_en = '';
+      if(box) box.textContent = '英文版：✗ 失敗（' + e.message + '）';
+    });
 }
 
 function checkBounces(silent){
@@ -1445,6 +1468,7 @@ function saveCampaignBeforeSend(){
     release_url: releaseLink(),
     recipients_count: (state.recipients || []).length,
     press_text: ($('#text') || {}).value || '',
+      press_text_en: (state && state.press_text_en) || '',
     analysis: state.analysis,
     recipient_ids: (state.recipients || []).map(function(r){ return r && r.id; }).filter(Boolean),
     operator: '',
@@ -1593,6 +1617,7 @@ $('#send').onclick = function(){
     api('POST', {action:'send', pin:PIN, analysis:state.analysis,
       recipients: recipients, objective: objective(), mode: objective(),
       press_text: ($('#text') || {}).value || '',
+      press_text_en: (state && state.press_text_en) || '',
       release_url: releaseLink(),
       campaign_id: state.campaign_id || '',
       skip: skip, limit: limit, per_hour: +$('#perhour').value || 20,
@@ -2914,6 +2939,7 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
            analysis: state.analysis,
            objective: objective(), mode: objective(),
            press_text: ($('#text') || {}).value || '',
+      press_text_en: (state && state.press_text_en) || '',
            release_url: releaseLink(),
            recipient: { outlet: r0.outlet, name: r0.name, email: r0.email, lang: r0.lang } })
       .then(function(d){
