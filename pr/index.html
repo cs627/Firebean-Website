@@ -319,6 +319,13 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
         <textarea id="text" class="bigtext"
           placeholder="直接貼上新聞稿／活動資料全文…&#10;&#10;例：&#10;Outback Steakhouse 夏日炭烤企劃發佈會&#10;日期：2027年1月15日&#10;時間：下午3時&#10;地點：銅鑼灣分店&#10;內容：…"></textarea>
         <div class="counter"><span id="charcount">0</span> 字</div>
+        <div class="kitrow">
+          <label for="kitlink">媒體資料包下載連結（Google Drive，選填）</label>
+          <input id="kitlink" type="url" spellcheck="false"
+                 placeholder="https://drive.google.com/…">
+          <div class="kithint">貼上已上載嘅 PDF／資料包 Drive 連結。呢條連結會原封不動放入電郵同 DM，
+            只影響「下載」位置，唔會改動新聞稿任何文字。</div>
+        </div>
       </div>
 
       <!-- 右：視覺 -->
@@ -1014,11 +1021,14 @@ function publishRelease(force){
 // Prefer the branded short link (firebean.net/pr/r/?t=) over the raw Apps Script URL —
 // script.google.com links score badly with corporate mail filters and look like phishing.
 function releaseLink(){
+  // A Drive link the team already published always wins: that file is the media kit the
+  // journalist should download, and the email only ever points at it. The auto-published
+  // release page is a fallback for when nobody pasted one.
+  var manual = ($('#kitlink') || {}).value || '';
+  manual = String(manual).trim();
+  if(manual) return manual;
   var r = state && state.release;
   if(!r) return '';
-  // The branded short link (firebean.net/pr/r/?t=) is preferred, but it is only used
-  // once that page is actually deployed — a dead link in a pitch email is worse than
-  // an ugly but working one.
   return (SHORTLINK_LIVE && r.short) ? r.short : (r.url || r.link || '');
 }
 var SHORTLINK_LIVE = false;   // flip to true after firebean.net/pr/r/ is published
@@ -1402,6 +1412,15 @@ $('#again').onclick = function(){ location.reload(); };
 .relbtn:disabled{opacity:.55;cursor:default}
 /* ===== 活動看板 Campaign Board ＋ 最終電郵預覽 — added 2026-12-28 ===== */
 /* 右上角兩粒 pill 用一個 flex 容器排隊，避免用固定 right 值互相疊住（手機版尤其重要） */
+/* 媒體資料包下載連結 */
+.kitrow{margin-top:14px}
+.kitrow label{display:block;font-size:14.5px;font-weight:700;color:#cfd4de;margin-bottom:7px}
+.kitrow input{width:100%;box-sizing:border-box;background:#141821;border:1px solid #2a3140;
+  color:#e8eaf0;border-radius:8px;padding:10px 12px;font-size:15px;font-family:inherit}
+.kitrow input:focus{outline:none;border-color:#4b5872}
+.kithint{margin-top:7px;font-size:13.6px;line-height:1.6;color:#7f8798}
+@media (max-width:760px){ .kitrow label{font-size:13.8px} .kitrow input{font-size:16px} }
+
 #cdbtn{position:fixed;top:16px;right:20px;z-index:1100;
   background:rgba(20,23,33,.92);backdrop-filter:blur(10px);
   border:1px solid #333a4a;color:#e8eaf0;font-weight:700;font-size:16.2px;
