@@ -476,6 +476,13 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
             <input type="text" id="testto" placeholder="（留空＝真發送）"
                    style="width:230px;display:inline-block"></label>
         </div>
+        <div class="row" id="pendingrow" style="margin-top:12px;display:none">
+          <label class="pchk">
+            <input type="checkbox" id="onlypending">
+            <span>只發給<b>未發送</b>或<b>退信</b>的記者</span>
+            <span id="pendingmeta" class="pmeta"></span>
+          </label>
+        </div>
         <div class="row" style="margin-top:15px">
           <button id="aiprev" class="ghost" type="button">👁 預覽 AI 度身草稿（前 4 位）</button>
           <button id="emailprev" class="ghost icobtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M2.5 7.5 12 13.5 21.5 7.5"/></svg>預覽最終電郵（唔會發送）</button>
@@ -1409,6 +1416,14 @@ function campaignTitle(){
 // A campaign record is bookkeeping — it must never block the actual send.
 function saveCampaignBeforeSend(){
   if(!state || !state.analysis) return Promise.resolve('');
+  // Keep a copy of the KV with the campaign. A Sheets cell caps at 50,000 characters, so
+  // store a web-sized preview — enough to recognise and reuse the artwork weeks later.
+  var cardPrep = cardUpload.b64
+    ? downscale('data:' + (cardUpload.mime || 'image/jpeg') + ';base64,' + cardUpload.b64, 460, 0.62)
+        .then(function(b64){ return (b64 && b64.length < 38000) ? b64 : ''; })
+        .catch(function(){ return ''; })
+    : Promise.resolve('');
+  return cardPrep.then(function(cardB64){
   return api('POST', {
     action:'savecampaign', pin:PIN,
     title: campaignTitle(),
@@ -1418,12 +1433,15 @@ function saveCampaignBeforeSend(){
     analysis: state.analysis,
     recipient_ids: (state.recipients || []).map(function(r){ return r && r.id; }).filter(Boolean),
     operator: '',
-    campaign_id: state.campaign_id || ''
+    campaign_id: state.campaign_id || '',
+    card_b64: cardB64 || '',
+    card_mime: cardB64 ? 'image/jpeg' : ''
   }).then(function(d){
     if(d && d.ok && d.campaign_id){ state.campaign_id = d.campaign_id; return ''; }
     return '⚠ 活動記錄未建立：' + ((d && d.error) || '未知') + '（發送照常進行）';
   }).catch(function(e){
     return '⚠ 活動記錄未建立：' + e.message + '（發送照常進行）';
+  });
   });
 }
 
@@ -1431,6 +1449,19 @@ $('#send').onclick = function(){
   if(!state){ showErr('請先分析文件。'); return; }
   var testTo = $('#testto').value.trim();
   var recipients = state.recipients || [];
+  var onlyPending = $('#onlypending') && $('#onlypending').checked;
+  if(onlyPending && state.pendingEmails){
+    var pend = state.pendingEmails;
+    var before = recipients.length;
+    recipients = recipients.filter(function(r){
+      return pend.indexOf(String(r.email || '').toLowerCase()) >= 0;
+    });
+    if(!recipients.length){
+      showErr('「只發未發送」已開啟，但這批記者全部都已發送過或沒有電郵。'
+        + '（原名單 ' + before + ' 位）　請取消勾選再發。');
+      return;
+    }
+  }
   var limit = +$('#limit').value || 20;
   var realCount = Math.min(limit, recipients.length);
   var msg = testTo ? ('發送測試郵件到 ' + testTo + '？') :
@@ -1567,6 +1598,17 @@ $('#again').onclick = function(){ location.reload(); };
 .objopt.on .objname{color:#fff}
 .objopt.on .objsub{color:#c39aa0}
 @media (max-width:760px){ .objopts{grid-template-columns:1fr} .objopt .objname{font-size:16.5px} }
+
+/* 跟進提示 */
+.cmphint{font-size:14.2px;line-height:1.6;color:#9aa2b4;background:#12161f;
+  border-left:3px solid #e63946;border-radius:6px;padding:10px 13px;margin:10px 0}
+
+/* 只發未發送 */
+.pchk{display:flex;align-items:center;gap:10px;font-size:16px;color:#cfd4de;
+  background:#141821;border:1px solid #2a3140;border-radius:9px;padding:11px 14px;cursor:pointer}
+.pchk input{width:18px;height:18px;accent-color:#e63946;cursor:pointer}
+.pchk b{color:#fff}
+.pmeta{color:#8a90a2;font-size:14px}
 
 /* DM 狀態 */
 .dmyes{color:#6ee7a8;font-weight:700;font-size:13.4px;white-space:nowrap}
@@ -2500,6 +2542,8 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
 
     var head = '<h4>逐位記者狀態　·　' + e(d.campaign_id || '')
       + '　·　收件人 ' + num(list.length) + ' 位</h4>'
+      + '<div class="cmphint">跟進方法：按左上「繼續」接手此活動 → 新聞稿、KV 圖、收件人名單會還原，'
+      + '並會自動勾選「只發給未發送或退信的記者」，再按「確認發送」就只補發未聯絡嘅人。</div>'
       + '<div class="cmpchips">'
       +   '<span class="chip ok">已發送 ' + nSent + '</span>'
       +   '<span class="chip bad">退信 ' + nBounce + '</span>'
@@ -2615,6 +2659,53 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
       if(ta && hasBody){
         ta.value = body; restored = true;
         try { ta.dispatchEvent(new Event('input', { bubbles: true })); } catch(x){}
+      }
+
+      // Restore the artwork too, otherwise a follow-up weeks later goes out without the
+      // key visual that the original send had.
+      if(d.card_b64){
+        cardUpload.b64 = d.card_b64;
+        cardUpload.mime = d.card_mime || 'image/jpeg';
+        cardUpload.name = 'restored.jpg';
+        var cp = document.getElementById('cprev');
+        if(cp) cp.innerHTML = '<img src="data:' + cardUpload.mime + ';base64,'
+          + d.card_b64 + '" style="max-width:100%;max-height:230px;border-radius:8px;'
+          + 'border:1px solid #1e232b">';
+        var st2 = document.getElementById('cstat2');
+        if(st2) st2.textContent = '✔ 已從活動還原（跟進發送會一同附上）';
+      }
+
+      // Build the follow-up list: anyone who has never been reached, or whose address
+      // bounced, is still outstanding.
+      var recips2 = d.recipients || [];
+      var pendList = [];
+      recips2.forEach(function(r){
+        var stt = String(r.status || '未發送');
+        if(stt !== 'OK' && String(r.email || '').trim()) pendList.push(String(r.email).toLowerCase());
+      });
+      state.pendingEmails = pendList;
+      if(recips2.length){
+        if(!state.recipients) state.recipients = [];
+        var have = {};
+        (state.recipients || []).forEach(function(x){ have[String(x.email||'').toLowerCase()] = 1; });
+        recips2.forEach(function(r){
+          var k2 = String(r.email || '').toLowerCase();
+          if(!k2 || have[k2]) return;
+          have[k2] = 1;
+          state.recipients.push({ id: r.id, name: r.name, outlet: r.outlet, email: r.email,
+                                  beat: r.beat, lang: r.lang, ig: r.ig, fb: r.fb,
+                                  threads: r.threads, channels: ['email'] });
+        });
+      }
+      var pr = document.getElementById('pendingrow');
+      var pm = document.getElementById('pendingmeta');
+      if(pr && recips2.length){
+        pr.style.display = '';
+        var nDone = 0;
+        recips2.forEach(function(r){ if(String(r.status||'') === 'OK') nDone++; });
+        if(pm) pm.textContent = '（已發送 ' + nDone + ' 位、待跟進 ' + pendList.length + ' 位）';
+        var cb = document.getElementById('onlypending');
+        if(cb) cb.checked = true;
       }
 
       close();
