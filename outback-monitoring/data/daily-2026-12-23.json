@@ -11,15 +11,34 @@
       "link": "https://www.facebook.com/jetsoguru/posts/1810893457702475",
       "sentiment": "neutral",
       "tags": ""
+    },
+    {
+      "date": "2026-12-23",
+      "source": "Google Maps (將軍澳中心)",
+      "platform": "地圖",
+      "author": "TC M (TCM)",
+      "title": "將軍澳顧客1星評價：怪我無問，叫咗上菜先知原來五百幾蚊用鐵板上既先會有蒜頭。咁你menu相放蒜頭係咩",
+      "summary": "將軍澳分店 Google Maps 1星評論（TC M (TCM)，本星期）：怪我無問，叫咗上菜先知原來五百幾蚊用鐵板上既先會有蒜頭。咁你menu相放蒜頭係咩意思？無下次",
+      "link": "https://www.google.com/maps/contrib/111115877229408444879/reviews",
+      "sentiment": "negative",
+      "tags": ""
     }
   ],
-  "alerts": [],
+  "alerts": [
+    {
+      "title": "將軍澳顧客1星評價：怪我無問，叫咗上菜先知原來五百幾蚊用鐵板上既先會有蒜頭。咁你menu相放蒜頭係咩",
+      "summary": "將軍澳分店 Google Maps 1星評論（TC M (TCM)，本星期）：怪我無問，叫咗上菜先知原來五百幾蚊用鐵板上既先會有蒜頭。咁你menu相放蒜頭係咩意思？無下次",
+      "source": "Google Maps (將軍澳中心)",
+      "link": "https://www.google.com/maps/contrib/111115877229408444879/reviews",
+      "severity": "MEDIUM"
+    }
+  ],
   "trends": "",
   "recommendations": [],
   "coverage": {
     "target_sources": 46,
-    "checked_sources": 1,
-    "new_records": 1,
+    "checked_sources": 2,
+    "new_records": 2,
     "limitations": []
   }
 }

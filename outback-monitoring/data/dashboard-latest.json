@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-27T17:10:43.573624+00:00",
+  "generatedAt": "2026-12-28T17:08:29.116619+00:00",
   "run": {
-    "runDate": "2026-12-28",
+    "runDate": "2026-12-29",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-28"
+      "to": "2026-12-29"
     },
     "alerts": [
       {
@@ -27,10 +27,10 @@
     ]
   },
   "counts": {
-    "total": 294,
+    "total": 296,
     "media": 88,
-    "social": 206,
-    "maps": 66,
+    "social": 208,
+    "maps": 68,
     "stores": 10
   },
   "mentions": [
@@ -3267,6 +3267,28 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback, 聖誕套餐, 倒數月曆, 官方IG, 聖誕大餐, 訂座"
+    },
+    {
+      "date": "2026-12-23",
+      "source": "Google Maps (將軍澳中心)",
+      "platform": "地圖",
+      "title": "將軍澳顧客1星評價：怪我無問，叫咗上菜先知原來五百幾蚊用鐵板上既先會有蒜頭。咁你menu相放蒜頭係咩",
+      "summary": "將軍澳分店 Google Maps 1星評論（TC M (TCM)，本星期）：怪我無問，叫咗上菜先知原來五百幾蚊用鐵板上既先會有蒜頭。咁你menu相放蒜頭係咩意思？無下次",
+      "link": "https://www.google.com/maps/contrib/111115877229408444879/reviews",
+      "sentiment": "negative",
+      "sentiment_label": "負面",
+      "keywords": "Outback, Google Maps, 將軍澳, 將軍澳中心, 1星"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "Google Maps (東薈城名店倉)",
+      "platform": "地圖",
+      "title": "東涌顧客5星評價：餐廳職員好好，給了一個快樂聖誕夜。",
+      "summary": "東涌分店 Google Maps 5星評論（MARCUS CHAN，本星期）：餐廳職員好好，給了一個快樂聖誕夜。",
+      "link": "https://www.google.com/maps/contrib/106290755156386678727/reviews",
+      "sentiment": "positive",
+      "sentiment_label": "正面",
+      "keywords": "Outback, Google Maps, 東涌, 東薈城名店倉, 5星"
     }
   ],
   "stores": [
@@ -4939,6 +4961,30 @@
       "link": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60425629/%E5%B9%B3%E5%AE%89%E5%A4%9C-%E5%A4%AA%E5%AD%90%E5%90%8D%E5%AF%B6%E7%9F%B3%E9%A4%90%E5%BB%B3%E7%88%86%E6%BB%BF-%E5%BA%97%E5%93%A1%E5%81%9A%E8%B6%B360%E5%B9%B4-%E6%98%8E%E5%B9%B4%E8%81%96%E8%AA%95%E7%B5%82%E5%8F%AF%E9%99%AA%E8%80%81%E5%A9%86",
       "branchCount": "1（太子花墟，2027-03-31 結業）",
       "expansion": "結業倒數：聖誕及結業前訂座全部爆滿，結業後品牌正式落幕"
+    },
+    {
+      "date": "2026-12-28",
+      "competitor": "Ruby Tuesday",
+      "type": "結業/市場變化",
+      "title": "星島年終盤點確認：Ruby Tuesday 將軍澳新都城二期店 2026-09-13 結業，全港減至 8 間分店",
+      "summary": "星島頭條 2026-12-28 21:14（HKT）刊出「過江龍結業潮2026」年終盤點，第 19 項為 Ruby Tuesday：1995 年登陸香港，將軍澳新都城二期分店已於 2026-09-13 結束營運，隨該店離場，品牌在港減至 8 間分店繼續營業。報道同時提到「其 1,500 元高昂入會費及定價再引網民熱議」。對照本表 2026-08-26 記錄的「全線 9 間分店」，即 9 月縮減 1 間；本表此前未記錄該次結業，屬本日補獲。對 Outback 的意義：(1) Ruby Tuesday 與 Outback 同屬美式連鎖、同價格帶，其分店數由 9 減至 8，而 Outback 維持 10 間，兩者規模已近乎持平，美式扒房在港由「雙頭」變成 Outback 略為領先；(2) 報道把「$1,500 入會費＋定價」列為網民熱議焦點，反映會員制收費是香港美式連鎖的敏感位——Outback 現以 $100 現金券及 88 折等即時折扣作招徠，未設高門檻入會費，屬可主動溝通的差異點；(3) 將軍澳新都城與 Outback 將軍澳中心店同區，該區少一個美式直接對手，短期對 Outback 將軍澳店客流屬正面，但同區仍有大量港式及日式平價扒房。",
+      "sentiment": "中性",
+      "source": "星島頭條",
+      "link": "https://www.stheadline.com/food/3652747/%E9%81%8E%E6%B1%9F%E9%BE%8D%E7%B5%90%E6%A5%AD%E6%BD%AE2026%E9%80%BE30%E9%96%93%E9%A4%90%E5%BB%B3%E6%94%BB%E6%B8%AF%E7%A5%9E%E8%A9%B1%E7%A0%B4%E6%BB%85-20%E5%A4%A7%E5%93%81%E7%89%8C%E5%85%A8%E7%B7%9A%E6%92%A4%E5%87%BA%E9%A6%99%E6%B8%AF-%E5%85%A7%E5%9C%B0%E9%A4%90%E9%A3%B2%E5%B7%A8%E9%A0%AD-%E6%AE%BF%E5%A0%82%E7%B4%9A%E5%90%8D%E5%BA%97%E5%A4%B1%E5%AE%88",
+      "branchCount": "8",
+      "expansion": "縮減：9 間（2026-08 確認）→ 8 間（將軍澳新都城店 2026-09-13 結業）"
+    },
+    {
+      "date": "2026-12-28",
+      "competitor": "Wolfgang's Steakhouse",
+      "type": "結業/市場變化",
+      "title": "星島年終盤點：Wolfgang's Steakhouse 中環都爹利街店 2026 年初結業，結束 9 年在港營運",
+      "summary": "星島頭條 2026-12-28 21:14（HKT）「過江龍結業潮2026」年終盤點第 4 項：來自紐約的殿堂級扒房 Wolfgang's Steakhouse 於 2017 年進駐中環都爹利街，自設 28 天乾式熟成室、主打 USDA Prime 黑安格斯及 Porterhouse 牛扒，餐廳於 2026 年初宣布光榮結業，結束 9 年在港營運，報道形容「令不少熟客大嘆不捨」。⚠️ 結業發生於 2026 年初，本表此前未收錄，屬本日補獲（非本日發佈）；日期欄用 2026-12-28 = 可核實的報道日。對 Outback 的意義：(1) 中環高階扒房再少一間——Wolfgang's 與 Outback 中環娛樂行店同區，其客群屬「單點高價牛扒」，結業後部分商務及熟成牛扒需求有機會下移，是 Outback 中環店（本表記錄 ★4.0／102 條評論，全港最少評論分店）可爭取的增量；(2) 2026 年香港扒房賽道呈「兩極化」——高階（Wolfgang's、樂意扒房/Mr Tomahawk、名寶石）連環退場，平價港式（金喜 $118 起、金鳳）與任食放題（The Grill Room $298）同時擴張，Outback 所處的「$400–$600 中價套餐」區間反而對手減少，是可主動佔位的空檔；(3) 「殿堂級過江龍都撐不住」的敘事已在年終盤點中固定，Outback 作為 1988 年創立、在港 25 年的品牌，對外溝通宜強調「仍然在港、10 間分店照常」，直接對沖結業潮聯想。",
+      "sentiment": "中性",
+      "source": "星島頭條",
+      "link": "https://www.stheadline.com/food/3652747/%E9%81%8E%E6%B1%9F%E9%BE%8D%E7%B5%90%E6%A5%AD%E6%BD%AE2026%E9%80%BE30%E9%96%93%E9%A4%90%E5%BB%B3%E6%94%BB%E6%B8%AF%E7%A5%9E%E8%A9%B1%E7%A0%B4%E6%BB%85-20%E5%A4%A7%E5%93%81%E7%89%8C%E5%85%A8%E7%B7%9A%E6%92%A4%E5%87%BA%E9%A6%99%E6%B8%AF-%E5%85%A7%E5%9C%B0%E9%A4%90%E9%A3%B2%E5%B7%A8%E9%A0%AD-%E6%AE%BF%E5%A0%82%E7%B4%9A%E5%90%8D%E5%BA%97%E5%A4%B1%E5%AE%88",
+      "branchCount": "0（全線撤出香港）",
+      "expansion": "撤出香港：中環都爹利街店 2026 年初結業，結束 9 年營運"
     }
   ],
   "trend": [
@@ -5436,10 +5482,14 @@
     },
     {
       "date": "2026-12-23",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-12-24",
+      "count": 1
+    },
+    {
+      "date": "2026-12-25",
       "count": 1
     }
   ],

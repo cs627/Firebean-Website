@@ -1,14 +1,6 @@
 {
-  "week": "2026-12-16 ~ 2026-12-24",
+  "week": "2026-12-17 ~ 2026-12-25",
   "items": [
-    {
-      "date": "2026-12-16",
-      "source": "OpenRice",
-      "title": "OpenRice 平台優惠：Outback 多間分店掛「指定食品 64 折 + 1% 回贈」",
-      "summary": "OpenRice 餐廳搜尋頁顯示 Outback 銅鑼灣廣場一期、沙田新城市廣場三期、奧海城二期、元朗形點、將軍澳中心、中環娛樂行、荃灣廣場、大埔超級城等分店均掛「指定食品 64 折 + 1% $回贈」訂座優惠標籤；東薈城名店倉分店只見「1% $回贈」。平台頁未列優惠生效日期，屬現行長期標籤，非限期活動。",
-      "link": "https://www.openrice.com/zh/hongkong/restaurants?what=outback",
-      "sentiment": "neutral"
-    },
     {
       "date": "2026-12-17",
       "source": "HKET (香港經濟日報)",
@@ -66,11 +58,27 @@
       "sentiment": "neutral"
     },
     {
+      "date": "2026-12-23",
+      "source": "Google Maps (將軍澳中心)",
+      "title": "將軍澳顧客1星評價：怪我無問，叫咗上菜先知原來五百幾蚊用鐵板上既先會有蒜頭。咁你menu相放蒜頭係咩",
+      "summary": "將軍澳分店 Google Maps 1星評論（TC M (TCM)，本星期）：怪我無問，叫咗上菜先知原來五百幾蚊用鐵板上既先會有蒜頭。咁你menu相放蒜頭係咩意思？無下次",
+      "link": "https://www.google.com/maps/contrib/111115877229408444879/reviews",
+      "sentiment": "negative"
+    },
+    {
       "date": "2026-12-24",
       "source": "Facebook (官方)",
       "title": "官方 FB「聖誕『折』到會最後召集」：31/12 前訂到會套餐送 $100 堂食券、優惠碼 OB1226 享 88 折、滿 $3,000 免運",
       "summary": "2026-12-24 官方 FB 以「Outback 重大機密／聖誕老人」橋段推聖誕到會最後召集：31/12 前落單可享 HK$100 堂食優惠券、輸入優惠碼 OB1226 享 88 折、滿 HK$3,000 免運費、送可口可樂派對道具套裝。帖文 7 個反應、0 留言、0 分享，屬本日新發佈。",
       "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid025Uq4y4dwjAN8AkbPJWU4D8PtHA8NQ75jXawC2xFK4LRvfTFSpeREyRZu4YexEWaAl",
+      "sentiment": "positive"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "Google Maps (東薈城名店倉)",
+      "title": "東涌顧客5星評價：餐廳職員好好，給了一個快樂聖誕夜。",
+      "summary": "東涌分店 Google Maps 5星評論（MARCUS CHAN，本星期）：餐廳職員好好，給了一個快樂聖誕夜。",
+      "link": "https://www.google.com/maps/contrib/106290755156386678727/reviews",
       "sentiment": "positive"
     }
   ],
@@ -80,7 +88,7 @@
   "coverage": {
     "target_sources": 46,
     "checked_sources": 0,
-    "new_records": 9,
+    "new_records": 10,
     "limitations": []
   }
 }

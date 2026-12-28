@@ -2352,6 +2352,22 @@
       "summary": "Outback 香港官方 Instagram（@outbacksteakhousehk，已驗證帳號）於 2026-12-21 19:50（HKT）發佈 Reel「【聖誕我想收嘅倒數月曆be like】」，以「香水？化妝品？護膚品？呢啲我全都……要」的倒數月曆迷因開場，轉折帶出「仲要去埋 Outback 食一餐豐盛嘅聖誕大餐」，逐項展示滋味餐湯、前菜沙律、精選主菜（配蒸龍蝦尾）、精緻甜品，以及可加購的 Golden Noel／Cranberry Rose Fizz 聖誕特飲，並提示「即刻 book 定枱」。帖文獲 384 個讚、0 留言，是 12 月官方 IG 帖文中互動最高的一條（對比 12-17 開箱短片 12 讚、12-11 到會 Reel 540 讚）。對品牌的意義：(1) 這是本月唯一以「禮物／倒數月曆」節慶語境切入、而非直接報價的官方創意帖，迷因式軟性內容的互動遠高於產品開箱帖（384 vs 12 讚），值得作為 2027 年節日內容範本；(2) 帖文不標價格、只作訂座引導，與同期第三方媒體（Guru Lifestyle／LINE HK）以「$488 起」報價的帖文分工清晰；",
       "link": "https://www.instagram.com/reel/DhNaNpdJRl4",
       "sentiment": "positive"
+    },
+    {
+      "date": "2026-12-23",
+      "source": "Google Maps (將軍澳中心)",
+      "title": "將軍澳顧客1星評價：怪我無問，叫咗上菜先知原來五百幾蚊用鐵板上既先會有蒜頭。咁你menu相放蒜頭係咩",
+      "summary": "將軍澳分店 Google Maps 1星評論（TC M (TCM)，本星期）：怪我無問，叫咗上菜先知原來五百幾蚊用鐵板上既先會有蒜頭。咁你menu相放蒜頭係咩意思？無下次",
+      "link": "https://www.google.com/maps/contrib/111115877229408444879/reviews",
+      "sentiment": "negative"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "Google Maps (東薈城名店倉)",
+      "title": "東涌顧客5星評價：餐廳職員好好，給了一個快樂聖誕夜。",
+      "summary": "東涌分店 Google Maps 5星評論（MARCUS CHAN，本星期）：餐廳職員好好，給了一個快樂聖誕夜。",
+      "link": "https://www.google.com/maps/contrib/106290755156386678727/reviews",
+      "sentiment": "positive"
     }
   ],
   "alerts": [],
@@ -2360,7 +2376,7 @@
   "coverage": {
     "target_sources": 46,
     "checked_sources": 0,
-    "new_records": 294,
+    "new_records": 296,
     "limitations": []
   }
 }

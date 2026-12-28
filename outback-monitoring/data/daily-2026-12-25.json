@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-25",
+  "items": [
+    {
+      "date": "2026-12-25",
+      "source": "Google Maps (東薈城名店倉)",
+      "platform": "地圖",
+      "author": "MARCUS CHAN",
+      "title": "東涌顧客5星評價：餐廳職員好好，給了一個快樂聖誕夜。",
+      "summary": "東涌分店 Google Maps 5星評論（MARCUS CHAN，本星期）：餐廳職員好好，給了一個快樂聖誕夜。",
+      "link": "https://www.google.com/maps/contrib/106290755156386678727/reviews",
+      "sentiment": "positive",
+      "tags": ""
+    }
+  ],
+  "alerts": [],
+  "trends": "",
+  "recommendations": [],
+  "coverage": {
+    "target_sources": 46,
+    "checked_sources": 1,
+    "new_records": 1,
+    "limitations": []
+  }
+}
