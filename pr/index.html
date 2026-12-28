@@ -1462,6 +1462,19 @@ function saveCampaignBeforeSend(){
 
 $('#send').onclick = function(){
   if(!state){ showErr('請先分析文件。'); return; }
+  // Never mail a spreadsheet error. This actually happened: the release box held "#ERROR!"
+  // and every recipient would have received that instead of the press release.
+  var rawText = (($('#text') || {}).value || '').trim();
+  if(!rawText || /^#(ERROR|REF|VALUE|NAME|DIV\/0|N\/A)!?$/.test(rawText)){
+    showErr('新聞稿內容為「' + (rawText || '空白') + '」—— 唔可以發送。'
+      + '請在「新聞稿內容」直接貼上新聞稿全文（唔好用 PDF／Word 上載，抽取會出錯），'
+      + '再按「開始 AI 分析 →」重新分析一次。');
+    return;
+  }
+  if(rawText.length < 120){
+    showErr('新聞稿內容只有 ' + rawText.length + ' 字，太短。請貼上完整新聞稿（包括傳媒查詢區塊）再發送。');
+    return;
+  }
   var testTo = $('#testto').value.trim();
   var recipients = state.recipients || [];
   var onlyPending = $('#onlypending') && $('#onlypending').checked;
