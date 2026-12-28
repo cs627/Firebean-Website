@@ -297,6 +297,22 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
       </div>
     </div>
 
+    <div class="objpick">
+      <div class="objttl">這次是甚麼？</div>
+      <div class="objopts">
+        <label class="objopt" data-obj="release">
+          <input type="radio" name="objective" value="release" checked>
+          <span class="objname">新聞發佈</span>
+          <span class="objsub">Press Release · 主旨「新聞發佈：…」</span>
+        </label>
+        <label class="objopt" data-obj="invite">
+          <input type="radio" name="objective" value="invite">
+          <span class="objname">傳媒邀請</span>
+          <span class="objsub">Media Invitation · 主旨「傳媒邀請：…」</span>
+        </label>
+      </div>
+    </div>
+
     <div class="grid3">
       <!-- 左：文件 -->
       <div class="col">
@@ -1039,6 +1055,23 @@ function publishRelease(force){
 
 // Prefer the branded short link (firebean.net/pr/r/?t=) over the raw Apps Script URL —
 // script.google.com links score badly with corporate mail filters and look like phishing.
+// Exactly two pitching objectives; the person sending picks one and everything else
+// (subject, body shape, AI prompt) follows it.
+function objective(){
+  var el = document.querySelector('input[name="objective"]:checked');
+  return el ? el.value : 'release';
+}
+function syncObjective(){
+  document.querySelectorAll('.objopt').forEach(function(l){
+    var inp = l.querySelector('input');
+    l.classList.toggle('on', !!(inp && inp.checked));
+  });
+}
+document.querySelectorAll('input[name="objective"]').forEach(function(r){
+  r.addEventListener('change', syncObjective);
+});
+syncObjective();
+
 function releaseLink(){
   // A Drive link the team already published always wins: that file is the media kit the
   // journalist should download, and the email only ever points at it. The auto-published
@@ -1239,7 +1272,8 @@ function render(d){
     + row('重點事實', (a.key_facts||[]).map(function(f){ return '<span class="pill">'+esc(f)+'</span>'; }).join(''))
     + row('主 Beat', '<span class="pill hot">'+esc(a.primary_beat)+'</span>'
         + (a.secondary_beats||[]).map(function(b){ return '<span class="pill">'+esc(b)+'</span>'; }).join(''))
-    + row('活動邀請', a.is_invitation ? '是' : '否（當新聞稿處理）');
+    + row('這次目標', objective() === 'invite' ? '傳媒邀請（Media Invitation）'
+                                               : '新聞發佈（Press Release）');
 
   $('#r-total').textContent  = r.total;
   $('#r-email').textContent  = r.email;
@@ -1321,7 +1355,7 @@ if (pvEl) pvEl.onclick = function(){
   var esc2 = function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
 
   api('POST', { action:'draftpreview', pin:PIN, analysis:state.analysis,
-                recipients:state.recipients, mode: state.analysis.is_invitation?'invite':'release',
+                recipients:state.recipients, objective: objective(), mode: objective(),
                 press_text: (document.getElementById('text') || {}).value || '', limit:4 })
     .then(function(d){
       pvEl.disabled = false; pvEl.textContent = '👁 預覽 AI 度身草稿（前 4 位）';
@@ -1388,7 +1422,7 @@ $('#send').onclick = function(){
   saveCampaignBeforeSend().then(function(w){
     if(w) CAMP_WARN = w;
     return api('POST', {action:'send', pin:PIN, analysis:state.analysis,
-      recipients:state.recipients, mode: state.analysis.is_invitation?'invite':'release',
+      recipients:state.recipients, objective: objective(), mode: objective(),
       press_text: ($('#text') || {}).value || '',
       release_url: releaseLink(),
       campaign_id: state.campaign_id || '',
@@ -1431,6 +1465,21 @@ $('#again').onclick = function(){ location.reload(); };
 .relbtn:disabled{opacity:.55;cursor:default}
 /* ===== 活動看板 Campaign Board ＋ 最終電郵預覽 — added 2026-12-28 ===== */
 /* 右上角兩粒 pill 用一個 flex 容器排隊，避免用固定 right 值互相疊住（手機版尤其重要） */
+/* 兩個目標二選一：新聞發佈 / 傳媒邀請 */
+.objpick{margin:0 0 22px}
+.objttl{font-size:15.5px;font-weight:800;color:#fff;margin-bottom:10px}
+.objopts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.objopt{display:flex;flex-direction:column;gap:3px;cursor:pointer;
+  background:#141821;border:2px solid #2a3140;border-radius:11px;padding:14px 16px}
+.objopt:hover{border-color:#3a4459}
+.objopt input{position:absolute;opacity:0;pointer-events:none}
+.objopt .objname{font-size:17.5px;font-weight:800;color:#e8eaf0}
+.objopt .objsub{font-size:13.4px;color:#7f8798;line-height:1.45}
+.objopt.on{border-color:#e63946;background:#1d1418}
+.objopt.on .objname{color:#fff}
+.objopt.on .objsub{color:#c39aa0}
+@media (max-width:760px){ .objopts{grid-template-columns:1fr} .objopt .objname{font-size:16.5px} }
+
 /* 媒體資料包下載連結 */
 .kitrow{margin-top:14px}
 .kitrow label{display:block;font-size:14.5px;font-weight:700;color:#cfd4de;margin-bottom:7px}
@@ -2509,7 +2558,7 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
     var oldTxt = EB.innerHTML;
     call({ action:'previewemail', pin:PIN,
            analysis: state.analysis,
-           mode: state.analysis.is_invitation ? 'invite' : 'release',
+           objective: objective(), mode: objective(),
            press_text: ($('#text') || {}).value || '',
            release_url: releaseLink(),
            recipient: { outlet: r0.outlet, name: r0.name, email: r0.email, lang: r0.lang } })
