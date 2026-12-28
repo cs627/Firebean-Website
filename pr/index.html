@@ -1478,15 +1478,56 @@ $('#send').onclick = function(){
   }
   var limit = +$('#limit').value || 20;
   var realCount = Math.min(limit, recipients.length);
-  var msg = testTo ? ('發送測試郵件到 ' + testTo + '？') :
-    ('確定向 ' + realCount + ' 位記者發送？此操作無法撤回。\n\n'
-     + '系統會分批發送並即時顯示進度，中途唔會靜靜停低。');
-  if(!confirm(msg)) return;
-
-  var btn = this;
-  btn.disabled = true;
+  var btn = document.getElementById('send');
   var totalSent = 0, totalFailed = 0, allLog = [], skip = 0, round = 0;
   CAMP_WARN = '';
+
+  // Nothing is sent until the dry run comes back clean. This is the only way to promise a
+  // fresh submission will not re-hit the addresses that already bounced.
+  if(testTo){
+    if(!confirm('發送測試郵件到 ' + testTo + '？')) return;
+    startSend();
+    return;
+  }
+
+  btn.disabled = true;
+  var btnText = btn.innerHTML;
+  btn.innerHTML = '檢查收件人…';
+  api('POST', { action:'precheck', pin:PIN, recipients: recipients }).then(function(pc){
+    btn.disabled = false;
+    btn.innerHTML = btnText;
+    if(!pc || !pc.ok){ showErr('收件人檢查失敗：' + ((pc && pc.error) || '未知')); return; }
+
+    var lines = ['將發送 ' + pc.valid + ' 封（收件人共 ' + pc.total + ' 位）'];
+    if((pc.skipped || []).length){
+      lines.push('');
+      lines.push('⏭ 自動跳過 ' + pc.skipped.length + ' 位（重發只會再退一次）：');
+      (pc.skipped || []).slice(0, 12).forEach(function(x){
+        lines.push('   • ' + (x.outlet || '（無媒體）') + '　' + (x.email || '（空白）')
+          + '　—　' + x.reason);
+      });
+      if((pc.skipped || []).length > 12){
+        lines.push('   …其餘 ' + (pc.skipped.length - 12) + ' 位');
+      }
+    }
+    if(!pc.can_send){
+      showErr('全部 ' + pc.total + ' 位收件人都會被跳過（曾退信或電郵格式錯誤），'
+        + '請先更新聯絡人電郵。');
+      return;
+    }
+    lines.push('');
+    lines.push('確定發送？此操作無法撤回。');
+    if(!confirm(lines.join('\n'))) return;
+    realCount = pc.valid;
+    startSend();
+  }).catch(function(e){
+    btn.disabled = false;
+    btn.innerHTML = btnText;
+    showErr('收件人檢查失敗：' + e.message);
+  });
+
+  function startSend(){
+  btn.disabled = true;
 
   function paint(extra){
     var pct = realCount ? Math.min(100, Math.round((totalSent + totalFailed) / realCount * 100)) : 0;
@@ -1577,6 +1618,7 @@ $('#send').onclick = function(){
     paint();
     step();
   });
+  }
 };
 $('#again').onclick = function(){ location.reload(); };
 </script>
