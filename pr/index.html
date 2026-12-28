@@ -467,6 +467,7 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
         </div>
       </div>
       <div class="card inner">
+        <div id="dbhealth" class="dbh"></div>
         <div class="row">
           <label style="font-size:16.2px;color:var(--dim)">發送上限
             <input type="text" id="limit" value="0" style="width:76px;display:inline-block">
@@ -1084,6 +1085,12 @@ document.querySelectorAll('input[name="objective"]').forEach(function(r){
   r.addEventListener('change', syncObjective);
 });
 syncObjective();
+// Populate the database-health line once at start-up and again whenever the board opens.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function(){ loadHealth(); });
+} else {
+  setTimeout(loadHealth, 300);
+}
 
 function releaseLink(){
   // A Drive link the team already published always wins: that file is the media kit the
@@ -1132,6 +1139,19 @@ function makeEnglish(zh){
       state.press_text_en = '';
       if(box) box.textContent = '英文版：✗ 失敗（' + e.message + '）';
     });
+}
+
+// Show what the database can actually deliver to, so nobody trusts a stale list.
+function loadHealth(){
+  return api('POST', { action:'dbhealth', pin:PIN }).then(function(h){
+    var box = document.getElementById('dbhealth');
+    if(!box || !h || !h.ok) return;
+    box.innerHTML = '<b>聯絡人名單</b>　可以直接發電郵 '
+      + '<b style="color:#6ee7a8">' + h.active_email + '</b> 位'
+      + '　·　退信停用 <b style="color:#ff8a94">' + h.bounced + '</b> 位'
+      + '　·　只可 DM <b style="color:#e8c46e">' + h.dm_only + '</b> 位'
+      + '　·　無法聯絡 <b style="color:#8a90a2">' + h.unreachable + '</b> 位';
+  }).catch(function(){});
 }
 
 function checkBounces(silent){
@@ -1698,6 +1718,10 @@ $('#again').onclick = function(){ location.reload(); };
 /* 跟進提示 */
 .cmphint{font-size:14.2px;line-height:1.6;color:#9aa2b4;background:#12161f;
   border-left:3px solid #e63946;border-radius:6px;padding:10px 13px;margin:10px 0}
+
+/* 資料庫健康 */
+.dbh{font-size:14.6px;color:#9aa2b4;background:#12161f;border:1px solid #2a3140;
+  border-radius:8px;padding:11px 14px;margin:0 0 14px;line-height:1.65}
 
 /* 只發未發送 */
 .pchk{display:flex;align-items:center;gap:10px;font-size:16px;color:#cfd4de;
