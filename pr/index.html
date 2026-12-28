@@ -1096,6 +1096,20 @@ var SHORTLINK_LIVE = false;   // flip to true after firebean.net/pr/r/ is publis
 // Delivery is not proven when Gmail accepts the message — the recipient's server can still
 // reject it minutes later. This pulls those notices back into the send log so the portal
 // never shows "OK" for an address that never received anything.
+// Pull unassigned DM rows into this campaign; returns how many were adopted.
+function awaitLinkDms(cid){
+  return api('POST', { action:'linkdms', pin:PIN, campaign_id:cid }).then(function(d){
+    if(!d || !d.ok || !d.linked){
+      if(d && d.ok && d.linked === 0) showOk('這個活動已包含目前的 DM 記錄。');
+      return 0;
+    }
+    showOk('已把 ' + d.linked + ' 個媒體的既有 DM 記錄歸入此活動：'
+      + (d.outlets || []).slice(0, 8).join('、')
+      + ((d.outlets || []).length > 8 ? ' 等' : '') + '　（唔會重複 DM）');
+    return d.linked;
+  }).catch(function(){ return 0; });
+}
+
 function checkBounces(silent){
   return api('POST', { action:'syncbounces', pin:PIN, days:14 }).then(function(d){
     if(!d || !d.ok) return [];
@@ -2707,6 +2721,13 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
         var cb = document.getElementById('onlypending');
         if(cb) cb.checked = true;
       }
+
+      // Adopt DMs that were already sent before this campaign existed, so the board does
+      // not report "IG 未做" for outlets the team has just messaged.
+      var dmLinked = 0;
+      try {
+        awaitLinkDms(cid).then(function(n){ if(n) checkBounces(true); });
+      } catch(x) {}
 
       close();
       var name = d.title || cid;
