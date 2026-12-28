@@ -468,8 +468,9 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
       </div>
       <div class="card inner">
         <div class="row">
-          <label style="font-size:16.2px;color:var(--dim)">數量上限
-            <input type="text" id="limit" value="20" style="width:76px;display:inline-block"></label>
+          <label style="font-size:16.2px;color:var(--dim)">發送上限
+            <input type="text" id="limit" value="0" style="width:76px;display:inline-block">
+            <span style="font-size:14.5px;color:#8a90a2">0＝全部</span></label>
           <label style="font-size:16.2px;color:var(--dim)">每小時
             <input type="text" id="perhour" value="20" style="width:70px;display:inline-block"> 封</label>
           <label style="font-size:16.2px;color:var(--dim)">測試收件人
@@ -1476,7 +1477,8 @@ $('#send').onclick = function(){
       return;
     }
   }
-  var limit = +$('#limit').value || 20;
+  var limitIn = +$('#limit').value;
+  var limit = (!limitIn || limitIn <= 0) ? recipients.length : limitIn;
   var realCount = Math.min(limit, recipients.length);
   var btn = document.getElementById('send');
   var totalSent = 0, totalFailed = 0, allLog = [], skip = 0, round = 0;
