@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-HK"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX 來賓日 · 30 秒自我介紹（42 位會員）</title>
+<style>
+:root{--bg:#0b0b0c;--card:#151517;--line:#2a2a2e;--txt:#f2f2f3;--dim:#9a9aa2;--red:#e60023}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,"PingFang HK","Noto Sans HK",sans-serif}
+header.top{position:sticky;top:0;z-index:9;background:rgba(11,11,12,.94);border-bottom:1px solid var(--line);
+  padding:14px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;backdrop-filter:blur(8px)}
+header.top h1{font-size:17px;margin:0;letter-spacing:.02em}
+header.top h1 b{color:var(--red)}
+header.top .meta{color:var(--dim);font-size:13px}
+input#q{margin-left:auto;background:#1c1c1f;border:1px solid var(--line);color:var(--txt);
+  border-radius:999px;padding:9px 16px;font-size:14px;min-width:230px;outline:none}
+input#q:focus{border-color:var(--red)}
+main{padding:22px;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card header{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.card .no{color:var(--red);font-size:12px;font-weight:700}
+.card h2{font-size:17px;margin:0}
+.card .biz{color:var(--dim);font-size:13px}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);margin-left:auto}
+.tag.own{color:#5ad07a;border-color:#2c5138}
+.tag.draft{color:#f0b429;border-color:#5a4520}
+.usps{margin:0 0 12px;padding-left:20px;color:#d9d9de;font-size:14.5px}
+.usps li{margin-bottom:5px}
+.script{background:#0f0f11;border-left:3px solid var(--red);border-radius:0 10px 10px 0;
+  padding:11px 14px;margin:0;font-size:14.5px;color:#e9e9ee;white-space:pre-wrap}
+button{margin-top:12px;background:var(--red);color:#fff;border:0;border-radius:9px;
+  padding:9px 18px;font-size:13.5px;font-weight:600;cursor:pointer}
+button:active{transform:scale(.98)}
+@media (max-width:640px){
+  main{padding:14px;grid-template-columns:1fr;gap:12px}
+  input#q{margin-left:0;width:100%;min-width:0}
+}
+</style></head><body>
+<header class="top">
+  <h1>APEX 來賓日 · <b>30 秒自我介紹</b></h1>
+  <span class="meta">42 位會員 · 2026-12-29 Observer Day · 超過 50 位跨分會嘉賓</span>
+  <input id="q" placeholder="搵名或行業…" oninput="flt(this.value)">
+</header>
+<main id="list">
+  <article class="card" data-s="adde yan 強積金及顧傭福利">
+    <header><span class="no">01</span><h2>Adde YAN</h2>
+      <span class="biz">強積金及顧傭福利</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>唔止幫你揀基金，行政啲表格同流程一齊處理</li><li>僱主同員工兩邊講法要一致，唔好一個講一樣</li><li>新人入職、舊人離職，邊啲文件最易漏我最熟</li></ol>
+    <p class="script">我係 Adde YAN，日富資產策劃，做強積金同僱傭福利。第一，我唔止幫你揀基金，行政嗰啲表格同流程，我幫你一齊處理。第二，僱主同員工兩邊講法要一致，唔好一個講一樣，出事就麻煩。第三，新人入職、舊人離職，邊啲文件最易漏，我最熟。如果你公司想整理強積金或僱傭福利，歡迎搵我傾。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="amy ding 僱傭服務">
+    <header><span class="no">02</span><h2>Amy DING</h2>
+      <span class="biz">僱傭服務</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>專做新香港家庭，往來內地情況最熟</li><li>由配對到上工有人跟，唔使你自己追</li><li>僱傭服務一條龍，唔止介紹姐姐</li></ol>
+    <p class="script">我係 Amy DING，天使到家僱傭服務有限公司，主要為新香港家庭提供僱傭服務，包括往來內地嘅香港家庭。第一，我哋專做新香港家庭，往來內地情況最熟。第二，由配對到上工有人跟，唔使你自己追。第三，僱傭服務一條龍，唔止介紹姐姐，上工之後嘅事我哋都跟。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="angel chong 西式玄學">
+    <header><span class="no">03</span><h2>Angel CHONG</h2>
+      <span class="biz">西式玄學</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>你問感情定生意，我照實講，唔揀好聽嘅講</li><li>唔用一堆術語嚇你，講你聽得明</li><li>幾時做、幾時等，我連時間都講埋</li></ol>
+    <p class="script">我係 Angel CHONG，做西式玄學。第一，你問感情定生意，我會照實講，唔會揀好聽嘅講。第二，我唔用一堆術語嚇你，會用你聽得明嘅講法，講完你知下一步做咩。第三，幾時做、幾時等，我會連時間都講埋，唔會叫你一味衝。如果你身邊有朋友卡喺一個決定，歡迎介紹佢同我傾。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="annie ji 印刷服務">
+    <header><span class="no">04</span><h2>Annie JI</h2>
+      <span class="biz">印刷服務</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>連鎖品牌印刷：化妝品、食品、餅店、藥品、玩具</li><li>連鎖單一次幾十款、多店多版本都排得順</li><li>亨昌印刷集團，大批量交期接得住</li></ol>
+    <p class="script">我係 Annie JI，亨昌印刷集團有限公司，做印刷服務。第一，我哋專接連鎖品牌印刷，化妝品、食品、餅店、藥品、玩具同電子支付公司都啱傾。第二，連鎖單一次幾十款、多店多版本，我哋都排得順。第三，亨昌印刷集團大批量交期接得住。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="becky wong ai及區塊鏈創意藝術教育">
+    <header><span class="no">05</span><h2>Becky WONG</h2>
+      <span class="biz">AI及區塊鏈創意藝術教育</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>AI生成加區塊鏈認證，作品有出世紙</li><li>成人退休興趣班，另設專業認證路線</li><li>B2B同學校機構合作，開校本AI藝術課程</li></ol>
+    <p class="script">我係Becky Wong，創藝學研社Creative Tech Lab，做AI同區塊鏈創意藝術教育。第一，我哋用AI生成工具加區塊鏈認證，學生作品有出世紙。第二，我哋分兩條線：在職成人同退休人士玩興趣班，設計從業員、教育工作者同企業就上專業認證。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="bessie luk 餐飲集團">
+    <header><span class="no">06</span><h2>Bessie LUK</h2>
+      <span class="biz">餐飲集團</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>出品穩，唔會今日好好食、聽日走樣</li><li>菜單點設計、出餐節奏點夾，我睇住嚟</li><li>前線同事點樣講、點樣笑，我都要理</li></ol>
+    <p class="script">我係 Bessie LUK，Vici Group，做餐飲。第一，我最緊張出品穩定 —— 唔會今日好好食、聽日走樣，做生意最怕客人試一次就唔返嚟。第二，菜單點設計、出餐節奏點夾，我睇住嚟。第三，前線同事點樣講、點樣笑，我都要理，因為客人記住嘅係人。如果你有場地想搞餐飲活動，歡迎搵我。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="caroline chan 餐飲活動統籌">
+    <header><span class="no">07</span><h2>Caroline Chan</h2>
+      <span class="biz">餐飲活動統籌</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>由場地佈置到餐單流程，我一手統籌</li><li>按你預算同人數，度身設計餐飲安排</li><li>活動當日全程跟場，突發事即刻處理</li></ol>
+    <p class="script">我係Caroline Chan，做餐飲活動統籌。第一，由場地佈置到餐單流程，我一手幫你統籌，唔使你逐間公司去夾。第二，按你預算同人數，度身設計餐飲安排，唔同場合有唔同做法，唔會照抄套餐。第三，活動當日我會全程跟場，有咩突發即刻處理，你可以專心招呼客人。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="causson chu 大灣區退休顧問">
+    <header><span class="no">08</span><h2>Causson CHU</h2>
+      <span class="biz">大灣區退休顧問</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>唔係叫你搬，係同你計清楚你搬得起幾多</li><li>醫療、社保、跨境手續，邊一步會卡住</li><li>退休後每月要幾多現金流，用一個數講返你聽</li></ol>
+    <p class="script">我係 Causson CHU，做大灣區退休顧問。第一，我唔係叫你搬上去，而係同你計清楚：你呢筆錢，搬得起幾多。第二，醫療、社保、跨境手續邊一步會卡住，我會逐項同你講。第三，退休之後每個月要幾多現金流，我用一個數講返你聽，唔講理論。如果你身邊有朋友開始諗退休，歡迎介紹俾我。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="cecilia chiu 內地市場推廣">
+    <header><span class="no">09</span><h2>Cecilia CHIU</h2>
+      <span class="biz">內地市場推廣</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>幫你梳理內地客群同推廣渠道</li><li>用內容同平台配合內地市場節奏</li><li>跟進查詢同轉化流程講得清楚</li></ol>
+    <p class="script">我係 Cecilia CHIU，做內地市場推廣。第一，我可以幫你梳理內地客群同推廣渠道，講清楚可以向邊類客人傳遞咩信息。第二，我會用內容同平台配合內地市場節奏，令推廣表達更貼地、更容易明白。第三，查詢返嚟之後，我跟進同轉化流程可以講得清楚，減少交接時漏單。如果你身邊有朋友想了解一下內地市場推廣，歡迎介紹我同佢傾偈。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="dave tang 貸款及開戶">
+    <header><span class="no">10</span><h2>Dave TANG</h2>
+      <span class="biz">貸款及開戶</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>對接超過十四家銀行，幫你一次過試唔同方案</li><li>團隊服務中小企超過十年，熟悉銀行批核取態</li><li>申請戶口同貸款，兼顧省時、足額同低息</li></ol>
+    <p class="script">我係 Dave TANG，CCH Business Company Limited 嘅香港財務顧問，專幫中小企同個人對接銀行，申請戶口同貸款。第一，我哋對接超過十四家本地銀行，幫你一次過試唔同方案，唔使逐間叩門。第二，團隊服務中小企超過十年，熟悉銀行批核取態，幫你整理文件同提高成功批核率。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="david wong 活動司儀">
+    <header><span class="no">11</span><h2>David WONG</h2>
+      <span class="biz">活動司儀</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>流程我幫你排，唔會台下乾等</li><li>有咩突發我接住，觀眾唔會察覺</li><li>事前同你對清人名同輩份，唔會叫錯人</li></ol>
+    <p class="script">我係 David WONG，做活動司儀。第一，流程我幫你排，幾點做咩、邊個先上台，我會同你夾清楚，唔會台下乾等。第二，有咩突發，例如嘉賓未到、音響出事，我接住講落去，觀眾唔會察覺。第三，我會事前同你對清人名同輩份，唔會叫錯人。如果你有晚宴、記招或者開幕，歡迎搵我。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="ellis cheung 個人保險">
+    <header><span class="no">12</span><h2>Ellis Cheung</h2>
+      <span class="biz">個人保險</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>唔會叫你買貴啲，先問你每個月供得起幾多</li><li>邊啲保、邊啲唔保，我主動講，唔等你出事先知</li><li>索償要咩文件，我陪你執，唔使你摸門釘</li></ol>
+    <p class="script">我係 Ellis Cheung，做個人保險。第一，我唔會叫你買貴啲，我會先問你每個月供得起幾多，再睇邊樣保障最要緊。第二，保單邊啲保、邊啲唔保，我會主動講清楚，唔會等你出事先知。第三，索償要咩文件、點樣交，我陪你執，唔使你一個人摸門釘。如果你身邊有人買咗保險但唔知保咩，歡迎介紹俾我。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="fergus mok 物聯網解決方案">
+    <header><span class="no">13</span><h2>Fergus MOK</h2>
+      <span class="biz">物聯網解決方案</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>後端方案設計、軟件平台、硬件整合同技術支援一手包</li><li>LoRaWAN 無線部署，唔使拉線都裝得到</li><li>持續合規更新，裝完唔會變孤兒系統</li></ol>
+    <p class="script">我係Fergus，我哋做物聯網解決方案。第一，我哋係後端方案商，方案設計、軟件平台、硬件整合同技術支援一手包。第二，用 LoRaWAN 無線部署，唔使拉線都裝得到。第三，我哋會持續做合規更新，裝完唔會變孤兒系統。前端客戶關係同安裝工程由合作夥伴負責，我哋專注後端同技術支援。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="grace chan 教育中心">
+    <header><span class="no">14</span><h2>Grace CHAN</h2>
+      <span class="biz">教育中心</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>其他中心唔肯收嘅SEN學生，我哋照收照教</li><li>國際認可SEN ABA證書課程，老師家長都上得</li><li>耐心教SEN小朋友，做學生最後一道安全網</li></ol>
+    <p class="script">我係Grace CHAN，樂途社機構嘅教育中心。第一，我哋中心會服務SEN小朋友，其他中心唔肯收嘅學生，我哋都照收照教，好有耐心咁陪佢哋學。第二，中心引入國際認可嘅SEN ABA行為治療證書課程，學校老師同家長都可以上課。第三，我哋重視耐心教學，希望做學生最後一道安全網。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="justin mok 活動攝影">
+    <header><span class="no">15</span><h2>Justin MOK</h2>
+      <span class="biz">活動攝影</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>專影活動：婚禮、晚宴、尾牙、記招、商場活動、百日宴</li><li>唔接食物產品硬照，專注活動拍攝流程</li><li>大型演唱會唔接，集中影好你場活動</li></ol>
+    <p class="script">我係 Justin MOK，Lens Blessing Image 活動攝影。第一，我專影活動：婚禮、晚宴、尾牙、記招、商場活動、百日宴同 NGO 活動，客人知我熟成個流程。第二，我唔接食物產品硬照，專注活動拍攝流程，所以你場活動由頭到尾我跟得貼。第三，大型演唱會我唔接，集中影好你場活動，唔會分心。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="katrina lam 酒類供應商">
+    <header><span class="no">16</span><h2>Katrina LAM</h2>
+      <span class="biz">酒類供應商</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>以色列 KOSHER 認證葡萄酒，啱有認證要求嘅…</li><li>台灣百蘭地梅酒有 300ml 同 700ml 兩…</li><li>微醺賓尼自家品牌，有荔枝蜂蜜酒同養生酒</li></ol>
+    <p class="script">我係 Katrina，做酒類供應，公司係百利行 x 微醺賓尼。第一，我哋供應以色列 KOSHER 認證葡萄酒，啱有認證要求嘅客人。第二，台灣百蘭地梅酒有 300ml 同 700ml，方便你按場合揀。第三，微醺賓尼自家品牌有荔枝蜂蜜酒同養生酒，另有荔枝醋同花果酒。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="kelvin chan 應用戲劇與藝術">
+    <header><span class="no">17</span><h2>Kelvin CHAN</h2>
+      <span class="biz">應用戲劇與藝術</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>美國一人一故事劇場認證導師，特殊教育出身</li><li>用玩、即興、演同行者故事，培訓老師社工員工</li><li>講同理心唔靠講稿，請你親身演一次</li></ol>
+    <p class="script">我係Kelvin CHAN，自由空間嘅應用戲劇培訓師。第一，我係美國一人一故事劇場認證導師，特殊教育出身，明白點樣由特殊教育經驗去連結人。第二，我用「玩、即興、演同行者故事」培訓學校老師、社工同公司員工，實踐Say Yes心態。第三，講同理心唔靠講稿，我會請你親身演一次，喺演繹中建立團隊共融。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="kenter leung 禮品訂制">
+    <header><span class="no">18</span><h2>Kenter Leung</h2>
+      <span class="biz">禮品訂制</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>你講場合同預算，我幫你收窄到揀邊幾款</li><li>包裝同細節可以夾返你公司形象</li><li>交期我一定講明，唔會最後一日先知</li></ol>
+    <p class="script">我係 Kenter，做禮品訂制。第一，你講清楚場合同預算，我幫你收窄到揀邊幾款，唔使對住個網睇到眼花。第二，包裝同細節可以夾返你公司形象，唔係訂完就散水。第三，交期我一定講明，唔會到最後一日先話趕唔切。如果你有活動、客戶回禮或者紀念品，歡迎搵我傾。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="kerry lui 展覽及活動承建">
+    <header><span class="no">19</span><h2>Kerry LUI</h2>
+      <span class="biz">展覽及活動承建</span><span class="tag own">會員自己交</span></header>
+    <ol class="usps"><li>自設廠房，設計／製作／安裝／清拆一條龍，唔外判</li><li>營運 35 年，熟場地規則同突發位</li><li>每年工展會幫二十幾個特別單位做設計及製作</li></ol>
+    <p class="script">我係 Kerry，Show And Display。做展覽同活動承建 35 年，我哋有自己廠房 —— 由設計、製作、安裝到清拆，一條龍唔外判，出咗事只有一個負責人。每年工展會，我哋幫二十幾個特別單位做設計同製作，最忙嗰幾日都要交得出。如果你有品牌活動、Roadshow，或者想搵個靚嘅陳列位，可以搵我。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="kevin chung 影片製作">
+    <header><span class="no">20</span><h2>Kevin CHUNG</h2>
+      <span class="biz">影片製作</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>未開機先傾清楚：條片畀邊個睇、睇完要做咩</li><li>預算唔同拍法唔同，我照你筆直講</li><li>交片前同你一齊睇一次，改到啱先算</li></ol>
+    <p class="script">我係 Kevin CHUNG，做影片製作。第一，未開機之前，我會先同你傾清楚：條片畀邊個睇、睇完要做咩。第二，預算唔同，拍法就唔同，我會照你嘅筆直講，唔會拍完先話超支。第三，交片前我會同你一齊睇一次，邊句字幕、邊個位要改，改到啱先算。如果你想拍片但唔知點開始，歡迎搵我。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="leo choi 台燈聲租賃服務">
+    <header><span class="no">21</span><h2>Leo CHOI</h2>
+      <span class="biz">台燈聲租賃服務</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>由零到落地：燈光、音響、策劃一套搞掂</li><li>連澳門500人三日交流會都一手包辦</li><li>專攻律師、醫生、科研機構活動</li></ol>
+    <p class="script">我係 Leo Choi，主要做台燈聲租賃同活動製作。第一，由零到落地：燈光、音響、策劃一套搞掂。第二，連澳門500人三日交流會都一手包辦。第三，專攻律師、醫生、科研機構活動，你專業嘅嘢你搞，搞活動嘅嘢我搞。活動流程同現場控制交畀我。如果你哋身邊有律師、醫生或科研機構要搞研討會、年度會議或交流會，歡迎介紹我認識，等我幫手將活動搞順。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="mac mak 清酒供應商">
+    <header><span class="no">22</span><h2>Mac MAK</h2>
+      <span class="biz">清酒供應商</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>你菜單配邊支酒，我幫你揀，唔使逐支試</li><li>精米步合、凍飲定暖飲，我教你同事講得出</li><li>落單後存酒、送貨，我跟到尾</li></ol>
+    <p class="script">我係 Mac MAK，做清酒供應，主要對餐廳、酒吧同搞活動嘅客人。第一，你菜單配邊支酒，我幫你揀，唔使你逐支試。第二，精米步合、凍飲定暖飲，我教你同事講得出，客人問起唔會口啞。第三，落單之後存酒、送貨，我跟到尾。如果你有餐廳、酒吧或者要搞活動，歡迎搵我。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="michael ng 運動痛症物理治療中心">
+    <header><span class="no">23</span><h2>Michael NG</h2>
+      <span class="biz">運動痛症物理治療中心</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>先做痛症評估，再訂運動復康計劃</li><li>針對運動創傷，唔止止痛，仲練返肌力</li><li>教你調整日常動作，減少翻發機會</li></ol>
+    <p class="script">我係 Michael NG，做運動痛症物理治療中心。第一，我哋先做痛症評估，再訂運動復康計劃，唔會一味靠止痛。第二，針對運動創傷，除咗處理痛楚，仲會練返相關肌力同活動幅度。第三，治療師會教你日常動作點樣調整，減少翻發機會。如果你身邊有運動創傷或者長期痛症嘅朋友，歡迎介紹俾我。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="naomi kwok 蛋糕及烘焙">
+    <header><span class="no">24</span><h2>Naomi KWOK</h2>
+      <span class="biz">蛋糕及烘焙</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>招牌Table Cake用新鮮水果同純忌廉，唔用…</li><li>Graphic Design出身轉做蛋糕師，兼顧…</li><li>疫情時晚晚做到凌晨，婚禮蛋糕都係心血</li></ol>
+    <p class="script">我係 Naomi，Mali Factory 蛋糕師，主打婚禮蛋糕。第一，招牌 Table Cake 用新鮮水果同純忌廉，唔用糖皮遮醜，食到水果本身嘅味道。第二，我 Graphic Design 出身，之後轉做蛋糕師，兼顧外觀同味道。第三，疫情時晚晚做到凌晨，後來辭職全職開 Mali Factory。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="nicholas wong 搬運及存倉服務">
+    <header><span class="no">25</span><h2>Nicholas WONG</h2>
+      <span class="biz">搬運及存倉服務</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>15年搬運經驗，離島、音響、易碎品都接</li><li>有為政府部門提供存倉服務</li><li>比同行更注重安全，用不同包裝物料</li></ol>
+    <p class="script">我係 NS Delivery Limited 嘅 Nicholas WONG，做搬運同存倉。第一，我有15年搬運行業經驗，離島搬運、音響搬運、易碎品搬運都可以傾。第二，我哋有為政府部門提供存倉服務，存倉安排可以按你嘅需要商量。第三，我哋相比其他搬運公司更注重安全，會用不同包裝物料保護貨品。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="renee cheung 咖啡學習中心">
+    <header><span class="no">26</span><h2>Renee CHEUNG</h2>
+      <span class="biz">咖啡學習中心</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>入學校、NGO 教年青人沖咖啡，陪佢行一段路</li><li>成年學員學完可做返「啡徒」導師或咖啡師</li><li>提供安全 hub，學生可以坐低、講嘢、可以唔識</li></ol>
+    <p class="script">我係 Renee CHEUNG，Fettle Coffee（啡徒）嘅咖啡學習中心。「啡徒」個「徒」係徒弟嘅意思。第一，我哋入學校、入 NGO 教年青人沖咖啡，唔止教手勢，係陪學生行一段路。第二，成年學員自己嚟學，學完之後可以做返「啡徒」嘅導師或咖啡師。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="ricci wong apps 設計及程式開發">
+    <header><span class="no">27</span><h2>Ricci WONG</h2>
+      <span class="biz">APPS 設計及程式開發</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>你講功能，我幫你砍走唔需要嘅，慳返你錢</li><li>出貨前我哋自己測試，唔會要你幫我 debug</li><li>需求寫清楚，之後加嘢有數計</li></ol>
+    <p class="script">我係 Ricci WONG，做 App 設計同程式開發。第一，你講想做咩功能，我會幫你砍走唔需要嘅，慳返你嘅錢同時間。第二，出貨前有我哋自己測試，唔會要你幫我 debug。第三，需求寫得清楚，之後想加嘢有數計。如果你有個 App 想法放咗好耐，歡迎搵我傾下點開始。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="ricky lee 國際金融理財">
+    <header><span class="no">28</span><h2>Ricky LEE</h2>
+      <span class="biz">國際金融理財</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>你份計劃幾耐冇人同你對過？我每年同你 review 一次</li><li>收費同風險講到明，唔用「到時再算」四個字交差</li><li>跨境收入、匯率、稅務，一樣照講</li></ol>
+    <p class="script">我係 Ricky LEE，做國際金融理財。第一，你份計劃幾耐冇人同你對過？我每年同你 review 一次，唔會簽完就消失。第二，收費同風險我會講到明，唔會用「到時再算」四個字交差。第三，跨境收入、匯率、稅務點影響你份計劃，我一樣照講。如果你身邊有人份保單好多年冇人跟，歡迎介紹俾我。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="ricky yim 室內裝修設計家用及商用">
+    <header><span class="no">29</span><h2>Ricky YIM</h2>
+      <span class="biz">室內裝修設計家用及商用</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>家居同寫字樓室內設計兩邊都做</li><li>主力接$200萬至$300萬裝修項目</li><li>幫業主做正確裝修決策</li></ol>
+    <p class="script">我係Ricky YIM，藝家室內設計有限公司。第一，我哋家居同商用寫字樓室內設計兩邊都做，唔會只熟一邊。第二，主力接$200萬至$300萬項目，清楚呢類預算要點樣分配。第三，我重視幫業主做正確裝修決策，由設計到裝修前諗清楚需要。公司會持續提升服務質素，亦計劃喺觀塘開新舖。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="rosa chan xr教學及設計">
+    <header><span class="no">30</span><h2>Rosa CHAN</h2>
+      <span class="biz">XR教學及設計</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>VR/AR藝術課程加遊戲設計，主力服務中小學</li><li>有富衛VR繪畫及禁毒處MR遊戲案例</li><li>硬件軟件教材自己開發，學校唔使四處拼湊</li></ol>
+    <p class="script">我係Rosa，Vroot做XR教學及設計。由畫室五年經驗，因疫情用VR眼鏡開始做VR藝術，發現科技教育趨勢，就創業。第一，我哋提供VR藝術課程同遊戲設計，主力服務中小學。第二，做過富衛繪畫同禁毒處MR遊戲，商業同政府項目有案例。第三，硬件、軟件同教材自己開發，學校唔使四處拼湊。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="roy wong 法律顧問">
+    <header><span class="no">31</span><h2>Roy WONG</h2>
+      <span class="biz">法律顧問</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>簽約前睇一眼，好過事後打官司</li><li>有啲條款唔寫入去，等於冇保障</li><li>我用你聽得明嘅講法，唔會句句拉丁文</li></ol>
+    <p class="script">我係 Roy WONG，做法律顧問。第一，簽約前睇一眼，好過事後打官司，呢句我講咗好多年。第二，有啲條款唔寫入去，等於冇保障，我會指出邊句要補。第三，我會用你聽得明嘅講法解釋，唔會句句都拉丁文。如果你身邊有人準備簽長約，或者同人合作冇寫清楚，歡迎介紹俾我。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="sam yu 執業會計師">
+    <header><span class="no">32</span><h2>Sam YU</h2>
+      <span class="biz">執業會計師</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>年中就同你對數，唔使年尾趕到通宵</li><li>審計、報稅、幾時要交咩文件，一次講清</li><li>公司架構早一年定同遲一年定，差好遠</li></ol>
+    <p class="script">我係 Sam YU，執業會計師，幫公司做審計、報稅同帳目。第一，我年中就同你對數，唔使等到年尾趕到通宵。第二，審計、報稅、幾時要交咩文件，我一次講清，你唔使周圍問人。第三，公司架構點樣擺，早一年講同遲一年講可以差好遠，我寧願早啲同你傾。如果你公司盤數想有人跟得貼，歡迎搵我。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="serena lee 商業及家居清潔服務">
+    <header><span class="no">33</span><h2>Serena LEE</h2>
+      <span class="biz">商業及家居清潔服務</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>開工前講清範圍同收費，唔會做完先加錢</li><li>你屋企邊個位最難搞，我會問清楚</li><li>商業場地固定更表、同一班人，唔使每次重新教</li></ol>
+    <p class="script">我係 Serena LEE，做商業同家居清潔。第一，開工前我會講清範圍同收費，唔會做完先加錢。第二，你屋企邊個位最難搞，我會問清楚，唔會用同一套做法走天涯。第三，商業場地我畀固定更表同同一班人，唔使每次重新教。如果你公司或者屋企想換清潔，歡迎搵我。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="simone hung 急救培訓及醫療支援服務">
+    <header><span class="no">34</span><h2>Simone HUNG</h2>
+      <span class="biz">急救培訓及醫療支援服務</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>AHA 香港培訓點，BLS/CPR/AED 國際…</li><li>駐場急救收費可靠，唔會當你係義工填數</li><li>大灣區醫療運送返港，夫妻檔親自做</li></ol>
+    <p class="script">我係 Simone HUNG，Lifeline Limited 生命線。第一，我哋係 AHA 香港培訓點，可以頒發 BLS、CPR、AED 國際認證，幫你安排同事學識急救。第二，我哋提供駐場急救，適合大型同運動活動主辦方，收費講得清。第三，我哋做醫療運送，大灣區返港都支援，夫妻檔親自做。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="terry ip 木藝製作及教學">
+    <header><span class="no">35</span><h2>Terry IP</h2>
+      <span class="biz">木藝製作及教學</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>100%香港材料、設計、製作，可傾ESG合作</li><li>殺校紀念：用60年榻樹做校友禮品</li><li>代理杭州榫卯積木，可加中國元素做禮品獎項</li></ol>
+    <p class="script">我係Terry IP，活木生活做木藝製作同教學。第一，我哋做到100%香港材料、香港設計、香港製作，適合傾ESG合作。第二，我哋用種咗60年嘅榻樹，為即將殺校嘅小學設計紀念禮品，送返畀60年來嘅校友。第三我哋代理杭州古建築榫卯積木，可加中國傳統元素做企業禮品同獎項。如果你有文化機構、學院採購或高消費送禮需求，歡迎介紹我哋傾合作。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="tin li 現場音樂統籌">
+    <header><span class="no">36</span><h2>Tin LI</h2>
+      <span class="biz">現場音樂統籌</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>正式同輕鬆場合都做，按活動性質配演出</li><li>按時間長度同樂隊人數規模，配合適演出者</li><li>演出者同相關配套一次過安排，唔使四圍撲</li></ol>
+    <p class="script">我係 Tin LI，做現場音樂統籌。第一，正式同輕鬆場合都做，按活動性質配演出；第二，按時間長度同樂隊人數規模，配合適演出者，唔會硬銷一隊；第三，演出者同相關配套一次過安排，唔使四圍撲。我哋亦想認識更多活動統籌公司，建立長期合作，歡迎介紹我識。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="tsz ching tam 滾軸溜冰教學">
+    <header><span class="no">37</span><h2>Tsz Ching TAM</h2>
+      <span class="biz">滾軸溜冰教學</span><span class="tag own">會員自己交</span></header>
+    <ol class="usps"><li>本地唯二嘅亞運代表滾軸溜冰運動員</li><li>入學校教班超過 20 年，自己親帶近 15 年</li><li>一條龍：三階段課程→專項訓練→教練培訓，比賽有總會認可</li></ol>
+    <p class="script">我係 Tsz Ching，做滾軸溜冰運動教育同培訓。第一，我係本地唯二嘅亞運代表滾軸溜冰運動員 —— 所以我用運動員嘅標準要求教練。第二，我哋入學校教班超過 20 年，我親自帶咗近 15 年，好清楚學校要咩。第三，我哋有一條龍系統：三階段基礎課程、專項訓練，到教練同業界人員培訓。學校想開新興運動，或者公司想搞親子活動，可以搵我。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="vivian wong kol市場推廣">
+    <header><span class="no">38</span><h2>Vivian WONG</h2>
+      <span class="biz">KOL市場推廣</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>主打時裝、美妝同日常用品品牌</li><li>意粉、橄欖油、飲品都識講出賣點</li><li>由KOL配對到內容落地一手包辦</li></ol>
+    <p class="script">我係 Vivian WONG，Evolution Ideas Limited 嘅 KOL 市場推廣。第一，我哋做 lifestyle 品牌比較多，時裝、美妝同日常用品都有。第二，意粉、橄欖油、飲品都做過，超市貨都識講，唔止得靚嘢先講到。第三，由 KOL 配對到內容落地，我哋一手包辦，客人少啲逐樣跟。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="wai to wong 商務服裝訂製">
+    <header><span class="no">39</span><h2>Wai To WONG</h2>
+      <span class="biz">商務服裝訂製</span><span class="tag own">會員自己交</span></header>
+    <ol class="usps"><li>揀好布料先做一次 mock up 試身，試清楚才落剪</li><li>一針一針車出最貼身型嘅版，唔靠改圖紙</li><li>成品包一生免費修改</li></ol>
+    <p class="script">我係 Wai To，Mince Fashion，做商務服裝訂製。第一，客人揀好布料之後，我哋會做一次 mock up 試身，試到合身先落剪 —— 外面多數揀完布就直接做成品。第二，我哋係一針一針咁車出最貼身型嘅版，唔係靠改圖紙。第三，做完仲包一生免費修改。想有一套真係襯自己身型嘅西裝或者制服，可以搵我。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="wilson lam 中式玄學">
+    <header><span class="no">40</span><h2>Wilson LAM</h2>
+      <span class="biz">中式玄學</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>30年玄學經驗，風水算命卜卦掌面相宗教研究</li><li>一對一諮詢，只圍繞你嘅情況，唔係群體講座</li><li>除咗算命，仲做宗教研究，玄學道理講得通</li></ol>
+    <p class="script">我係Wilson LAM，做林佑城顧問服務，中式玄學做咗30年。第一，我嘅經驗覆蓋風水、算命、卜卦、掌面相同宗教研究，客人可以按需要揀合適嘅諮詢方向。第二，我主打一對一諮詢，講嘅內容只圍繞你嘅情況，唔係群體講座。第三，我唔止算命，仲做宗教研究，會盡量將玄學背後嘅道理講得通。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="yannis fung 生活美容服務及課程">
+    <header><span class="no">41</span><h2>Yannis FUNG</h2>
+      <span class="biz">生活美容服務及課程</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>生活美容服務配課程，按客人需要講解</li><li>以The soul Beauty理念，重視放鬆同…</li><li>美容過程著重溝通，唔硬銷，按步調整</li></ol>
+    <p class="script">我係Yannis FUNG，做生活美容服務及課程，品牌理念係The soul Beauty。第一，我會用生活美容服務配課程，按客人需要講解，唔會一味照套餐做。第二，以The soul Beauty理念，重視客人放鬆同感受，令美容過程舒服自然。第三，美容過程著重溝通，唔硬銷，按步調整，啱想慢慢了解自己需要嘅客人。想了解多啲，歡迎搵我傾兩句。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+  <article class="card" data-s="yee lam ng 音樂治療">
+    <header><span class="no">42</span><h2>Yee Lam NG</h2>
+      <span class="biz">音樂治療</span><span class="tag draft">資料庫草擬</span></header>
+    <ol class="usps"><li>用音樂陪伴癌症康復者打開心扉</li><li>組織合唱團，讓團友唱出力量與同路人</li><li>企業培訓及員工心理支援，支撐慈善工作</li></ol>
+    <p class="script">我係Yee Lam Ng，同樂源音樂治療有限公司創辦人及董事。第一，用音樂陪伴已出院嘅癌症病人同康復者，透過互動幫佢哋打開心扉、重拾笑容。第二，我哋組織合唱團，團友透過唱歌得到力量，亦彼此成為同路人。第三，我哋拓展企業培訓同員工心理支援，未來半年辦十場，以收入支持癌症支援計劃持續。如果你身邊有康復者或企業想了解，歡迎搵我傾吓。</p>
+    <button onclick="cp(this)">Copy 30 秒稿</button>
+  </article>
+</main>
+<script>
+const btnMap=new Map();
+function cp(b){const t=b.closest('.card').querySelector('.script').innerText;
+  navigator.clipboard.writeText(t).then(()=>{b.textContent='已複製 ✓';setTimeout(()=>b.textContent='Copy 30 秒稿',1500)});}
+function flt(v){v=v.trim().toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{c.style.display=!v||c.dataset.s.includes(v)?'':'none'});}
+</script></body></html>
