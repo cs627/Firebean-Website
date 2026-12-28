@@ -1568,6 +1568,11 @@ $('#again').onclick = function(){ location.reload(); };
 .objopt.on .objsub{color:#c39aa0}
 @media (max-width:760px){ .objopts{grid-template-columns:1fr} .objopt .objname{font-size:16.5px} }
 
+/* DM 狀態 */
+.dmyes{color:#6ee7a8;font-weight:700;font-size:13.4px;white-space:nowrap}
+.dmtodo{color:#e8c46e;font-weight:700;font-size:13.4px;white-space:nowrap}
+.dmna{color:#5b6373;font-size:13.4px;white-space:nowrap}
+
 /* 活動詳情統計 chips */
 .cmpchips{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 12px}
 .cmpchips .chip{font-size:13.8px;font-weight:700;padding:5px 12px;border-radius:99px;
@@ -2504,8 +2509,24 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
             ? '<span class="chip warn">活動記錄寫入時未存名單（' + num(d.total) + ' 位）</span>' : '')
       + '</div>';
 
+    // Email and social are separate jobs. Showing both columns is the only way to answer
+    // "who still needs a DM" without opening the DM workbench and comparing by hand.
+    function dmCell(v, label){
+      if(v === 'none') return '<td><span class="dmna" title="沒有此帳號">' + label + ' —</span></td>';
+      if(v === 'sent') return '<td><span class="dmyes">' + label + ' ✓</span></td>';
+      return '<td><span class="dmtodo">' + label + ' 未做</span></td>';
+    }
+    var nDmTodo = 0, nDmDone = 0;
+    list.forEach(function(r){
+      ['dm_ig','dm_fb','dm_th'].forEach(function(k){
+        if(r[k] === 'sent') nDmDone++;
+        else if(r[k] === 'todo') nDmTodo++;
+      });
+    });
+
     var t = '<div class="cmpscroll"><table id="cmptable"><thead><tr>'
-      + '<th>#</th><th>姓名</th><th>媒體</th><th>Email</th><th>狀態</th><th>時間</th>'
+      + '<th>#</th><th>姓名</th><th>媒體</th><th>Email</th><th>電郵狀態</th>'
+      + '<th>IG</th><th>FB</th><th>TH</th><th>時間</th>'
       + '</tr></thead><tbody>'
       + list.map(function(r, i){
           var st = String(r.status || '未發送');
@@ -2520,12 +2541,17 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
             + '<td>' + e(r.outlet || '—') + '</td>'
             + '<td class="em">' + e(r.email || '—') + '</td>'
             + '<td>' + badge + '</td>'
+            + dmCell(r.dm_ig, 'IG') + dmCell(r.dm_fb, 'FB') + dmCell(r.dm_th, 'TH')
             + '<td style="white-space:nowrap;color:#9aa2b4">'
             + e(r.sent_at ? fmtTime(r.sent_at) : '—') + '</td>'
             + '</tr>';
         }).join('')
       + '</tbody></table></div>';
-    return info + head + t;
+    var dmChips = recips.length
+      ? '<div class="cmpchips"><span class="chip ok">DM 已做 ' + nDmDone + '</span>'
+        + '<span class="chip todo">DM 未做 ' + nDmTodo + '</span></div>'
+      : '';
+    return info + head + dmChips + t;
   }
 
   function fillDetail(box, cid){
@@ -2580,22 +2606,36 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
       state.release = { url: url, link: url, token: tok, short: '' };
       if(!state.recipients) state.recipients = [];
 
+      // Only restore text we actually stored. A campaign created before content was kept
+      // holds a stub, and overwriting the box with it would wipe whatever the user pasted.
       var ta = document.getElementById('text');
+      var body = String(d.press_text || '');
+      var hasBody = body.trim().length >= 40;
       var restored = false;
-      if(ta && d.press_text){ ta.value = d.press_text; restored = true;
-        try { ta.dispatchEvent(new Event('input', { bubbles: true })); } catch(x){} }
+      if(ta && hasBody){
+        ta.value = body; restored = true;
+        try { ta.dispatchEvent(new Event('input', { bubbles: true })); } catch(x){}
+      }
 
       close();
       var name = d.title || cid;
-      var ready = !!a && (state.recipients || []).length > 0;
-      if(ready){
-        showOk('已載入活動：' + name + '，可繼續發送（活動編號 ' + cid + '）。');
-      } else {
-        showOk('已載入活動：' + name
-          + (restored ? '（新聞稿內容已還原）' : '')
-          + '　——　請按「開始 AI 分析 →」重新產生收件人，再按「確認發送」，'
-          + '系統會繼續更新同一個活動（' + cid + '）。');
+      var gotList = (d.recipients || []).length;
+      var missing = [];
+      if(!hasBody) missing.push('新聞稿內容');
+      if(!gotList) missing.push('收件人名單');
+      if(!(d.release_url || '')) missing.push('下載連結');
+
+      if(!missing.length){
+        showOk('已載入活動：' + name + '（' + cid + '）　·　新聞稿 '
+          + body.trim().length + ' 字　·　收件人 ' + gotList
+          + ' 位　·　可以繼續發送，系統會更新同一個活動。');
+        return;
       }
+      showErr('已載入活動：' + name + '（' + cid + '）　·　但以下資料未存過：'
+        + missing.join('、')
+        + '　——　這個活動在系統更新之前建立，所以無法還原。'
+        + '請重新貼上新聞稿（同貼上 Drive 連結），按「開始 AI 分析 →」再按「確認發送」；'
+        + '新活動會完整記錄名單同狀態。');
       try { window.scrollTo({ top:0, behavior:'smooth' }); } catch(x){ window.scrollTo(0, 0); }
     }).catch(function(err){
       if(btn){ btn.disabled = false; btn.textContent = old; }
