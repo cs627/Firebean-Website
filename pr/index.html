@@ -892,7 +892,7 @@ var DM_HOURLY    = 10;      // pace below the ~8-12/h observed limit
 // paste is a complete pitch instead of a question.
 // Instagram caps a DM at 1000 characters and Messenger at 2000, so the body is trimmed to
 // each channel's budget — the link and the signature are always kept intact.
-var DM_LIMIT = { ig: 940, fb: 1880, threads: 940 };
+var DM_LIMIT = { ig: 940, fb: 1880, threads: 940 };   // hard caps: IG 1000 / FB 2000
 
 function releaseBody(){
   return String(($('#text') || {}).value || '')
@@ -933,30 +933,49 @@ function isEnglishOutlet(outlet){
 }
 
 function dmMsg(outlet, idx, en, ch){
+  // A social DM cannot carry a 1,200-character release — Instagram cuts it at 1,000 and
+  // nobody reads a wall of text in a message bubble. So the DM carries a compact digest
+  // of the facts and ALWAYS the download link, while email carries the full release.
+  // The link is never trimmed: without it the DM has no way to reach the document.
   var a = (state && state.analysis) || {};
   var link = releaseLink();
-  var body = releaseBody();
-  var meta = releaseMetaLine();
   var cap = DM_LIMIT[ch] || 940;
+  var name = a.event_name || a.title || 'Firebean 新聞稿';
+  var facts = (a.key_facts || []).filter(function(x){ return String(x||'').trim(); }).slice(0, 4);
+  var meta = releaseMetaLine();
 
-  var head, tail;
+  var head, tail, bullets;
   if(en){
-    head = (idx % 2 === 0 ? 'Hi ' : 'Hello ') + outlet + ' team — Firebean PR here. '
-         + 'Sharing our press release with you:\n\n';
-    tail = '\n\n' + (link ? 'Full release with invite card: ' + link + '\n\n' : '')
+    head = (idx % 2 === 0 ? 'Hi ' : 'Hello ') + outlet + ' team — Firebean PR here.\n\n'
+         + (name ? name + '\n\n' : '');
+    bullets = facts.length ? facts.map(function(f){ return '• ' + f; }).join('\n') + '\n\n' : '';
+    tail = (link ? 'Full release + high-res images:\n' + link + '\n\n' : '')
          + (meta ? meta + '\n\n' : '')
-         + 'Happy to arrange a tasting or an interview — just reply.\n\n'
+         + 'Reply if you would like the document or an interview.\n\n'
          + 'Firebean PR\npr@firebean.net';
   } else {
-    head = outlet + ' 你好！我係 Firebean 公關部，想同你哋分享以下新聞稿：\n\n';
-    tail = '\n\n' + (link ? '完整新聞稿＋邀請卡：' + link + '\n\n' : '')
+    head = outlet + ' 你好！我係 Firebean 公關部。\n\n'
+         + (name ? '《' + name + '》\n\n' : '');
+    bullets = facts.length ? facts.map(function(f){ return '・' + f; }).join('\n') + '\n\n' : '';
+    tail = (link ? '完整新聞稿＋高解像度圖片下載：\n' + link + '\n\n' : '')
          + (meta ? meta + '\n\n' : '')
-         + '想安排試食或訪問，回覆一句就得。\n\n'
+         + '想要文件或安排訪問，回覆一句就得。\n\n'
          + 'Firebean 公關部\npr@firebean.net';
   }
-  var room = cap - head.length - tail.length;
-  var mid = room > 120 ? trimTo(body, room) : '';
-  return head + mid + tail;
+
+  // If the digest would still overflow the channel limit, drop bullets before the link.
+  var msg = head + bullets + tail;
+  if(msg.length > cap){
+    bullets = facts.slice(0, 2).map(function(f){
+      return (en ? '• ' : '・') + String(f).slice(0, 40);
+    }).join('\n') + (facts.length ? '\n\n' : '');
+    msg = head + bullets + tail;
+  }
+  if(msg.length > cap){
+    // Last resort: keep only the headline, the link and the signature.
+    msg = head + tail;
+  }
+  return msg;
 }
 function dmKey(outlet, ch){ return (outlet||'').toLowerCase()+'|'+ch; }
 function dmStatusOf(outlet, ch){
