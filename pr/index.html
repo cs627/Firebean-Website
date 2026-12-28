@@ -1150,7 +1150,8 @@ function loadHealth(){
       + '<b style="color:#6ee7a8">' + h.active_email + '</b> 位'
       + '　·　退信停用 <b style="color:#ff8a94">' + h.bounced + '</b> 位'
       + '　·　只可 DM <b style="color:#e8c46e">' + h.dm_only + '</b> 位'
-      + '　·　無法聯絡 <b style="color:#8a90a2">' + h.unreachable + '</b> 位';
+      + '　·　無法聯絡 <b style="color:#8a90a2">' + h.unreachable + '</b> 位'
+      + (h.blocked_domains ? '　·　已封鎖域名 <b style="color:#ff8a94">' + h.blocked_domains + '</b> 個' : '');
   }).catch(function(){});
 }
 
