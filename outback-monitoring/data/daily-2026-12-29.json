@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-29",
+  "items": [
+    {
+      "date": "2026-12-29",
+      "source": "HKET (香港經濟日報)",
+      "platform": "新聞媒體",
+      "author": "HKET 經濟日報編輯部（inews 4247605）",
+      "title": "FOOD｜Outback倒數派對到會優惠　網上預訂88折【附優惠碼】",
+      "summary": "HKET 2026-12-29 報道：Outback 推 2027 除夕倒數自選到會，8 人套餐 HK$1,900（原價 HK$2,300）、16 人套餐 HK$3,700（原價 HK$4,500），保溫袋直送；12/31 前網上訂購任何到會套餐輸入優惠碼 OB1226 享 88 折並送 HK$100 堂食現金券，訂單滿 HK$3,000 免運，選購指定飲品送可口可樂「分享歡樂」派對套裝；須取餐前最少 3 小時預訂，離島區不設送貨。",
+      "link": "https://inews.hket.com/article/4247605",
+      "sentiment": "neutral",
+      "tags": ""
+    },
+    {
+      "date": "2026-12-29",
+      "source": "HKPlayNDine (PND Media)",
+      "platform": "新聞媒體",
+      "author": "HKPlayNDine 編輯部",
+      "title": "香港除夕倒數唔使落廚！Outback 2027 除夕自選美式到會 8／16 人套餐（優惠碼 OB1226）",
+      "summary": "HKPlayNDine（PND Media）2026-12-29 文章介紹 Outback 2027 除夕自選到會：8 人套餐可選兩款主菜、16 人可選四款，精選招牌爆谷蝦、燒雞肉彩虹沙律、燒肉醬味豬肋骨、香草番茄海鮮意粉；可加費升級燒美國肉眼扒或加購蒸加拿大蟹腳；套餐不含飲品，追加 6 罐裝汽水（HK$32）送可口可樂「分享歡樂」派對套裝；2026-12-28 至 12-31 網上訂購輸入優惠碼 OB1226 享網購優惠，須取餐前 3 小時預訂，離島區不設送貨。",
+      "link": "https://hkplayndine.com/outback-hong-kong-new-year-eve-catering-2027/",
+      "sentiment": "neutral",
+      "tags": ""
+    }
+  ],
+  "alerts": [],
+  "trends": "",
+  "recommendations": [],
+  "coverage": {
+    "target_sources": 46,
+    "checked_sources": 2,
+    "new_records": 2,
+    "limitations": []
+  }
+}

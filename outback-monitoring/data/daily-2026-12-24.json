@@ -11,15 +11,34 @@
       "link": "https://www.facebook.com/outbacksteakhousehk/posts/pfbid025Uq4y4dwjAN8AkbPJWU4D8PtHA8NQ75jXawC2xFK4LRvfTFSpeREyRZu4YexEWaAl",
       "sentiment": "positive",
       "tags": ""
+    },
+    {
+      "date": "2026-12-24",
+      "source": "Google Maps (旺角MOKO)",
+      "platform": "地圖",
+      "author": "Vincy Choi",
+      "title": "旺角顧客1星評價：食物不算太出色、價格不算便宜、員工對時間管理極好，在限時前半小時起，一時提醒客人",
+      "summary": "旺角分店 Google Maps 1星評論（Vincy Choi，本星期）：食物不算太出色、價格不算便宜、員工對時間管理極好，在限時前半小時起，一時提醒客人用餐時間尚有多少，要叫甜品便需要叫了，再過10分鐘又過來提如未能完成用餐可協助轉枱給多20分鐘左右，再來10分鐘又過來叫埋單⋯⋯ 當中如果前枱同事沒提示用餐時限/各優惠卷不能用都不要緊，因為員工認為你進餐廳前應該已經有看餐廳外的提示或者都應該有該餐廳的apps並查看列示的各項條款才進入餐廳用膳的⋯⋯所以員工沒有任何責任/問題。  用餐後感想是餐廳不如每枱均較個鬧鐘，不用員工限時前不停用各種理由去提醒客人離席。  而且此分店是惟一沒有提供填色紙給小朋友的分店，親子友善度比其他分店低。  回頭再光顧此餐廳的意願是零。  評價完畢",
+      "link": "https://www.google.com/maps/contrib/115034598981623797773/reviews",
+      "sentiment": "negative",
+      "tags": ""
     }
   ],
-  "alerts": [],
+  "alerts": [
+    {
+      "title": "旺角顧客1星評價：食物不算太出色、價格不算便宜、員工對時間管理極好，在限時前半小時起，一時提醒客人",
+      "summary": "旺角分店 Google Maps 1星評論（Vincy Choi，本星期）：食物不算太出色、價格不算便宜、員工對時間管理極好，在限時前半小時起，一時提醒客人用餐時間尚有多少，要叫甜品便需要叫了，再過10分鐘又過來提如未能完成用餐可協助轉枱給多20分鐘左右，再來10分鐘又過來叫埋單⋯⋯ 當中如果前枱同事沒提示用餐時限/各優惠卷不能用都不要緊，因為員工認為你進餐廳前應該已經有看餐廳外的提示或者都應該有該餐廳的apps並查看列示的各項條款才進入餐廳用膳的⋯⋯所以員工沒有任何責任/問題。  用餐後感想是餐廳不如每枱均較個鬧鐘，不用員工限時前不停用各種理由去提醒客人離席。  而且此分店是惟一沒有提供填色",
+      "source": "Google Maps (旺角MOKO)",
+      "link": "https://www.google.com/maps/contrib/115034598981623797773/reviews",
+      "severity": "MEDIUM"
+    }
+  ],
   "trends": "",
   "recommendations": [],
   "coverage": {
     "target_sources": 46,
-    "checked_sources": 1,
-    "new_records": 1,
+    "checked_sources": 2,
+    "new_records": 2,
     "limitations": []
   }
 }

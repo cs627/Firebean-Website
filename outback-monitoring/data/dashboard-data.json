@@ -1,20 +1,16 @@
 {
   "meta": {
-    "last_updated": "2026-12-29T01:01:02+08:00",
-    "total_records": 296,
-    "daily_avg": 2.3,
-    "date_range": "2025-06-09 → 2026-12-25",
-    "sources_checked": 33,
-    "new_verified": 4,
-    "coverage_ratio": "33/46",
-    "negative_alerts": 43,
+    "last_updated": "2026-12-30T01:01:59+08:00",
+    "total_records": 299,
+    "daily_avg": 2.4,
+    "date_range": "2025-06-09 → 2026-12-29",
+    "sources_checked": 34,
+    "new_verified": 5,
+    "coverage_ratio": "34/46",
+    "negative_alerts": 44,
     "positive_pct": 56
   },
   "trend": [
-    {
-      "date": "2026-12-17",
-      "count": 3
-    },
     {
       "date": "2026-12-18",
       "count": 1
@@ -33,17 +29,21 @@
     },
     {
       "date": "2026-12-24",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-12-25",
       "count": 1
+    },
+    {
+      "date": "2026-12-29",
+      "count": 2
     }
   ],
   "source_breakdown": [
     {
       "source": "Google Maps",
-      "count": 68
+      "count": 69
     },
     {
       "source": "Threads",
@@ -78,6 +78,10 @@
       "count": 4
     },
     {
+      "source": "HKET",
+      "count": 3
+    },
+    {
       "source": "Jetso Today（香港著數媒體）",
       "count": 3
     },
@@ -96,16 +100,12 @@
     {
       "source": "YOHO MALL",
       "count": 2
-    },
-    {
-      "source": "HKET",
-      "count": 2
     }
   ],
   "sentiment": {
     "positive": 166,
-    "neutral": 80,
-    "negative": 43,
+    "neutral": 82,
+    "negative": 44,
     "mixed": 7
   },
   "all_records": [
@@ -3364,6 +3364,39 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback, Google Maps, 東涌, 東薈城名店倉, 5星"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "Google Maps (旺角MOKO)",
+      "platform": "地圖",
+      "title": "旺角顧客1星評價：食物不算太出色、價格不算便宜、員工對時間管理極好，在限時前半小時起，一時提醒客人",
+      "summary": "旺角分店 Google Maps 1星評論（Vincy Choi，本星期）：食物不算太出色、價格不算便宜、員工對時間管理極好，在限時前半小時起，一時提醒客人用餐時間尚有多少，要叫甜品便需要叫了，再過10分鐘又過來提如未能完成用餐可協助轉枱給多20分鐘左右，再來10分鐘又過來叫埋單⋯⋯ 當中如果前枱同事沒提示用餐時限/各優惠卷不能用都不要緊，因為員工認為你進餐廳前應該已經有看餐廳外的提示或者都應該有該餐廳的apps並查看列示的各項條款才進入餐廳用膳的⋯⋯所以員工沒有任何責任/問題。  用餐後感想是餐廳不如每枱均較個鬧鐘，不用員工限時前不停用各種理由去提醒客人離席。  而且此分店是惟一沒有提供填色紙給小朋友的分店，親子友善度比其他分店低。  回頭再光顧此餐廳的意願是零。  評價完畢",
+      "link": "https://www.google.com/maps/contrib/115034598981623797773/reviews",
+      "sentiment": "negative",
+      "sentiment_label": "負面",
+      "keywords": "Outback, Google Maps, 旺角, 旺角MOKO, 1星"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "HKET (香港經濟日報)",
+      "platform": "新聞媒體",
+      "title": "FOOD｜Outback倒數派對到會優惠　網上預訂88折【附優惠碼】",
+      "summary": "HKET 2026-12-29 報道：Outback 推 2027 除夕倒數自選到會，8 人套餐 HK$1,900（原價 HK$2,300）、16 人套餐 HK$3,700（原價 HK$4,500），保溫袋直送；12/31 前網上訂購任何到會套餐輸入優惠碼 OB1226 享 88 折並送 HK$100 堂食現金券，訂單滿 HK$3,000 免運，選購指定飲品送可口可樂「分享歡樂」派對套裝；須取餐前最少 3 小時預訂，離島區不設送貨。",
+      "link": "https://inews.hket.com/article/4247605",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback, 澳美客, 到會, 除夕倒數, 88折, OB1226"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "HKPlayNDine (PND Media)",
+      "platform": "新聞媒體",
+      "title": "香港除夕倒數唔使落廚！Outback 2027 除夕自選美式到會 8／16 人套餐（優惠碼 OB1226）",
+      "summary": "HKPlayNDine（PND Media）2026-12-29 文章介紹 Outback 2027 除夕自選到會：8 人套餐可選兩款主菜、16 人可選四款，精選招牌爆谷蝦、燒雞肉彩虹沙律、燒肉醬味豬肋骨、香草番茄海鮮意粉；可加費升級燒美國肉眼扒或加購蒸加拿大蟹腳；套餐不含飲品，追加 6 罐裝汽水（HK$32）送可口可樂「分享歡樂」派對套裝；2026-12-28 至 12-31 網上訂購輸入優惠碼 OB1226 享網購優惠，須取餐前 3 小時預訂，離島區不設送貨。",
+      "link": "https://hkplayndine.com/outback-hong-kong-new-year-eve-catering-2027/",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback, 到會, 除夕倒數, OB1226"
     }
   ],
   "media_records": [
@@ -4334,6 +4367,28 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback 聖誕到會 可口可樂 免運費 現金券 加購優惠"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "HKET (香港經濟日報)",
+      "platform": "新聞媒體",
+      "title": "FOOD｜Outback倒數派對到會優惠　網上預訂88折【附優惠碼】",
+      "summary": "HKET 2026-12-29 報道：Outback 推 2027 除夕倒數自選到會，8 人套餐 HK$1,900（原價 HK$2,300）、16 人套餐 HK$3,700（原價 HK$4,500），保溫袋直送；12/31 前網上訂購任何到會套餐輸入優惠碼 OB1226 享 88 折並送 HK$100 堂食現金券，訂單滿 HK$3,000 免運，選購指定飲品送可口可樂「分享歡樂」派對套裝；須取餐前最少 3 小時預訂，離島區不設送貨。",
+      "link": "https://inews.hket.com/article/4247605",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback, 澳美客, 到會, 除夕倒數, 88折, OB1226"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "HKPlayNDine (PND Media)",
+      "platform": "新聞媒體",
+      "title": "香港除夕倒數唔使落廚！Outback 2027 除夕自選美式到會 8／16 人套餐（優惠碼 OB1226）",
+      "summary": "HKPlayNDine（PND Media）2026-12-29 文章介紹 Outback 2027 除夕自選到會：8 人套餐可選兩款主菜、16 人可選四款，精選招牌爆谷蝦、燒雞肉彩虹沙律、燒肉醬味豬肋骨、香草番茄海鮮意粉；可加費升級燒美國肉眼扒或加購蒸加拿大蟹腳；套餐不含飲品，追加 6 罐裝汽水（HK$32）送可口可樂「分享歡樂」派對套裝；2026-12-28 至 12-31 網上訂購輸入優惠碼 OB1226 享網購優惠，須取餐前 3 小時預訂，離島區不設送貨。",
+      "link": "https://hkplayndine.com/outback-hong-kong-new-year-eve-catering-2027/",
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "keywords": "Outback, 到會, 除夕倒數, OB1226"
     }
   ],
   "social_records": [
@@ -6624,6 +6679,17 @@
       "sentiment": "positive",
       "sentiment_label": "正面",
       "keywords": "Outback, Google Maps, 東涌, 東薈城名店倉, 5星"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "Google Maps (旺角MOKO)",
+      "platform": "地圖",
+      "title": "旺角顧客1星評價：食物不算太出色、價格不算便宜、員工對時間管理極好，在限時前半小時起，一時提醒客人",
+      "summary": "旺角分店 Google Maps 1星評論（Vincy Choi，本星期）：食物不算太出色、價格不算便宜、員工對時間管理極好，在限時前半小時起，一時提醒客人用餐時間尚有多少，要叫甜品便需要叫了，再過10分鐘又過來提如未能完成用餐可協助轉枱給多20分鐘左右，再來10分鐘又過來叫埋單⋯⋯ 當中如果前枱同事沒提示用餐時限/各優惠卷不能用都不要緊，因為員工認為你進餐廳前應該已經有看餐廳外的提示或者都應該有該餐廳的apps並查看列示的各項條款才進入餐廳用膳的⋯⋯所以員工沒有任何責任/問題。  用餐後感想是餐廳不如每枱均較個鬧鐘，不用員工限時前不停用各種理由去提醒客人離席。  而且此分店是惟一沒有提供填色紙給小朋友的分店，親子友善度比其他分店低。  回頭再光顧此餐廳的意願是零。  評價完畢",
+      "link": "https://www.google.com/maps/contrib/115034598981623797773/reviews",
+      "sentiment": "negative",
+      "sentiment_label": "負面",
+      "keywords": "Outback, Google Maps, 旺角, 旺角MOKO, 1星"
     }
   ],
   "store_ranking": [
