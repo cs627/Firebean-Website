@@ -66,6 +66,7 @@
 .ai-modal-close:hover{color:#edf5f1;border-color:var(--green);background:rgba(0,208,132,.08)}
 .ai-modal-bd{padding:22px;overflow:auto;flex:1 1 auto}
 .ai-report{white-space:pre-wrap;font-size:17px;line-height:1.7;color:#d6e2de}
+.ai-report.rendered{white-space:normal}.ai-report h2{margin:24px 0 10px;font-size:19px;color:#9df0c9;border-bottom:1px solid var(--line);padding-bottom:6px}.ai-report h2:first-child{margin-top:0}.ai-report h3{margin:18px 0 8px;font-size:17px;color:#c4b5fd}.ai-report p{margin:9px 0}.ai-report ul.ai-ul,.ai-report ol.ai-ol{margin:9px 0 9px 24px;padding:0}.ai-report li{margin:5px 0}.ai-report strong{color:#edf5f1}.ai-report em{color:#b9c6c3}.ai-report code{background:#0b0e13;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:14px}.ai-report table.ai-tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.ai-report table.ai-tbl th,.ai-report table.ai-tbl td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}.ai-report table.ai-tbl th{color:#9df0c9;background:rgba(0,208,132,.06)}.ai-spin{display:flex;align-items:center;gap:11px;color:var(--muted);font-size:16px;padding:8px 0}.ai-spin i{width:17px;height:17px;border:2px solid var(--line);border-top-color:var(--purple);border-radius:50%;display:inline-block;animation:aix .8s linear infinite;flex:0 0 auto}@keyframes aix{to{transform:rotate(360deg)}}
 .ai-report h3{color:var(--green);margin:18px 0 8px;font-size:15px}
 .ai-report h3:first-child{margin-top:0}
 .ai-report b{color:#edf5f1}
@@ -538,12 +539,128 @@ function buildPeriodReport(){
   return h.join('');
 }
 
-$("aiBtn").addEventListener("click",()=>{
-  if(!state.data||!state.from||!state.to)return;
+/* ─── AI Analysis: ALWAYS the last 3 months, real AI report ─── */
+const AI_MONTHS = 3;
+
+function aiWindow(){
+  // HKT "today"
+  const now = new Date();
+  const to = new Date(now.getTime() + 8*3600*1000).toISOString().slice(0,10);
+  const d = new Date(to + "T00:00:00Z");
+  d.setUTCMonth(d.getUTCMonth() - AI_MONTHS);
+  const from = d.toISOString().slice(0,10);
+  return {from, to};
+}
+
+function aiRecords(from, to){
+  const all = (state.data && state.data.mentions) || [];
+  return all
+    .filter(m => validDate(m.date) && m.date >= from && m.date <= to)
+    .sort((a,b) => b.date.localeCompare(a.date))     // newest first: backend prompt keeps the first 250
+    .slice(0, 300)
+    .map(m => ({
+      date: m.date,
+      source: m.source || "",
+      platform: m.platform || "",
+      sentiment: m.sentiment_label || m.sentiment || "",
+      title: m.title || "",
+      summary: String(m.summary || "").slice(0, 220)
+    }));
+}
+
+/* minimal, XSS-safe markdown → HTML (headings, lists, bold, code, pipe tables) */
+function aiMdToHtml(md){
+  let s = String(md || "").replace(/^```[a-zA-Z]*\s*$/gm, "").trim();
+  const lines = s.split(/\r?\n/);
+  const out = [];
+  let inUl = false, inOl = false, inTable = false;
+  const closeList = () => { if(inUl){out.push("</ul>");inUl=false;} if(inOl){out.push("</ol>");inOl=false;} };
+  const closeTable = () => { if(inTable){out.push("</tbody></table>");inTable=false;} };
+  const inline = t => esc(t)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
+  for(const raw of lines){
+    const line = raw.trim();
+    if(!line){ closeList(); closeTable(); continue; }
+    if(/^\|/.test(line)){
+      const cells = line.replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      if(cells.length && cells.every(c => /^:?-{2,}:?$/.test(c))) continue;
+      if(!inTable){
+        closeList();
+        out.push('<table class="ai-tbl"><thead><tr>' + cells.map(c => "<th>" + inline(c) + "</th>").join("") + "</tr></thead><tbody>");
+        inTable = true;
+        continue;
+      }
+      out.push("<tr>" + cells.map(c => "<td>" + inline(c) + "</td>").join("") + "</tr>");
+      continue;
+    }
+    closeTable();
+    let m;
+    if((m = line.match(/^#{1,2}\s+(.*)$/))){ closeList(); out.push("<h2>" + inline(m[1]) + "</h2>"); continue; }
+    if((m = line.match(/^#{3,6}\s+(.*)$/))){ closeList(); out.push("<h3>" + inline(m[1]) + "</h3>"); continue; }
+    if((m = line.match(/^[-*•]\s+(.*)$/))){
+      if(inOl){ out.push("</ol>"); inOl = false; }
+      if(!inUl){ out.push('<ul class="ai-ul">'); inUl = true; }
+      out.push("<li>" + inline(m[1]) + "</li>"); continue;
+    }
+    if((m = line.match(/^\d+[.)]\s+(.*)$/))){
+      if(inUl){ out.push("</ul>"); inUl = false; }
+      if(!inOl){ out.push('<ol class="ai-ol">'); inOl = true; }
+      out.push("<li>" + inline(m[1]) + "</li>"); continue;
+    }
+    closeList();
+    out.push("<p>" + inline(line) + "</p>");
+  }
+  closeList(); closeTable();
+  return out.join("");
+}
+
+$("aiBtn").addEventListener("click", async () => {
+  if(!state.data) return;
+  const { from, to } = aiWindow();
+  const recs = aiRecords(from, to);
+
   $("aiOverlay").classList.add("open");
-  $("aiTitle").textContent="PR Insight Report";
-  $("aiMeta").textContent="即時分析所選時期 "+state.from+" → "+state.to+" · 綜合 "+filteredMentions().length+" 條提及";
-  $("aiReport").innerHTML=buildPeriodReport();
+  $("aiTitle").textContent = "PR Strategy & Campaign Playbook";
+  $("aiMeta").textContent = "最近 3 個月 " + from + " → " + to + " · 綜合 " + recs.length + " 條提及 · AI 生成中…";
+  const box = $("aiReport");
+  box.classList.remove("rendered");
+  box.innerHTML = '<div class="ai-spin"><i></i><span>AI 正在分析最近 3 個月數據，約需 20–60 秒…</span></div>';
+
+  if(!recs.length){
+    box.classList.add("rendered");
+    box.innerHTML = '<p>最近 3 個月（' + from + ' → ' + to + '）沒有可分析的記錄。</p>';
+    $("aiMeta").textContent = "最近 3 個月 " + from + " → " + to + " · 0 條提及";
+    return;
+  }
+
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 180000);
+  try{
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({ type: "ai_analysis", from: from, to: to, records: recs }),
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      signal: ctl.signal
+    }).then(r => r.json());
+    clearTimeout(timer);
+
+    if(res && res.success && res.report){
+      box.classList.add("rendered");
+      box.innerHTML = aiMdToHtml(res.report);
+      $("aiMeta").textContent = "最近 3 個月 " + from + " → " + to + " · " + recs.length + " 條提及 · AI 生成";
+    }else{
+      throw new Error((res && (res.message || res.error)) || "AI 回應為空");
+    }
+  }catch(err){
+    clearTimeout(timer);
+    box.classList.add("rendered");
+    box.innerHTML = '<p class="risk" style="margin-bottom:14px">⚠️ AI 分析暫時未能完成（'
+      + esc(String(err && err.message || err)) + '）。以下為本地即時統計版本：</p>'
+      + '<div style="white-space:pre-wrap">' + buildPeriodReport() + '</div>';
+    $("aiMeta").textContent = "最近 3 個月 " + from + " → " + to + " · " + recs.length + " 條提及 · 本地統計（AI 未接通）";
+  }
 });
 
 /* ─── Submit Mention (manual news/social link → Google Sheet) ─── */
