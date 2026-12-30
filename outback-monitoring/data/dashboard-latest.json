@@ -1,12 +1,12 @@
 {
   "schema": "outback-hk-v3-hermes/v1",
   "sourceOfTruth": "https://firebean.net/outback-monitoring/",
-  "generatedAt": "2026-12-29T17:06:36.521710+00:00",
+  "generatedAt": "2026-12-30T17:05:44.816939+00:00",
   "run": {
-    "runDate": "2026-12-30",
+    "runDate": "2026-12-31",
     "dateRange": {
       "from": "2025-06-09",
-      "to": "2026-12-30"
+      "to": "2026-12-31"
     },
     "alerts": [
       {
@@ -5042,6 +5042,30 @@
       "link": "https://www.stheadline.com/food/3651088",
       "branchCount": "1",
       "expansion": "結業（2026-01-25），品牌全線結業"
+    },
+    {
+      "date": "2026-12-31",
+      "competitor": "The Grill Room",
+      "type": "推廣/優惠",
+      "title": "The Grill Room 旺角雅蘭中心 OpenRice 訂座優惠：HK$98 半自助午餐（包 1 杯飲品），適用 12/31–1/1 及 12/24–27",
+      "summary": "直接開啟 OpenRice 訂座優惠頁 o409153 核實：可使用時段為「2026年12月24日至12月27日 12:00–14:30」及「2026年12月31日至2027年1月1日 12:00–14:30」，只限堂食、僅適用指定菜單、依原價收 10% 服務費、用餐限 90 分鐘、訂位保留 15 分鐘，8 人或以上或需訂金，經 OpenRice 網上訂座時選此優惠兌換。⚠️ 頁面無標示發布日，本記錄日期為核實日（2026-12-31），屬本日核實之現行優惠而非本日新發布；優惠名稱列明 HK$98 半自助午餐，但不能據此宣稱除夕／元旦仍有位。對 Outback 的意義：同一日（12/31）旺角區有扒房以 HK$98 半自助午餐（另加一）搶午市客，價格遠低於 Outback 旺角 MOKO 的午餐套餐水平；Outback 除夕／元旦未見公開午市優惠，旺角店午市客流或受同區低價扒房分流。",
+      "sentiment": "中性",
+      "source": "OpenRice（訂座優惠頁）",
+      "link": "https://www.openrice.com/zh/hongkong/offer/98%E5%8D%8A%E8%87%AA%E5%8A%A9%E5%8D%88%E9%A4%90%E5%8F%8A-%E5%8C%851%E6%9D%AF%E9%A3%B2%E5%93%81-the-grill-room-o409153",
+      "branchCount": "3",
+      "expansion": "維持 3 間（旺角雅蘭中心、銅鑼灣廣場二期、尖沙咀 Humphrey's Avenue）"
+    },
+    {
+      "date": "2026-12-31",
+      "competitor": "Ruby Tuesday",
+      "type": "活動",
+      "title": "Ruby Tuesday 全線 8 間分店除夕（12/31）延長營業至晚上 11:00–11:30",
+      "summary": "直接開啟官方分店頁 rubytuesday.com.hk/locations/ 核實：8 間分店（銅鑼灣 Plaza 2000、九龍灣 MegaBox、尖沙咀 K11 Art Mall、鰂魚涌 K11 Atelier King's Road、白石角 Science Park、荃灣 OP Mall、沙田好運中心 Lucky Plaza、屯門 Trend Plaza）全部列明「24, 25 & 31 Dec」特別營業時間，12 月 31 日普遍延長至 11:00pm–11:30pm（最後點餐 10:00pm–10:30pm），較平日多 0.5–1.5 小時。⚠️ 頁面無標示發布日，本記錄日期為核實日（2026-12-31），屬現行節日營業安排而非本日新公告。附註：促銷頁（/promotions/）選單仍殘留「Tseung Kwan O」分店連結，與分店頁 8 間不符（將軍澳新都城二期店 2026-09-13 結業），屬官網選單未清理。對 Outback 的意義：除夕夜同業以延長營業時間承接倒數前的晚市客流，Outback 官方網站及到會頁均未公佈 12/31 特別營業時間，客戶若查詢「今晚開到幾點」只得逐店致電，是可即刻補上的低成本的體驗缺口。",
+      "sentiment": "中性",
+      "source": "官方網站（靜態抓取，2026-12-31 核實）",
+      "link": "https://www.rubytuesday.com.hk/locations/",
+      "branchCount": "8",
+      "expansion": "維持 8 間（將軍澳新都城二期店 2026-09-13 結業；官網促銷頁選單殘留 Tseung Kwan O 連結）"
     }
   ],
   "trend": [
