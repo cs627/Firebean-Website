@@ -621,7 +621,7 @@ function aiMdToHtml(md){
    legacy Outback backend. One payload satisfies both: Gemini reads `action`,
    legacy reads `type`. Never throws for the first endpoint — only the fallback
    failing surfaces an error. */
-const AI_GEMINI_URL = "https://script.google.com/macros/s/AKfycbwVbphL9jIpRcOfpGAAQjhY3g_qpEZdfDaylEFqMBc/exec";
+const AI_GEMINI_URL = "https://script.google.com/macros/s/AKfycbwgmkGEMXIZgfE_pgFqL0drQSJUbtyXW6PuRFEUxox3xZsnrG7XsV8z7zdKKZttuQ/exec";
 
 async function aiPost(url, recs, from, to, signal){
   const res = await fetch(url, {
