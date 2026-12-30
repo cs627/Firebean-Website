@@ -616,6 +616,40 @@ function aiMdToHtml(md){
   return out.join("");
 }
 
+
+/* Gemini endpoint first ($0 — dickson@firebean.net's own Gemini key), then the
+   legacy Outback backend. One payload satisfies both: Gemini reads `action`,
+   legacy reads `type`. Never throws for the first endpoint — only the fallback
+   failing surfaces an error. */
+const AI_GEMINI_URL = "https://script.google.com/macros/s/AKfycbwVbphL9jIpRcOfpGAAQjhY3g_qpEZdfDaylEFqMBc/exec";
+
+async function aiPost(url, recs, from, to, signal){
+  const res = await fetch(url, {
+    method: "POST",
+    body: JSON.stringify({
+      action: "ai_pr",          // Gemini endpoint
+      type: "ai_analysis",      // legacy endpoint
+      from: from, to: to, records: recs
+    }),
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    signal: signal
+  }).then(r => r.json());
+  const report = (res && res.report) || "";
+  if(!report) throw new Error((res && (res.message || res.error)) || "AI 回應為空");
+  return report;
+}
+
+async function aiRun(recs, from, to, signal){
+  try{
+    const r = await aiPost(AI_GEMINI_URL, recs, from, to, signal);
+    return { report: r, engine: "Gemini " + "（$0 免費額度）" };
+  }catch(e1){
+    if(signal && signal.aborted) throw e1;
+    const r = await aiPost(APPS_SCRIPT_URL, recs, from, to, signal);
+    return { report: r, engine: "備用後端" };
+  }
+}
+
 $("aiBtn").addEventListener("click", async () => {
   if(!state.data) return;
   const { from, to } = aiWindow();
@@ -638,21 +672,12 @@ $("aiBtn").addEventListener("click", async () => {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 180000);
   try{
-    const res = await fetch(APPS_SCRIPT_URL, {
-      method: "POST",
-      body: JSON.stringify({ type: "ai_analysis", from: from, to: to, records: recs }),
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      signal: ctl.signal
-    }).then(r => r.json());
+    const out = await aiRun(recs, from, to, ctl.signal);
     clearTimeout(timer);
-
-    if(res && res.success && res.report){
-      box.classList.add("rendered");
-      box.innerHTML = aiMdToHtml(res.report);
-      $("aiMeta").textContent = "最近 3 個月 " + from + " → " + to + " · " + recs.length + " 條提及 · AI 生成";
-    }else{
-      throw new Error((res && (res.message || res.error)) || "AI 回應為空");
-    }
+    box.classList.add("rendered");
+    box.innerHTML = aiMdToHtml(out.report);
+    $("aiMeta").textContent = "最近 3 個月 " + from + " → " + to + " · " + recs.length
+      + " 條提及 · AI 生成（" + out.engine + "）";
   }catch(err){
     clearTimeout(timer);
     box.classList.add("rendered");
