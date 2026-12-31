@@ -379,6 +379,15 @@ label{font-size:13px}
   .store-row .src .src-btn{width:100%;min-height:44px}
 }
 </style>
+<style>
+/* ════════ uniform link button v7 ════════ */
+.src-btn .si{display:inline-flex;align-items:center;justify-content:center}
+.src-btn .si svg{width:14px;height:14px;display:block}
+.src-btn .ar{display:none}          /* the SVG arrow replaces the text glyph */
+@media(max-width:760px){
+  .store-row .src .src-btn{width:100%!important}
+}
+</style>
 </head>
 <body class="gated">
 <style id="gate-css">
@@ -565,9 +574,10 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwk9ubPzXc6ExOQ
 const state={data:null,section:"media",from:null,to:null,source:"all",query:"",period:"7",cal:null,calTarget:null};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-const link=v=>String(v||"").startsWith("https://")?'<a class="src-btn" href="'+esc(v)+'" target="_blank" rel="noreferrer"><span class="si">🍽️</span><span class="st">查看原文</span><span class="ar">↗</span></a>':'<span class="src-btn off"><span class="st">無連結</span></span>';
+const link=v=>String(v||"").startsWith("https://")?'<a class="src-btn" href="'+esc(v)+'" target="_blank" rel="noreferrer"><span class="si">'+EXT_ICON+'</span><span class="st">查看原文</span></a>':'<span class="src-btn off"><span class="st">無連結</span></span>';
 const sourceIcon=v=>{const s=String(v||"").toLowerCase();if(/instagram/.test(s))return"📸";if(/facebook|fb\b/.test(s))return"📘";if(/threads/.test(s))return"🧵";if(/linkedin/.test(s))return"💼";if(/google maps|maps|地圖|google play/.test(s))return"📍";if(/openrice/.test(s))return"🍽️";if(/youtube/.test(s))return"▶️";if(/u food|香港01|scmp|明報|信報|hket|am730|晴報|新假期|topick|東周刊|頭條|星島|東方|文匯|大公|商報|新聞|報導|報道|media|飲食男女|yahoo|eber blog|官方網站|商場目錄|旅遊平台|食評|yoho/.test(s))return"📰";return"🔗";};
-const sourceLink=m=>{const nm=esc(m.source||m.platform||"source");const ic=sourceIcon(m.source||m.platform);if(m.link&&String(m.link).startsWith("https://"))return'<a class="src-btn" href="'+esc(m.link)+'" target="_blank" rel="noreferrer" title="'+nm+'"><span class="si">'+ic+'</span><span class="st">查看原文</span><span class="ar">↗</span></a>';return'<span class="src-btn off" title="'+nm+'"><span class="si">'+ic+'</span><span class="st">無連結</span></span>';};
+const EXT_ICON='\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M14 4h6v6\"/\u003e\u003cpath d=\"M20 4l-8 8\"/\u003e\u003cpath d=\"M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5\"/\u003e\u003c/svg\u003e';
+const sourceLink=m=>{const nm=esc(m.source||m.platform||"source");if(m.link&&String(m.link).startsWith("https://"))return'<a class="src-btn" href="'+esc(m.link)+'" target="_blank" rel="noreferrer" title="'+nm+'"><span class="si">'+EXT_ICON+'</span><span class="st">查看原文</span></a>';return'<span class="src-btn off" title="'+nm+'"><span class="st">無連結</span></span>';};
 function shiftDate(ds,n){const d=new Date(ds+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
 const fmtDate=v=>{if(!v||v.includes("XX"))return v||"—";try{return new Date(v+"T00:00:00Z").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});}catch(e){return v;}};
 
