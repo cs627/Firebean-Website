@@ -2023,6 +2023,7 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
         <option>可用</option><option>活躍·社交</option><option>已拒絕</option><option>退信</option><option>缺聯絡</option>
         <option>已離職</option><option>已停用</option>
       </select>
+      <select id="cdlang"><option value="">全部語言</option><option>中文</option><option>英文</option><option>中英雙語</option></select>
       <select id="cdbeat"><option value="">全部 Beat</option></select>
       <select id="cdlt">
         <option value="">全部聯絡類型</option>
@@ -2069,7 +2070,7 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
         <option>電台</option><option>通訊社</option><option>KOL/自媒體</option><option>未分類</option></select></div>
       <div><label>Beat 分類</label><input id="f_Beat分類" placeholder="例：飲食"></div>
       <div><label>優先級</label><select id="f_優先級"><option>B</option><option>A</option><option>C</option></select></div>
-      <div><label>語言</label><select id="f_語言"><option>中文</option><option>英文</option><option>中英</option></select></div>
+      <div><label>語言</label><select id="f_語言"><option>中文</option><option>英文</option><option>中英雙語</option></select></div>
       <div><label>狀態</label><select id="f_狀態">
         <option>待聯絡</option><option>已發送</option><option>已回覆</option><option>已確認</option>
         <option>可用</option><option>活躍·社交</option><option>已出席</option><option>需跟進</option><option>已拒絕</option><option>退信</option>
@@ -2198,10 +2199,12 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
     var st = $('#cdst').value;
     var beat = $('#cdbeat').value;
     var lt = ($('#cdlt') || {}).value || '';
+    var lang = ($('#cdlang') || {}).value || '';
     var rows = CD.rows.filter(function(r){
       if (st && (r.狀態 || '') !== st) return false;
       if (beat && (r.Beat分類 || '') !== beat) return false;
       if (lt && (r.聯絡類型 || '') !== lt) return false;
+      if (lang && (r.語言 || '') !== lang) return false;
       if (q){
         var hay = [r.媒體,r.姓名,r.Email,r.IG,r.職位,r.Beat分類,r.電話].join(' ').toLowerCase();
         if (hay.indexOf(q) < 0) return false;
@@ -2211,7 +2214,8 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
     var named = rows.filter(function(r){ return (r.聯絡類型 || '').indexOf('具名') === 0; }).length;
     $('#cdmeta').textContent = '顯示 ' + rows.length + ' / ' + CD.rows.length + ' 個聯絡人'
       + '（其中具名 ' + named + ' 個）'
-      + (st || beat || lt || q ? '　·　已篩選' : '');
+      + (lang ? '　·　語言：' + lang : '')
+      + (st || beat || lt || lang || q ? '　·　已篩選' : '');
     var html = rows.map(function(r){
       var cls = 'st-' + (r.狀態 || '待聯絡');
       return '<tr data-id="' + e(r.id) + '">'
