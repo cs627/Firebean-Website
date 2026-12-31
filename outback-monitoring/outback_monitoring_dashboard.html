@@ -213,7 +213,7 @@ label{font-size:13px}
     display:block!important;flex:none!important;margin-bottom:3px}
   table.rsp td[data-label="Headline"]{margin-top:2px}
   /* a bare icon is unreadable on a phone — spell out the action */
-  table.rsp a[target="_blank"]::after{content:" 查看原文 ↗";font-size:12px;color:#8deab8}
+  
   /* keep the floating lock button clear of the final card */
   .shell{padding-bottom:80px!important}
 }
@@ -347,6 +347,23 @@ label{font-size:13px}
   #rows tr:nth-child(odd),#compRows tr:nth-child(odd){background:rgba(255,255,255,.065)}
   #rows tr:nth-child(even),#compRows tr:nth-child(even){background:transparent}
   #rows tr:hover,#compRows tr:hover{background:rgba(0,208,132,.13)}
+}
+</style>
+<style>
+/* ════════ source link button v6 — 可點按鈕（Dickson 2026-12-31） ════════ */
+.src-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 13px;min-height:38px;border:1px solid rgba(0,208,132,.45);border-radius:8px;
+  background:rgba(0,208,132,.1);color:#9df0c9;font-size:13px;font-weight:600;line-height:1;
+  white-space:nowrap;text-decoration:none;cursor:pointer;transition:.15s;font-family:inherit}
+.src-btn:hover{background:rgba(0,208,132,.22);border-color:#00d084;color:#edf5f1;text-decoration:none}
+.src-btn .si{font-size:14px;line-height:1}
+.src-btn .ar{opacity:.85;font-size:12px}
+.src-btn.off{border-color:var(--line);background:transparent;color:var(--muted);cursor:default}
+.src-btn.off:hover{background:transparent;border-color:var(--line);color:var(--muted)}
+@media(max-width:760px){
+  /* full-width 44px target inside the stacked record card */
+  table.rsp .src-btn{width:100%;min-height:44px;font-size:14px}
+  .store-row .src-btn{min-height:44px}
 }
 </style>
 </head>
@@ -535,9 +552,9 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwk9ubPzXc6ExOQ
 const state={data:null,section:"media",from:null,to:null,source:"all",query:"",period:"7",cal:null,calTarget:null};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-const link=v=>String(v||"").startsWith("https://")?'<a href="'+esc(v)+'" target="_blank" rel="noreferrer">OpenRice ↗</a>':"Unavailable";
+const link=v=>String(v||"").startsWith("https://")?'<a class="src-btn" href="'+esc(v)+'" target="_blank" rel="noreferrer"><span class="si">🍽️</span><span class="st">查看原文</span><span class="ar">↗</span></a>':'<span class="src-btn off"><span class="st">無連結</span></span>';
 const sourceIcon=v=>{const s=String(v||"").toLowerCase();if(/instagram/.test(s))return"📸";if(/facebook|fb\b/.test(s))return"📘";if(/threads/.test(s))return"🧵";if(/linkedin/.test(s))return"💼";if(/google maps|maps|地圖|google play/.test(s))return"📍";if(/openrice/.test(s))return"🍽️";if(/youtube/.test(s))return"▶️";if(/u food|香港01|scmp|明報|信報|hket|am730|晴報|新假期|topick|東周刊|頭條|星島|東方|文匯|大公|商報|新聞|報導|報道|media|飲食男女|yahoo|eber blog|官方網站|商場目錄|旅遊平台|食評|yoho/.test(s))return"📰";return"🔗";};
-const sourceLink=m=>{const nm=esc(m.source||m.platform||"source");const ic=sourceIcon(m.source||m.platform);if(m.link&&String(m.link).startsWith("https://"))return'<a href="'+esc(m.link)+'" target="_blank" rel="noreferrer" title="'+nm+'">'+ic+'</a>';return'<span title="'+nm+'" style="cursor:default">'+ic+'</span>';};
+const sourceLink=m=>{const nm=esc(m.source||m.platform||"source");const ic=sourceIcon(m.source||m.platform);if(m.link&&String(m.link).startsWith("https://"))return'<a class="src-btn" href="'+esc(m.link)+'" target="_blank" rel="noreferrer" title="'+nm+'"><span class="si">'+ic+'</span><span class="st">查看原文</span><span class="ar">↗</span></a>';return'<span class="src-btn off" title="'+nm+'"><span class="si">'+ic+'</span><span class="st">無連結</span></span>';};
 function shiftDate(ds,n){const d=new Date(ds+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
 const fmtDate=v=>{if(!v||v.includes("XX"))return v||"—";try{return new Date(v+"T00:00:00Z").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});}catch(e){return v;}};
 
