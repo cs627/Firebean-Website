@@ -338,6 +338,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"
 const link=v=>String(v||"").startsWith("https://")?'<a href="'+esc(v)+'" target="_blank" rel="noreferrer">OpenRice ↗</a>':"Unavailable";
 const sourceIcon=v=>{const s=String(v||"").toLowerCase();if(/instagram/.test(s))return"📸";if(/facebook|fb\b/.test(s))return"📘";if(/threads/.test(s))return"🧵";if(/linkedin/.test(s))return"💼";if(/google maps|maps|地圖|google play/.test(s))return"📍";if(/openrice/.test(s))return"🍽️";if(/youtube/.test(s))return"▶️";if(/u food|香港01|scmp|明報|信報|hket|am730|晴報|新假期|topick|東周刊|頭條|星島|東方|文匯|大公|商報|新聞|報導|報道|media|飲食男女|yahoo|eber blog|官方網站|商場目錄|旅遊平台|食評|yoho/.test(s))return"📰";return"🔗";};
 const sourceLink=m=>{const nm=esc(m.source||m.platform||"source");const ic=sourceIcon(m.source||m.platform);if(m.link&&String(m.link).startsWith("https://"))return'<a href="'+esc(m.link)+'" target="_blank" rel="noreferrer" title="'+nm+'">'+ic+'</a>';return'<span title="'+nm+'" style="cursor:default">'+ic+'</span>';};
+function shiftDate(ds,n){const d=new Date(ds+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
 const fmtDate=v=>{if(!v||v.includes("XX"))return v||"—";try{return new Date(v+"T00:00:00Z").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});}catch(e){return v;}};
 
 const SOCIAL_RE=/(Instagram|Facebook|Threads|LinkedIn|社交媒體|官方IG|Official Instagram|帖文|@[a-z0-9_.]+)/i;
