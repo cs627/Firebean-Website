@@ -218,6 +218,18 @@ label{font-size:13px}
   .shell{padding-bottom:80px!important}
 }
 </style>
+<style>
+/* ════════ mobile-first v2.5 — unobtrusive floating lock ════════ */
+@media(max-width:760px){
+  /* The passcode re-lock button is position:fixed, so on a phone it always sits
+     on top of whatever text is under it. Shrink it and make it translucent so
+     the card text stays readable; it goes opaque the moment it's touched. */
+  #glockbtn{width:26px!important;height:26px!important;right:7px!important;bottom:7px!important;
+    font-size:11px!important;opacity:.42;background:rgba(18,21,27,.55)!important;
+    border-color:rgba(255,255,255,.07)!important;transition:opacity .2s}
+  #glockbtn:active,#glockbtn:focus-visible{opacity:1}
+}
+</style>
 </head>
 <body class="gated">
 <style id="gate-css">
