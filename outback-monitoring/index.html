@@ -388,6 +388,20 @@ label{font-size:13px}
   .store-row .src .src-btn{width:100%!important}
 }
 </style>
+<style>
+/* ════════ store head header fix v7.1 ════════ */
+/* `.store-head` is built from bare <span>s with no classes, so the old
+   `.store-head .reviews{display:none}` rules never matched it — 6 labels were
+   squeezed into a 3-column grid and wrapped into two overlapping lines. */
+@media(min-width:761px) and (max-width:1050px){
+  .store-head{grid-template-columns:44px 1.4fr .8fr .6fr 1.4fr!important}
+  .store-head>span:nth-child(6){display:none!important}
+}
+@media(max-width:760px){
+  .store-head{grid-template-columns:40px 1fr .7fr!important;grid-template-rows:auto!important}
+  .store-head>span:nth-child(n+4){display:none!important}
+}
+</style>
 </head>
 <body class="gated">
 <style id="gate-css">
