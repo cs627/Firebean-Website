@@ -187,6 +187,20 @@ label{font-size:13px}
 }
 @media(max-width:400px){.filters>button{font-size:12.5px!important}}
 </style>
+<style>
+/* ════════ mobile-first v2.3 — horizontal tab bar + roomier record cards ════════ */
+@media(max-width:760px){
+  /* The 5 section tabs each forced min-width:100% and ate ~250px of vertical
+     space before any data. Scroll them sideways instead. */
+  .tabs{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;gap:7px!important;padding:7px!important;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto!important;min-width:0!important;white-space:nowrap;padding:9px 13px!important;border-radius:8px!important;border:1px solid var(--line);font-size:14px!important;text-align:center}
+  .tabs button small{font-size:11px!important;margin-top:2px!important}
+  .tabs b svg.tic{width:12px;height:12px;margin-right:5px}
+  /* give the record text more horizontal room */
+  table.rsp td::before{flex:0 0 56px!important;font-size:10px!important;letter-spacing:.05em!important}
+}
+</style>
 </head>
 <body class="gated">
 <style id="gate-css">
