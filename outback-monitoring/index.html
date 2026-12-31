@@ -302,6 +302,14 @@ label{font-size:13px}
   #trendChart .tgr,#trendChart .tln,#trendChart .tar,#trendChart .tsec,#trendChart .tdt{animation:none;opacity:1;stroke-dashoffset:0;transform:none}
 }
 </style>
+<style>
+/* ════════ chart animation v4.1 — unmistakeable ════════ */
+.tln{animation-duration:1.8s!important}
+#trendChart .tpls{transform-box:fill-box;transform-origin:center;
+  animation:tpl 2.4s ease-in-out infinite both}
+@keyframes tpl{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.5;transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){#trendChart .tpls{animation:none;opacity:0}}
+</style>
 </head>
 <body class="gated">
 <style id="gate-css">
@@ -591,6 +599,8 @@ function renderTrend(){
   const sp=smoothPath(pts);
   svg+='<path class="tar" d="'+sp+' L'+pts[pts.length-1][0]+' '+base+' L'+pts[0][0]+' '+base+' Z" fill="url(#tgA)"/>';
   svg+='<path class="tln" d="'+sp+'" fill="none" stroke="url(#tgL)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';
+  const lastP=pts[pts.length-1];
+  svg+='<circle class="tpls" cx="'+lastP[0]+'" cy="'+lastP[1]+'" r="9" fill="#00d084"/>';
   pts.forEach((p,i)=>{
     svg+='<circle class="tdt" style="animation-delay:'+(0.16+i*0.04).toFixed(2)+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===pts.length-1?5:3.6)+'" fill="#00d084" stroke="#080a0e" stroke-width="1.5">'
        +'<title>'+axis[i]+' · 累計 '+cum[i]+' · 當日 '+daily[i]+'（新聞 '+(cM[i]-(i?cM[i-1]:0))+' / 社交 '+(cS[i]-(i?cS[i-1]:0))+' / 地圖 '+(cP[i]-(i?cP[i-1]:0))+'）</title></circle>';
@@ -609,15 +619,13 @@ function renderTrend(){
 function armTrend(){
   const el=document.querySelector("#trendChart");if(!el)return;
   const svg=el.querySelector("svg");if(!svg)return;
-  const go=()=>{svg.classList.remove("armed");svg.classList.add("armed");};
-  const r=el.getBoundingClientRect();
-  if(r.top<innerHeight-20&&r.bottom>0){go();return;}
+  /* Restart by toggling the class (harmless if already set). */
+  const go=()=>{svg.classList.remove("armed");void svg.getBoundingClientRect();svg.classList.add("armed");};
+  go();                                   /* always play on render */
   if(!el._io){
-    el._io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))go();},{threshold:.15});
+    el._io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)go();});},{threshold:.25});
     el._io.observe(el);
-  }else{
-    el._io.disconnect();el._io.observe(el);
-  }
+  }else{el._io.disconnect();el._io.observe(el);}
 }
 
 
