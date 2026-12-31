@@ -311,6 +311,23 @@ label{font-size:13px}
 @media(prefers-reduced-motion:reduce){#trendChart .tpls{animation:none;opacity:0}}
 </style>
 <style>/* no-hint: 已移除 tap/hover tooltip 功能與提示句（Dickson 2026-12-31）*/</style>
+<style>
+/* ════════ zebra striping v5 — 每行清晰可分（Dickson 2026-12-31） ════════ */
+/* Mobile: each record is a card, so alternate a clearly lighter surface and a
+   stronger border instead of relying on hairlines between rows. */
+@media(max-width:760px){
+  table.rsp tr:nth-child(odd){background:#1a1f27;border-color:rgba(255,255,255,.17)}
+  table.rsp tr:nth-child(even){background:#0d1015;border-color:rgba(255,255,255,.07)}
+  table.rsp tr:nth-child(odd) td{border-color:rgba(255,255,255,.10)}
+}
+/* Desktop: classic zebra on the real table rows. */
+@media(min-width:761px){
+  #rows tr:nth-child(odd),#compRows tr:nth-child(odd){background:rgba(255,255,255,.035)}
+  #rows tr:nth-child(even),#compRows tr:nth-child(even){background:transparent}
+  /* hover must win over the stripes, so it comes last */
+  #rows tr:hover,#compRows tr:hover{background:rgba(0,208,132,.09)}
+}
+</style>
 </head>
 <body class="gated">
 <style id="gate-css">
