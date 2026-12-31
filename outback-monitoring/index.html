@@ -366,6 +366,19 @@ label{font-size:13px}
   .store-row .src-btn{min-height:44px}
 }
 </style>
+<style>
+/* ════════ store source button v6.1 ════════ */
+/* `.store-row .src{display:none}` below 1050px hid the OpenRice link entirely, so
+   the store ranking had no way out to the listing on tablet and phone. */
+@media(max-width:1050px){
+  .store-head .src{display:none!important}
+  .store-row .src{display:block!important;grid-column:1/-1;margin-top:4px}
+  .store-row .src .src-btn{width:auto;min-height:38px}
+}
+@media(max-width:760px){
+  .store-row .src .src-btn{width:100%;min-height:44px}
+}
+</style>
 </head>
 <body class="gated">
 <style id="gate-css">
