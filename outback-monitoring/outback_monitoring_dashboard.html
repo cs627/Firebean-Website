@@ -310,6 +310,7 @@ label{font-size:13px}
 @keyframes tpl{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.5;transform:scale(1.2)}}
 @media(prefers-reduced-motion:reduce){#trendChart .tpls{animation:none;opacity:0}}
 </style>
+<style>/* no-hint: 已移除 tap/hover tooltip 功能與提示句（Dickson 2026-12-31）*/</style>
 </head>
 <body class="gated">
 <style id="gate-css">
@@ -416,7 +417,7 @@ body.gated>*:not(#gate){display:none!important}
   </section>
 
   <section class="panel">
-    <div class="panel-head"><div><span class="eyebrow">Mention Volume</span><h2>Cumulative mention volume trend</h2><p style="color:var(--muted);font-size:15px;margin:4px 0 0">Tap any point to see that day’s news / mention count.</p></div><small id="trendRange"></small></div>
+    <div class="panel-head"><div><span class="eyebrow">Mention Volume</span><h2>Cumulative mention volume trend</h2></div><small id="trendRange"></small></div>
     <div id="trendChart" style="width:100%"></div>
   </section>
 
@@ -602,8 +603,7 @@ function renderTrend(){
   const lastP=pts[pts.length-1];
   svg+='<circle class="tpls" cx="'+lastP[0]+'" cy="'+lastP[1]+'" r="9" fill="#00d084"/>';
   pts.forEach((p,i)=>{
-    svg+='<circle class="tdt" style="animation-delay:'+(0.16+i*0.04).toFixed(2)+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===pts.length-1?5:3.6)+'" fill="#00d084" stroke="#080a0e" stroke-width="1.5">'
-       +'<title>'+axis[i]+' · 累計 '+cum[i]+' · 當日 '+daily[i]+'（新聞 '+(cM[i]-(i?cM[i-1]:0))+' / 社交 '+(cS[i]-(i?cS[i-1]:0))+' / 地圖 '+(cP[i]-(i?cP[i-1]:0))+'）</title></circle>';
+    svg+='<circle class="tdt" style="animation-delay:'+(0.16+i*0.04).toFixed(2)+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===pts.length-1?5:3.6)+'" fill="#00d084" stroke="#080a0e" stroke-width="1.5"/>';
   });
   svg+='</svg>';
   el.innerHTML=svg;
