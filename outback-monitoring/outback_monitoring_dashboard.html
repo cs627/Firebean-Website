@@ -267,6 +267,17 @@ label{font-size:13px}
   .kpi.kwide strong{font-size:29px!important}
 }
 </style>
+<style>
+/* ════════ mobile-first v3.2 — let the KPI number actually render big ════════ */
+/* `.kpi span{font-size:9px}` (a label rule) also matched the value spans inside
+   <strong>, pinning the number back to 9px even though .kpi strong was 42px.
+   Force the value spans to inherit the strong size and scope the label rule. */
+.kpi .v-full,.kpi .v-short{font-size:inherit!important;line-height:inherit!important;
+  letter-spacing:inherit!important;color:inherit!important}
+@media(max-width:760px){
+  .kpi .k-short{font-size:9px!important;letter-spacing:.02em!important}
+}
+</style>
 </head>
 <body class="gated">
 <style id="gate-css">
