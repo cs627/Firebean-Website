@@ -201,6 +201,23 @@ label{font-size:13px}
   table.rsp td::before{flex:0 0 56px!important;font-size:10px!important;letter-spacing:.05em!important}
 }
 </style>
+<style>
+/* ════════ mobile-first v2.4 — readable record cards ════════ */
+@media(max-width:760px){
+  /* Long fields get the full card width: label on its own line above the value.
+     Short fields (Date / Source / Mood / Branches) keep the inline label. */
+  table.rsp td[data-label="Headline"],table.rsp td[data-label="Summary"],
+  table.rsp td[data-label="Link"],table.rsp td[data-label="Status"]{display:block!important}
+  table.rsp td[data-label="Headline"]::before,table.rsp td[data-label="Summary"]::before,
+  table.rsp td[data-label="Link"]::before,table.rsp td[data-label="Status"]::before{
+    display:block!important;flex:none!important;margin-bottom:3px}
+  table.rsp td[data-label="Headline"]{margin-top:2px}
+  /* a bare icon is unreadable on a phone — spell out the action */
+  table.rsp a[target="_blank"]::after{content:" 查看原文 ↗";font-size:12px;color:#8deab8}
+  /* keep the floating lock button clear of the final card */
+  .shell{padding-bottom:80px!important}
+}
+</style>
 </head>
 <body class="gated">
 <style id="gate-css">
