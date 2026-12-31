@@ -150,6 +150,30 @@ label{font-size:13px}
   .kpi span{font-size:8.5px}
 }
 </style>
+<style>
+/* ════════ mobile-first v2.1 — filter overflow fix ════════ */
+@media(max-width:760px){
+  /* Root cause: `.searchbox{min-width:100%}` inside a column flex container is a
+     circular constraint — the child measured 396px against a 364px parent and got
+     clipped on the right. Anchor every filter child to the parent content box. */
+  .filters{padding:11px!important;gap:8px!important;overflow:hidden}
+  .filters .fgroup,.filters .daterange,.filters .srcsel,.filters .searchbox{width:100%!important;min-width:0!important;max-width:100%!important;flex:0 0 auto!important}
+  .filters .fgroup>*{min-width:0!important}
+  .searchbox{flex:1 1 auto!important}
+  .searchbox input{width:100%!important;min-width:0!important}
+  .srcsel select{width:100%!important;min-width:0!important;max-width:100%!important}
+  .period-presets{width:100%!important}
+  .period-presets button{flex:1 1 0!important;min-width:0!important;padding:7px 4px!important;font-size:14.5px!important}
+  .ai-btn,.filters>button{width:100%!important;min-width:0!important;max-width:100%!important}
+  /* KPI value must fit an 85px card */
+  .kpi strong{font-size:17px!important}
+  .kpi.kwide strong{font-size:15px!important}
+}
+@media(max-width:400px){
+  .kpi strong{font-size:15px!important}
+  .period-presets button{font-size:13.5px!important}
+}
+</style>
 </head>
 <body class="gated">
 <style id="gate-css">
@@ -255,7 +279,7 @@ body.gated>*:not(#gate){display:none!important}
   </section>
 
   <section class="panel">
-    <div class="panel-head"><div><span class="eyebrow">Mention Volume</span><h2>Daily mention volume trend</h2><p style="color:var(--muted);font-size:15px;margin:4px 0 0">Hover any point to see the number of news / mentions that day.</p></div><small id="trendRange"></small></div>
+    <div class="panel-head"><div><span class="eyebrow">Mention Volume</span><h2>Daily mention volume trend</h2><p style="color:var(--muted);font-size:15px;margin:4px 0 0">Tap any point to see that day’s news / mention count.</p></div><small id="trendRange"></small></div>
     <div id="trendChart" style="width:100%"></div>
   </section>
 
