@@ -328,6 +328,27 @@ label{font-size:13px}
   #rows tr:hover,#compRows tr:hover{background:rgba(0,208,132,.09)}
 }
 </style>
+<style>
+/* ════════ zebra striping v5.1 — 明顯對比（Dickson 2026-12-31） ════════ */
+/* Previous pair (26,31,39 / 13,16,21) was too close to read at a glance.
+   Odd rows now sit ~2.4x brighter than even rows, plus a green accent edge. */
+@media(max-width:760px){
+  table.rsp tr:nth-child(odd){
+    background:#242c37!important;
+    border-color:rgba(255,255,255,.24)!important;
+    box-shadow:inset 3px 0 0 rgba(0,208,132,.55)}
+  table.rsp tr:nth-child(even){
+    background:#0b0e13!important;
+    border-color:rgba(255,255,255,.06)!important;
+    box-shadow:none}
+  table.rsp tr:nth-child(odd) td{border-color:rgba(255,255,255,.14)!important}
+}
+@media(min-width:761px){
+  #rows tr:nth-child(odd),#compRows tr:nth-child(odd){background:rgba(255,255,255,.065)}
+  #rows tr:nth-child(even),#compRows tr:nth-child(even){background:transparent}
+  #rows tr:hover,#compRows tr:hover{background:rgba(0,208,132,.13)}
+}
+</style>
 </head>
 <body class="gated">
 <style id="gate-css">
