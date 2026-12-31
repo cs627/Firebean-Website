@@ -278,6 +278,30 @@ label{font-size:13px}
   .kpi .k-short{font-size:9px!important;letter-spacing:.02em!important}
 }
 </style>
+<style>
+/* ════════ chart animation v4 (document level) ════════
+   @keyframes declared inside the inline SVG <style> are never applied — that is
+   why the line stayed at dashoffset:6000px. Everything lives here now. */
+.tgr{stroke-dashoffset:6;animation:tgF .8s ease-out both}
+.tln{stroke-dasharray:6000;stroke-dashoffset:6000;animation:tgD 1.5s cubic-bezier(.22,1,.36,1) both}
+.tar{opacity:0;animation:tgA 1s .25s ease-out both}
+.tsec{stroke-dasharray:2 3;opacity:0;animation:tgS 1.2s .45s ease-out both}
+.tdt{opacity:0;transform:scale(.1);transform-box:fill-box;transform-origin:center;
+  animation:tgP .5s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes tgF{to{stroke-dashoffset:0}}
+@keyframes tgD{to{stroke-dashoffset:0}}
+@keyframes tgA{to{opacity:1}}
+@keyframes tgS{to{opacity:.85}}
+@keyframes tgP{to{opacity:1;transform:scale(1)}}
+/* Held at frame 0 until the chart is actually on screen, otherwise the plot
+   animation finishes above the fold and the user only ever sees the end state. */
+#trendChart .tgr,#trendChart .tln,#trendChart .tar,#trendChart .tsec,#trendChart .tdt{animation-play-state:paused}
+#trendChart svg.armed .tgr,#trendChart svg.armed .tln,#trendChart svg.armed .tar,
+#trendChart svg.armed .tsec,#trendChart svg.armed .tdt{animation-play-state:running}
+@media(prefers-reduced-motion:reduce){
+  #trendChart .tgr,#trendChart .tln,#trendChart .tar,#trendChart .tsec,#trendChart .tdt{animation:none;opacity:1;stroke-dashoffset:0;transform:none}
+}
+</style>
 </head>
 <body class="gated">
 <style id="gate-css">
@@ -384,7 +408,7 @@ body.gated>*:not(#gate){display:none!important}
   </section>
 
   <section class="panel">
-    <div class="panel-head"><div><span class="eyebrow">Mention Volume</span><h2>Cumulative mention volume trend</h2><p style="color:var(--muted);font-size:15px;margin:4px 0 0">Tap any point for the running total and that day’s count.</p></div><small id="trendRange"></small></div>
+    <div class="panel-head"><div><span class="eyebrow">Mention Volume</span><h2>Cumulative mention volume trend</h2><p style="color:var(--muted);font-size:15px;margin:4px 0 0">Tap any point to see that day’s news / mention count.</p></div><small id="trendRange"></small></div>
     <div id="trendChart" style="width:100%"></div>
   </section>
 
@@ -542,13 +566,6 @@ function renderTrend(){
     +'<linearGradient id="tgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00d084" stop-opacity=".28"/><stop offset="1" stop-color="#00d084" stop-opacity="0"/></linearGradient>'
     +'<linearGradient id="tgL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00d084"/><stop offset=".55" stop-color="#6ff2b6"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>'
     +'</defs>';
-  svg+='<style>'
-    +'.tgr{stroke-dashoffset:6;animation:tgF .7s ease-out both}@keyframes tgF{to{stroke-dashoffset:0}}'
-    +'.tln{stroke-dasharray:6000;stroke-dashoffset:6000;animation:tgD 1.15s cubic-bezier(.22,1,.36,1) both}@keyframes tgD{to{stroke-dashoffset:0}}'
-    +'.tar{opacity:0;animation:tgA .85s .18s ease-out both}@keyframes tgA{to{opacity:1}}'
-    +'.tdt{opacity:0;transform:scale(.1);transform-box:fill-box;transform-origin:center;animation:tgP .45s cubic-bezier(.34,1.56,.64,1) both}@keyframes tgP{to{opacity:1;transform:scale(1)}}'
-    +'.tsec{stroke-dasharray:2 3;opacity:0;animation:tgS 1s .35s ease-out both}@keyframes tgS{to{opacity:.85}}'
-    +'</style>';
 
   /* integer ticks only up to the cumulative total */
   const ticks=[];
@@ -585,7 +602,24 @@ function renderTrend(){
   const mN=cM[n-1]||0, sN=cS[n-1]||0, pN=cP[n-1]||0;
   document.querySelector("#trendRange").textContent=
     axis[0]+" → "+axis[axis.length-1]+" · 合計 "+total+"（新聞 "+mN+" · 社交 "+sN+" · 地圖 "+pN+"）";
+  armTrend();
 }
+
+/* Reveal the plot animation only once the chart is inside the viewport. */
+function armTrend(){
+  const el=document.querySelector("#trendChart");if(!el)return;
+  const svg=el.querySelector("svg");if(!svg)return;
+  const go=()=>{svg.classList.remove("armed");svg.classList.add("armed");};
+  const r=el.getBoundingClientRect();
+  if(r.top<innerHeight-20&&r.bottom>0){go();return;}
+  if(!el._io){
+    el._io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))go();},{threshold:.15});
+    el._io.observe(el);
+  }else{
+    el._io.disconnect();el._io.observe(el);
+  }
+}
+
 
 function render(){
   const d=state.data;if(!d)return;
