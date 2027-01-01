@@ -372,9 +372,8 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
         <textarea id="aiinstr" rows="2" placeholder="例：突出飲食角度、語氣正式啲、針對生活版記者、不要太 hard sell、加入可持續發展角度、重點寫主廚背景…"></textarea>
       </div>
       <div class="aibtnrow">
-        <button class="ghost ai-btn" data-mode="enhance" type="button">✨ 優化原文</button>
-        <button class="ghost ai-btn" data-mode="en" type="button">🇬🇧 英文版（pitch 英文媒體）</button>
-        <button class="ghost ai-btn" data-mode="zh" type="button">🀄 繁體中文版</button>
+        <button class="ghost ai-btn" data-mode="en" type="button">🇬🇧 翻譯成英文（英文媒體收此版）</button>
+        <button class="ghost ai-btn" data-mode="zh" type="button">🀄 翻譯成繁體中文</button>
         <span id="aistat" class="aihint"></span>
       </div>
       <div id="aiout" class="aiout hide">
@@ -1498,7 +1497,14 @@ function saveCampaignBeforeSend(){
     card_b64: cardB64 || '',
     card_mime: cardB64 ? 'image/jpeg' : ''
   }).then(function(d){
-    if(d && d.ok && d.campaign_id){ state.campaign_id = d.campaign_id; return ''; }
+    if(d && d.ok && d.campaign_id){
+      state.campaign_id = d.campaign_id;
+      window.__fbCampaignId = d.campaign_id;
+      // 活動記錄一建立，即刻把 Step 01 揀好嘅 PDF／Word 同高清相片連結登記落活動，
+      // 咁 send 就唔需要再傳附件 id（backend 會自動用該活動所有附件）。
+      if(window.__fbRegisterAssets) window.__fbRegisterAssets(d.campaign_id);
+      return '';
+    }
     return '⚠ 活動記錄未建立：' + ((d && d.error) || '未知') + '（發送照常進行）';
   }).catch(function(e){
     return '⚠ 活動記錄未建立：' + e.message + '（發送照常進行）';
@@ -2472,6 +2478,7 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
 
     var instr = ($('#aiinstr') && $('#aiinstr').value || '').trim();
     if (!aiGroup) aiGroup = hashText(text);   // 同一份稿沿用同一版本組
+    if (mode === 'enhance') mode = 'zh';   // 平台不提供「改寫原文」，只提供翻譯
     api('POST', { action:'enhance', pin:PIN, text:text, mode:mode,
                   instruction:instr, group:aiGroup })
       .then(function(d){
@@ -2934,7 +2941,177 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
     f.id = 'epframe';
     f.setAttribute('sandbox', '');
     f.setAttribute('title', '最終電郵 HTML 預覽（未發送）');
-    f.srcdoc = d.html || '<!DOCTYPE html><html><body style="font:15px sans-serif;padding:20px">（後端未提供 HTML 版本）</body></html>';
+    f.srcdoc = d.html || '<!DOCTYPE html><html><body style="font:15px sans-serif;padding:20px">（後端未提供 HTML 版本）
+<!-- ═══ Step 01 補强：附件 / 高清相片 / 內容必填 / 卡片大小 / Drive 連結檢查 ═══ -->
+<style>
+#fbwarn{margin:8px 0 0;padding:9px 11px;border-radius:8px;font-size:13px;line-height:1.6;
+  background:#3a1414;color:#ff9a9a;border:1px solid #5a2020}
+#fbwarn.ok{background:#14251b;color:#7ddc9b;border-color:#1e3d2a}
+</style>
+<script>
+(function(){
+  var PIN = '1110';
+  function $(s){ return document.querySelector(s); }
+  function api(p){
+    return fetch(EXEC_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(p)}).then(function(r){ return r.json(); });
+  }
+  var EXEC_URL = (function(){
+    // 沿用主流程同一支部署網址
+    var m = document.querySelector('meta[name="fb-exec"]');
+    if (m && m.content) return m.content;
+    return 'https://script.google.com/macros/s/AKfycbxrRHfzdUL0zYlDY0gnGceoAVcXq_3QoavbIHp4eCUEQdme1FcRLpfEZ2qltDgFuAbkwQ/exec';
+  })();
+
+  function warn(msg, ok){
+    var el = document.getElementById('fbwarn');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'fbwarn';
+      var host = document.querySelector('.kitrow') || document.querySelector('main') || document.body;
+      host.parentNode.insertBefore(el, host.nextSibling);
+    }
+    el.className = ok ? 'ok' : '';
+    el.textContent = msg;
+  }
+
+  /* ── 1) 新聞稿附件（PDF / Word）：會真正附入每一封電郵 ── */
+  var ATTACH = [];
+  function injectFields(){
+    var anchor = document.querySelector('.kitrow');
+    if(!anchor || document.getElementById('attachRow')) return;
+    var wrap = document.createElement('div');
+    wrap.innerHTML =
+      '<div class="kitrow" id="attachRow">' +
+        '<label for="attachfiles">新聞稿附件（PDF／Word，會附入每一封電郵）</label>' +
+        '<input id="attachfiles" type="file" accept=".pdf,.doc,.docx" multiple>' +
+        '<div class="kithint" id="attachhint">記者可以直接開啟原文。上載後會存入「活動附件」，' +
+          '發送時自動附上，唔需要每次重新揀。</div>' +
+      '</div>' +
+      '<div class="kitrow" id="photosRow">' +
+        '<label for="photoslink">高清相片下載連結（選填）</label>' +
+        '<input id="photoslink" type="url" spellcheck="false" ' +
+          'placeholder="https://drive.google.com/drive/folders/…">' +
+        '<div class="kithint" id="photoshint">會放喺電郵最底，記者一按就下載原相（印刷用）。</div>' +
+      '</div>';
+    anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+
+    document.getElementById('attachfiles').addEventListener('change', function(){
+      var fs = Array.prototype.slice.call(this.files || []);
+      ATTACH = [];
+      var total = 0;
+      fs.forEach(function(f){
+        total += f.size;
+        var rd = new FileReader();
+        rd.onload = function(){
+          var b64 = String(rd.result).split(',')[1] || '';
+          ATTACH.push({name: f.name, mime: f.type || 'application/pdf',
+                       type: /\.(docx?|doc)$/i.test(f.name) ? 'docx' : 'pdf', b64: b64,
+                       size: f.size});
+          var hint = document.getElementById('attachhint');
+          if(hint) hint.textContent = '已備妥 ' + ATTACH.length + ' 個附件（' +
+            Math.round(total/1024) + ' KB）· 發送時自動附上';
+        };
+        rd.readAsDataURL(f);
+      });
+      if(total > 8 * 1024 * 1024){
+        warn('⚠️ 附件合計 ' + Math.round(total/1024/1024) + ' MB，超過 8 MB。' +
+             '大部分記者信箱會拒收或者入垃圾箱，建議壓縮或改用下載連結。');
+      }
+    });
+
+    document.getElementById('photoslink').addEventListener('change', function(){
+      checkPublic(this.value, 'photoshint', '高清相片連結');
+    });
+  }
+
+  /* ── 5) Drive 連結公開檢查 ── */
+  function checkPublic(url, hintId, label){
+    var hint = document.getElementById(hintId);
+    if(!url || !/^https?:/i.test(url)){
+      if(hint) hint.textContent = label + '：未填（可留空）。';
+      return;
+    }
+    if(hint) hint.textContent = label + '：正在檢查記者能否直接開啟…';
+    fetch(url, {method:'GET'}).then(function(r){
+      var txt = '';
+      try { txt = ''; } catch(e){}
+      var blocked = r.status >= 400;
+      return r.text().then(function(t){
+        var needLogin = /accounts\.google\.com\/ServiceLogin|Request access|You need permission|要求存取權/i.test(t || '');
+        if(blocked || needLogin){
+          if(hint) hint.textContent = '⚠️ ' + label + '：檢查到可能需要登入（HTTP ' + r.status +
+            '）。記者開唔到會投訴 —— 請確認分享設定係「知道連結的任何人」。';
+        } else {
+          if(hint) hint.textContent = '✅ ' + label + '：公開可讀（HTTP ' + r.status + '）。';
+        }
+      });
+    }).catch(function(){
+      if(hint) hint.textContent = '⚠️ ' + label + '：檢查失敗（網絡或被擋），請人手開一次確認。';
+    });
+  }
+
+  /* ── 2) 內容必填：唔准只上載 PDF 就過關 ── */
+  function guardText(){
+    var btn = document.getElementById('go');
+    if(!btn) return;
+    btn.addEventListener('click', function(e){
+      var txt = ((document.getElementById('text') || {}).value || '').trim();
+      if(txt.length < 50){
+        e.preventDefault(); e.stopImmediatePropagation();
+        warn('⚠️ 新聞稿內容太少（' + txt.length + ' 字）。只上載 PDF 唔夠 —— ' +
+             'AI 改寫同電郵內文都要有文字。請把新聞稿文字貼落「新聞稿內容」，或者按上方檔案抽取文字。');
+      }
+    }, true);
+  }
+
+  /* ── 4) 卡片大小警告（Gmail 約 102KB 就會截斷）── */
+  function cardGuard(){
+    var inp = document.getElementById('cardfile');
+    if(!inp) return;
+    inp.addEventListener('change', function(){
+      var f = this.files && this.files[0];
+      if(!f) return;
+      if(f.size > 300 * 1024){
+        warn('⚠️ 邀請卡 ' + Math.round(f.size/1024) + ' KB。內嵌圖佔用整封信大小，' +
+             'Gmail 超過約 102KB 會截斷信件（右下角變成「…」）。建議壓到 300KB 以下，' +
+             '或者改用附件／高清相片連結。');
+      }
+    });
+  }
+
+  /* ── 2b) 發送前把附件同相片連結登記落活動 ── */
+  function registerAssets(){
+    var btn = document.getElementById('send');
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      var cid = (window.__fbCampaignId || '');
+      if(!cid){ warn('ℹ️ 附件會在活動記錄建立後自動登記（活動編號未生成）。', true); return; }
+    }, true);
+  }
+  window.__fbRegisterAssets = function(cid){
+    var jobs = ATTACH.map(function(a){
+      return api({action:'uploadasset', pin:PIN, campaign_id:cid, name:a.name, mime:a.mime,
+                  type:a.type, b64:a.b64}).then(function(d){ return (d && d.ok) ? 'ok' : 'fail'; })
+             .catch(function(){ return 'fail'; });
+    });
+    var pu = ((document.getElementById('photoslink') || {}).value || '').trim();
+    if(pu){
+      jobs.push(api({action:'savephotoslink', pin:PIN, campaign_id:cid, photos_url:pu})
+        .then(function(){ return 'ok'; }).catch(function(){ return 'fail'; }));
+    }
+    if(!jobs.length) return Promise.resolve();
+    return Promise.all(jobs).then(function(res){
+      var ok = res.filter(function(x){ return x === 'ok'; }).length;
+      warn('✅ 附件／相片連結已登記 ' + ok + ' / ' + res.length + ' 項，發送時會自動附上。', true);
+    });
+  };
+
+  injectFields(); guardText(); cardGuard(); registerAssets();
+})();
+</script>
+
+</body></html>';
     var host = document.getElementById('ephtml');
     if(host) host.appendChild(f);
     epTab('text');
