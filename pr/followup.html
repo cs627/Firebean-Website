@@ -145,6 +145,12 @@ table.follow-tbl tr:hover td{background:#141722}
   font-size:11.5px;padding:4px 8px;line-height:1.35}
 .tbl-wrap td:nth-child(10){display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 /* 8 欄（≤1500px 收起 Email 時間、缺口原因） */
+.tbl-wrap .sdot{display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:#4a4a56;margin-left:5px;vertical-align:middle}
+.tbl-wrap .sdot.on{background:#2ea86b}
+/* 操作欄：三個元件排一橫行，唔准堆疊 */
+.tbl-wrap td:nth-child(10){display:flex!important;flex-direction:row;align-items:center;
+  gap:5px;flex-wrap:nowrap!important;white-space:nowrap}
 @media (max-width:1500px){
   .tbl-wrap th:nth-child(1), .tbl-wrap td:nth-child(1){width:13%}
   .tbl-wrap th:nth-child(2), .tbl-wrap td:nth-child(2){width:8%}
@@ -849,11 +855,11 @@ function filterAndRenderTable(){
               : r.email_state === '疑似已發' ? 'suspect' : 'unsent';
 
     var igCell = r.ig_handle
-      ? '<span>@' + esc(r.ig_handle) + ' ' + (r.ig_dm_at ? '✅' : '⏳') + '</span>'
+      ? '<span>@' + esc(r.ig_handle) + dot(r.ig_dm_at) + '</span>'
       : '<span style="color:var(--dim)">—</span>';
 
     var fbCell = r.fb_handle
-      ? '<span>' + esc(r.fb_handle) + ' ' + (r.fb_dm_at ? '✅' : '⏳') + '</span>'
+      ? '<span>' + esc(r.fb_handle) + dot(r.fb_dm_at) + '</span>'
       : '<span style="color:var(--dim)">—</span>';
 
     var igLink = r.ig_handle
@@ -884,6 +890,11 @@ function filterAndRenderTable(){
       + '</td>'
       + '</tr>';
   }).join('');
+}
+
+/* 用 CSS 圓點代替 emoji：✅／⏳ 喺部分環境（截圖、Linux 字型）會變豆腐塊 ▯ */
+function dot(done){
+  return '<i class="sdot' + (done ? ' on' : '') + '"></i>';
 }
 
 function exportCSV(){
