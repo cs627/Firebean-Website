@@ -2150,6 +2150,7 @@ body.cd-open #cdbtn{opacity:0!important;visibility:hidden!important;pointer-even
 </style>
 
 <div id="topbar">
+<div id="followupbtn" title="跟進工作台 — 逐位記者清單：邊個已發電郵、邊個已 DM、一鍵開 IG／FB" style="cursor:pointer"><span class="cddot" style="background:#7ddc9b"></span>跟進名單</div>
 <div id="cmpbtn" title="活動看板 — 已建立的媒體邀請活動、進度、逐位記者發送記錄"><span class="cddot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.6" height="18" rx="1.8"/><rect x="13.4" y="3" width="7.6" height="11" rx="1.8"/></svg>活動看板</div>
 <div id="cdbtn" title="媒體聯絡人名錄 — 搜尋、新增、編輯、DM"><span class="cddot"></span>📇 聯絡人名錄</div>
 </div>
@@ -2765,6 +2766,7 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
       +   '<div class="cmpacts">'
       +     '<button class="go" type="button" data-act="resume" title="接手此活動：還原新聞稿、分析同連結">繼續</button>'
       +     '<button type="button" data-act="detail" title="逐位記者發送記錄">詳情</button>'
+      +     '<button type="button" data-act="followup" title="睇邊個記者已 DM／未 DM，一鍵開 IG／FB">跟進名單</button>'
       +   '</div>'
       + '</div>'
       + '</div>';
@@ -3065,6 +3067,8 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
   if(crl) crl.onclick = function(){ CMP.detail = {}; load(); };
   var cov = $('#cmpov');
   if(cov) cov.onclick = function(ev){ if(ev.target === cov) close(); };
+  var fuBtn = document.getElementById('followupbtn');
+  if(fuBtn) fuBtn.onclick = function(){ window.open('followup.html', '_blank'); };
   var clist = $('#cmplist');
   if(clist) clist.onclick = function(ev){
     var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
@@ -3074,6 +3078,7 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
     var act = el.getAttribute('data-act');
     if(act === 'detail') toggleDetail(itemEl, cid);
     if(act === 'resume') resume(cid, el);
+    if(act === 'followup') window.open('followup.html?campaign=' + encodeURIComponent(cid), '_blank');
   };
   document.addEventListener('keydown', function(ev){
     if(ev.key === 'Escape' && cov && cov.classList.contains('on')) close();

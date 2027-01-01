@@ -160,6 +160,7 @@ table.follow-tbl tr:hover td{background:#141722}
       <option value="C20261228-411C">C20261228-411C · 聖誕特色餐飲巡禮推介</option>
       <option value="C20261228-A3EE">C20261228-A3EE · 冬日跨年狂歡特別報導</option>
     </select>
+    <div id="realNote" style="font-size:13.5px;color:var(--dim);margin-top:6px">數據載入中…</div>
     <span style="font-size:12.5px;color:var(--dim)" id="campaignMeta">目標媒體 319 間 · 建立時間: 2026-12-28</span>
   </div>
 
@@ -601,9 +602,41 @@ var MOCK_DATA = {
 var currentGapTab = 'email';
 var currentData = MOCK_DATA["C20261228-CC14"];
 
+
+/* ── 真數據：由 gap engine 生成嘅 data/followup-data.json（每日更新） ──
+   失敗就沿用示範數據，唔會白畫面。 */
+function loadReal(){
+  return fetch('data/followup-data.json', {cache:'no-store'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if(!d || !Object.keys(d).length) return false;
+      MOCK_DATA = d;
+      var sel = document.getElementById('campaignSelect');
+      var want = (location.search.match(/[?&]campaign=([^&]+)/) || [])[1] || '';
+      if(sel){
+        sel.innerHTML = Object.keys(d).map(function(cid){
+          return '<option value="' + cid + '">' + esc((d[cid] && d[cid].name) || cid) + '（' + cid + '）</option>';
+        }).join('');
+        var pick = (want && d[want]) ? want : Object.keys(d)[0];
+        sel.value = pick;
+        currentData = d[pick];
+      } else if(want && d[want]) currentData = d[want];
+      renderData(currentData);
+      var note = document.getElementById('realNote');
+      if(note){
+        var g = (currentData && currentData.generated_at) || '';
+        note.textContent = '✅ 已載入真實數據' + (g ? '（生成時間 ' + g.slice(0, 16).replace('T', ' ') + '）' : '');
+        note.style.color = '#7ddc9b';
+      }
+      return true;
+    })
+    .catch(function(){ return false; });
+}
+
 function initApp(){
   bindEvents();
   renderData(currentData);
+  loadReal();          // 有真數據就用真數據（示範數據只作 fallback）
 }
 
 function bindEvents(){
