@@ -199,6 +199,9 @@ table.follow-tbl tr:hover td{background:#141722}
   .tbl-wrap th:nth-child(4), .tbl-wrap td:nth-child(4){width:14%}
   .tbl-wrap th:nth-child(6), .tbl-wrap td:nth-child(6){width:26%}
   .tbl-wrap th, .tbl-wrap td{font-size:11px}
+  /* 390px 實測仍然超出（507 vs 342）：th 上寫死嘅 min-width 頂住，手機要清零 */
+  .tbl-wrap th, .tbl-wrap td{min-width:0!important}
+  .tbl-wrap table{min-width:0!important}
 }
 </style>
 </head>
