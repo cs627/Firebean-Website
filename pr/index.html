@@ -3254,7 +3254,17 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
     });
   };
 
-  injectFields(); buildSlots(); guardText(); cardGuard(); registerAssets();
+  /* 頁面本身會 re-render 步驟容器，注入嘅元素會被洗走。所以用 watchdog 補返，
+     唔係只喺載入時插一次。 */
+  function ensureSlots(){
+    injectFields();
+    var box = document.getElementById('attachSlots');
+    if(box && !box.children.length) buildSlots();
+    refreshSlotHints();
+  }
+  ensureSlots();
+  setInterval(ensureSlots, 1500);
+  guardText(); cardGuard(); registerAssets();
 })();
 </script>
 
