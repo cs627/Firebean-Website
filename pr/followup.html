@@ -146,14 +146,14 @@ table.follow-tbl tr:hover td{background:#141722}
 .tbl-wrap td:nth-child(10){display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 /* 8 欄（≤1500px 收起 Email 時間、缺口原因） */
 @media (max-width:1500px){
-  .tbl-wrap th:nth-child(1), .tbl-wrap td:nth-child(1){width:14%}
+  .tbl-wrap th:nth-child(1), .tbl-wrap td:nth-child(1){width:13%}
   .tbl-wrap th:nth-child(2), .tbl-wrap td:nth-child(2){width:8%}
   .tbl-wrap th:nth-child(3), .tbl-wrap td:nth-child(3){width:21%}
   .tbl-wrap th:nth-child(4), .tbl-wrap td:nth-child(4){width:8%}
   .tbl-wrap th:nth-child(6), .tbl-wrap td:nth-child(6){width:11%}
   .tbl-wrap th:nth-child(7), .tbl-wrap td:nth-child(7){width:11%}
   .tbl-wrap th:nth-child(8), .tbl-wrap td:nth-child(8){width:7%}
-  .tbl-wrap th:nth-child(10), .tbl-wrap td:nth-child(10){width:20%}
+  .tbl-wrap th:nth-child(10), .tbl-wrap td:nth-child(10){width:22%}
 }
 /* 6 欄（≤1100px 再收起 記者、建議行動） */
 @media (max-width:1100px){
@@ -857,12 +857,12 @@ function filterAndRenderTable(){
       : '<span style="color:var(--dim)">—</span>';
 
     var igLink = r.ig_handle
-      ? '<a href="https://ig.me/m/' + encodeURIComponent(r.ig_handle) + '" target="_blank" class="dm-link ig">開啟 IG ↗</a>'
-      : '<span class="dm-link disabled">無 IG</span>';
+      ? '<a href="https://ig.me/m/' + encodeURIComponent(r.ig_handle) + '" target="_blank" class="dm-link ig">IG ↗</a>'
+      : '<span class="dm-link disabled">無IG</span>';
 
     var fbLink = r.fb_handle
-      ? '<a href="https://m.me/' + encodeURIComponent(r.fb_handle) + '" target="_blank" class="dm-link fb">開啟 FB ↗</a>'
-      : '<span class="dm-link disabled">無 FB</span>';
+      ? '<a href="https://m.me/' + encodeURIComponent(r.fb_handle) + '" target="_blank" class="dm-link fb">FB ↗</a>'
+      : '<span class="dm-link disabled">無FB</span>';
 
     return '<tr>'
       + '<td style="font-weight:600">' + esc(r.outlet_name) + '</td>'
@@ -880,7 +880,7 @@ function filterAndRenderTable(){
       +   ' data-handle="' + esc(r.ig_handle || r.fb_handle || '') + '"'
       +   ' data-cid="' + esc(currentData.campaign_id || '') + '"'
       +   ' style="font-size:11.5px;padding:4px 8px;border-radius:6px;cursor:pointer;'
-      +   'border:1px solid #2a3140;background:#141821;color:#cfd4de">✅ 標記已 DM</button>'
+      +   'border:1px solid #2a3140;background:#141821;color:#cfd4de">✅ 已DM</button>'
       + '</td>'
       + '</tr>';
   }).join('');
