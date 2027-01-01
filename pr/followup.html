@@ -161,6 +161,12 @@ table.follow-tbl tr:hover td{background:#141722}
       <option value="C20261228-A3EE">C20261228-A3EE · 冬日跨年狂歡特別報導</option>
     </select>
     <div id="realNote" style="font-size:13.5px;color:var(--dim);margin-top:6px">數據載入中…</div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+      <label for="operator" style="font-size:13.5px;color:#c9c9d4">操作人（你嘅名，會記入 社交DM記錄）</label>
+      <input id="operator" type="text" placeholder="例：Amy" style="flex:1 1 180px;min-width:140px;
+        padding:7px 10px;border-radius:8px;border:1px solid #2a3140;background:#0d0d10;color:#dfe3ee">
+      <span id="opnote" style="font-size:12.5px;color:var(--dim)"></span>
+    </div>
     <span style="font-size:12.5px;color:var(--dim)" id="campaignMeta">目標媒體 319 間 · 建立時間: 2026-12-28</span>
   </div>
 
@@ -670,6 +676,18 @@ function bindEvents(){
   $('#fltCategory').addEventListener('change', filterAndRenderTable);
   $('#chkSocialOnly').addEventListener('change', filterAndRenderTable);
 
+  var tb = document.getElementById('tblBody');
+  if(tb) tb.addEventListener('click', function(ev){
+    var el = ev.target.closest ? ev.target.closest('[data-mark]') : null;
+    if(!el) return;
+    markDm(el.getAttribute('data-outlet'), el.getAttribute('data-channel'),
+           el.getAttribute('data-handle'), el.getAttribute('data-cid'), el);
+  });
+  var opEl = document.getElementById('operator');
+  if(opEl){
+    try{ opEl.value = localStorage.getItem('firebean_operator') || ''; }catch(e){}
+    opEl.addEventListener('change', function(){ operatorName(); });
+  }
   $('#btnExportCsv').addEventListener('click', exportCSV);
   $('#btnCopyList').addEventListener('click', copyFollowupList);
 }
@@ -693,6 +711,51 @@ function renderData(data){
   var b2 = document.getElementById('badge-email-done'); if(b2) b2.textContent = emDone;
 
   filterAndRenderTable();
+}
+
+
+/* ── 同事接力：一按「標記已 DM」即寫入 社交DM記錄（backend logdm），
+      下次任何人開呢頁都會見到已 DM，唔會重複 DM。 ── */
+var PR_EXEC = 'https://script.google.com/macros/s/AKfycbxrRHfzdUL0zYlDY0gnGceoAVcXq_3QoavbIHp4eCUEQdme1FcRLpfEZ2qltDgFuAbkwQ/exec';
+function operatorName(){
+  var el = document.getElementById('operator');
+  var v = (el && el.value || '').trim();
+  if(v){ try{ localStorage.setItem('firebean_operator', v); }catch(e){} return v; }
+  try{ return localStorage.getItem('firebean_operator') || ''; }catch(e){ return ''; }
+}
+function markDm(outlet, channel, handle, cid, btn){
+  var op = operatorName();
+  if(!op){
+    var n = document.getElementById('opnote');
+    if(n){ n.textContent = '⚠️ 請先填「操作人」名字（記錄用），再按標記。'; n.style.color = '#ffb4a2'; }
+    var el = document.getElementById('operator'); if(el) el.focus();
+    return;
+  }
+  if(!channel || !handle){ alert('呢位冇 IG／FB handle，請用電郵跟進。'); return; }
+  btn.disabled = true; btn.textContent = '記錄中…';
+  fetch(PR_EXEC, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body: JSON.stringify({ action:'logdm', outlet: outlet, channel: channel, handle: handle,
+                          status:'sent', campaign_id: cid, operator: op }) })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(!d || !d.ok){ btn.disabled=false; btn.textContent='✅ 標記已 DM';
+        alert('記錄失敗：' + ((d && d.error) || '未知')); return; }
+      btn.textContent = '✅ 已記錄';
+      btn.style.color = '#7ddc9b'; btn.style.borderColor = '#2f5f46';
+      var n = document.getElementById('opnote');
+      if(n){ n.textContent = '✅ ' + outlet + ' 已記錄為已 DM（' + op + '）'; n.style.color = '#7ddc9b'; }
+      // 即刻喺本頁反映：唔需要等下次重生成
+      ((currentData && currentData.rows) || []).forEach(function(r){
+        if(r.outlet_name === outlet){
+          if(channel === 'ig') r.ig_dm_at = new Date().toISOString();
+          else r.fb_dm_at = new Date().toISOString();
+          if(r.gap_flags) r.gap_flags = r.gap_flags.filter(function(f){ return f !== 'missing_dm'; });
+        }
+      });
+      renderData(currentData);
+    })
+    .catch(function(e){ btn.disabled=false; btn.textContent='✅ 標記已 DM';
+      alert('記錄失敗：' + e.message); });
 }
 
 function filterAndRenderTable(){
@@ -760,7 +823,14 @@ function filterAndRenderTable(){
       + '<td>' + fbCell + '</td>'
       + '<td><b style="color:#e8eaf0">' + esc(r.action) + '</b></td>'
       + '<td><span style="color:var(--dim);font-size:12.5px">' + esc(r.gap_reason) + '</span></td>'
-      + '<td style="display:flex;gap:5px;align-items:center">' + igLink + ' ' + fbLink + '</td>'
+      + '<td style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">' + igLink + ' ' + fbLink
+      +   '<button type="button" data-mark="1" data-outlet="' + esc(r.outlet_name) + '"'
+      +   ' data-channel="' + (r.ig_handle ? 'ig' : r.fb_handle ? 'fb' : '') + '"'
+      +   ' data-handle="' + esc(r.ig_handle || r.fb_handle || '') + '"'
+      +   ' data-cid="' + esc(currentData.campaign_id || '') + '"'
+      +   ' style="font-size:11.5px;padding:4px 8px;border-radius:6px;cursor:pointer;'
+      +   'border:1px solid #2a3140;background:#141821;color:#cfd4de">✅ 標記已 DM</button>'
+      + '</td>'
       + '</tr>';
   }).join('');
 }
