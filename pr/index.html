@@ -510,6 +510,7 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
           <button id="aiprev" class="ghost" type="button">👁 預覽 AI 度身草稿（前 4 位）</button>
           <button id="emailprev" class="ghost icobtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M2.5 7.5 12 13.5 21.5 7.5"/></svg>預覽最終電郵（唔會發送）</button>
           <div id="sendprog" class="hide"></div>
+          <button id="sendpreview" class="ghost" type="button">📨 寄預覽畀內部（中英兩版）</button>
           <button id="send" class="bigbtn">確認發送</button>
           <button class="ghost" id="again" type="button">重新開始</button>
         </div>
@@ -890,6 +891,30 @@ $('#file').addEventListener('change', function(){
     if(!okFiles.length) $('#fstat').textContent = '讀取失敗，請直接貼上內容';
   });
 });
+
+/* 正式群發之前嘅人手關卡：把「記者真正會收到嘅版本」寄去內部預覽信箱。
+   只睇畫面預覽唔夠 —— 附件、內嵌邀請卡、圖片連結同英文版喺真實信件裡面嘅效果唔一定一樣。 */
+$('#sendpreview').onclick = function(){
+  var b = this;
+  var zh = (state && state.press_text) || ((document.getElementById('text')||{}).value || '');
+  if(!zh || zh.trim().length < 40){ showErr('未收到新聞稿內容，請先完成 Step01 分析。'); return; }
+  var obj = (document.querySelector('#objinvite') && document.querySelector('#objinvite').checked)
+            ? 'invite' : 'release';
+  b.disabled = true; b.textContent = '📨 寄出預覽…';
+  api('POST', { action:'preview', pin:PIN, press_text: zh,
+                press_text_en: (state && state.press_text_en) || '',
+                campaign_id: (state && state.campaign_id) || '',
+                objective: obj, operator: 'portal' })
+    .then(function(d){
+      b.disabled = false; b.textContent = '📨 寄預覽畀內部（中英兩版）';
+      if(!d || !d.ok){ showErr('預覽寄出失敗：' + ((d && d.error) || '未知')); return; }
+      showOk('✅ 預覽已寄去：' + (d.preview_to || []).join('、')
+        + '（中文版 ' + (d.zh && d.zh.ok ? '✓' : '✗') + ' · 英文版 ' + (d.en && d.en.ok ? '✓' : '✗')
+        + '）。主旨帶「[預覽]」，唔會計入每日上限。請由第二位同事喺信箱核對實收版本，確認後才按「確認發送」。');
+    })
+    .catch(function(e){ b.disabled = false; b.textContent = '📨 寄預覽畀內部（中英兩版）';
+      showErr('預覽寄出失敗：' + e.message); });
+};
 
 $('#go').onclick = function(){
   var t = $('#text').value.trim();
