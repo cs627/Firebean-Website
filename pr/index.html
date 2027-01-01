@@ -152,6 +152,21 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
   .fbtag{max-width:54vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
           margin-top:46px}
 }
+
+/* 每步一個大標題，令同事一眼知自己做第幾步 */
+.stepbig{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.stepbig .sb-num{display:inline-block;font-size:15px;font-weight:800;letter-spacing:.18em;
+  color:#fff;background:linear-gradient(135deg,#e8462c,#ff7a45);padding:5px 12px;border-radius:7px}
+.stepbig .sb-txt{font-size:22px;font-weight:800;color:#fff;letter-spacing:.01em}
+#procbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0 18px;
+  padding:10px 12px;border:1px solid #2a2a33;border-radius:10px;background:#0d0d10}
+#procbar .pb{font-size:13.5px;color:#8f97ab;padding:3px 9px;border-radius:6px;border:1px solid #2a2a33}
+#procbar .pb.on{color:#fff;background:linear-gradient(135deg,#e8462c,#ff7a45);border-color:transparent}
+#procbar .pb b{color:#c9c9d4;font-weight:700}
+@media (max-width:1024px){
+  .stepbig .sb-txt{font-size:19px}
+  #procbar .pb{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -3221,6 +3236,37 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
 
   /* markup 已經直接寫喺 Step01（左欄 5 個附件位置、中欄高清相片連結），
      呢度只負責填格同綁事件；watchdog 處理頁面 re-render。 */
+  /* 每步大標題（STEP 1 / 2 / 3 / 4）＋頂部流程條：同事一眼知自己做第幾步 */
+  var STEP_TITLES = { '01': '提交新聞稿 / 活動資料', '02': '核對 AI 分析 ＋ 揀媒體',
+                       '03': '逐封發送畀記者', '04': '社交平台 DM 跟進' };
+  function paintStepTitles(){
+    document.querySelectorAll('.step').forEach(function(st){
+      var badge = st.querySelector('.stepnum');
+      if(!badge || st.querySelector('.stepbig')) return;
+      var raw = String(badge.textContent || '').trim();
+      if(!/^0\d$/.test(raw)) return;            // EN 面板唔算一步
+      var n = raw.replace(/^0/, '');
+      var box = document.createElement('div');
+      box.className = 'stepbig';
+      box.innerHTML = '<span class="sb-num">STEP ' + n + '</span>' +
+                      '<span class="sb-txt">' + (STEP_TITLES[raw] || '') + '</span>';
+      st.insertBefore(box, st.firstChild);
+    });
+  }
+  function paintProcBar(){
+    var host = document.querySelector('#c1');
+    if(!host || document.getElementById('procbar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'procbar';
+    bar.innerHTML =
+      '<span style="font-size:13.5px;color:#8f97ab">流程：</span>' +
+      '<span class="pb" data-s="1"><b>STEP 1</b> 提交新聞稿</span>' +
+      '<span class="pb" data-s="2"><b>STEP 2</b> 核對＋揀媒體</span>' +
+      '<span class="pb" data-s="3"><b>STEP 3</b> 逐封發送</span>' +
+      '<span class="pb" data-s="4"><b>STEP 4</b> 社交 DM</span>';
+    host.insertBefore(bar, host.firstChild);
+  }
+
   function bindPhotos(){
     var el = document.getElementById('photoslink');
     if(!el || el.__bound) return;
@@ -3387,6 +3433,8 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
   /* 頁面本身會 re-render 步驟容器，注入嘅元素會被洗走。所以用 watchdog 補返，
      唔係只喺載入時插一次。 */
   function ensureSlots(){
+    paintStepTitles();
+    paintProcBar();
     var box = document.getElementById('attachSlots');
     if(box && !box.children.length) buildSlots();
     refreshSlotHints();
