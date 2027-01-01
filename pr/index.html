@@ -167,6 +167,15 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
   .stepbig .sb-txt{font-size:19px}
   #procbar .pb{font-size:12.5px}
 }
+
+/* 當前步驟要高亮，令同事知「而家做邊步」 */
+@keyframes stepPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,70,44,.55)}
+  50%{box-shadow:0 0 0 7px rgba(232,70,44,0)}}
+.step.isnow .sb-num{animation:stepPulse 1.8s ease-out 3}
+.step.isnow{border-left:3px solid #e8462c}
+#nowhint{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;
+  border-radius:8px;background:linear-gradient(90deg,rgba(232,70,44,.22),rgba(232,70,44,.04));
+  color:#ffb4a2;font-size:14.5px;font-weight:700}
 </style>
 </head>
 <body>
@@ -3287,6 +3296,41 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
   }
   /* STEP 2/3/4 要 STEP 1 分析完先解鎖（唔係失蹤）。未解鎖時喺 STEP 1 下面
      列出鎖住嘅步驟，令同事一眼知流程仲有幾步。 */
+  /* 判斷「而家做邊步」：流程條高亮 + 該步加 border + 頂部一句提示 */
+  function activeStep(){
+    var c2 = document.getElementById('c2');
+    if(!c2 || c2.classList.contains('hide')) return 1;
+    var sent = String((document.getElementById('sendstat') || {}).textContent || '');
+    var recips = (state && state.chosen && state.chosen.length) ? state.chosen.length : 0;
+    if(/已發送\s*[1-9]/.test(sent)) return 4;
+    if(recips > 0) return 3;
+    return 2;
+  }
+  function paintActive(){
+    var n = activeStep();
+    var bar = document.getElementById('procbar');
+    if(bar) bar.querySelectorAll('.pb').forEach(function(p){
+      p.classList.toggle('on', String(p.dataset.s) === String(n));
+    });
+    document.querySelectorAll('.step').forEach(function(st){
+      var b = st.querySelector('.stepnum');
+      var raw = b ? String(b.textContent).trim() : '';
+      var isNow = /^0\d$/.test(raw) && raw.replace(/^0/, '') === String(n);
+      var was = st.classList.contains('isnow');
+      st.classList.toggle('isnow', isNow);
+      if(isNow && !was && !st.querySelector('#nowhint')){
+        var h = document.createElement('div');
+        h.id = 'nowhint';
+        h.textContent = '▶ 而家做 STEP ' + n + (n === 2 ? '：核對 AI 抽到嘅資料，再揀媒體' : '');
+        st.insertBefore(h, st.firstChild);
+      }
+      if(!isNow){
+        var h2 = st.querySelector('#nowhint');
+        if(h2) h2.remove();
+      }
+    });
+  }
+
   function paintLocked(){
     var c2 = document.getElementById('c2');
     var c1 = document.getElementById('c1');
@@ -3495,6 +3539,7 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
     paintStepTitles();
     paintProcBar();
     paintLocked();
+    paintActive();
     var box = document.getElementById('attachSlots');
     if(box && !box.children.length) buildSlots();
     refreshSlotHints();
