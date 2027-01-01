@@ -144,6 +144,11 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
   .tipem.dim{color:#5c5c68;font-family:inherit}
   .tiprow.dim{color:#5c5c68;justify-content:center}
   .tipmore{font-size:15.6px;color:#6b6b78;text-align:center;padding-top:6px}
+
+@media (max-width:1024px){
+  /* 窄螢幕（手機／細 iPad）標題會伸到右上角按鈕下面，實測會重叠 */
+  .fbtag{max-width:54vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+}
 </style>
 </head>
 <body>
