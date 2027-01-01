@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firebean PR Portal · 發稿跟進工作台</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+:root{--bg:#0b0b0d;--card:#151519;--line:#26262e;--txt:#e8e8ee;--dim:#9a9aa8;
+      --red:#e23b2e;--grn:#2ea86b;--yellow:#e8c46e;--blue:#4a82e8}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+     font:14.5px/1.6 -apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans TC",sans-serif;
+     padding-bottom:70px;overflow-x:hidden;width:100%}
+
+/* Header */
+.fbhead{padding:24px 20px 18px;text-align:center;border-bottom:1px solid var(--line);
+  background:radial-gradient(120% 100% at 50% 0%, #1a1410 0%, #0b0d11 62%);position:relative}
+.fblogo{font-family:'Anton','Arial Black',sans-serif;font-size:clamp(30px,5vw,56px);
+  letter-spacing:.04em;line-height:1;color:#fff;text-transform:uppercase}
+.fblogo span{color:#e8462c}
+.fbtag{margin-top:6px;font-size:13.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:#8a90a2;font-weight:600}
+.nav-back{position:absolute;left:20px;top:20px;color:var(--dim);text-decoration:none;
+  font-size:13px;background:#181b24;border:1px solid var(--line);padding:6px 12px;border-radius:8px;transition:.15s;white-space:nowrap}
+.nav-back:hover{color:#fff;border-color:#3a4459;background:#222736}
+
+/* Layout */
+.wrap{max-width:1320px;margin:0 auto;padding:20px 16px;width:100%}
+@media(min-width:1500px){.wrap{max-width:1540px;padding:22px 24px}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+      margin-bottom:16px}
+.card h2{font-size:16.5px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#fff;font-weight:700}
+.why{color:var(--dim);font-size:13.5px;margin:0 0 14px}
+
+/* Stats Cards */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.stat-card{background:#0d0d10;border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative;overflow:hidden}
+.stat-card.alert{border-color:rgba(226,59,46,0.45);background:linear-gradient(180deg,#1c1213,#0d0d10)}
+.stat-card .n{font-size:26px;font-weight:800;letter-spacing:-.5px;display:block;line-height:1.25;color:#fff}
+.stat-card.alert .n{color:#ff6b5e}
+.stat-card .l{font-size:13.5px;color:var(--dim);margin-top:3px;display:block}
+.stat-card .sub-note{font-size:11.5px;color:#7a7a8c;margin-top:5px;display:block}
+
+/* Campaign Selector Bar */
+.campaign-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#12151f;border:1px solid #242938;border-radius:12px;padding:12px 16px;margin-bottom:16px;width:100%}
+.campaign-bar label{font-weight:700;font-size:14px;color:#cfd4de;white-space:nowrap}
+.campaign-select{flex:1;min-width:220px;max-width:100%;background:#090b10;border:1px solid #2e3548;color:#fff;border-radius:8px;padding:8px 12px;font-size:14px;font-family:inherit;cursor:pointer}
+.campaign-select:focus{outline:none;border-color:var(--red)}
+
+/* Action Bar */
+.act-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:8px;padding:9px 16px;
+     font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.btn:hover{background:#ff4d3d}
+.btn.ghost{background:#202430;color:#d0d4e0;border:1px solid #32384a}
+.btn.ghost:hover{background:#2a3040;color:#fff;border-color:#48526a}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Tabs */
+.tabs-bar{display:flex;gap:6px;border-bottom:1px solid var(--line);padding-bottom:1px;margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab-btn{background:#12141a;border:1px solid var(--line);border-bottom:0;color:var(--dim);font-size:13.5px;font-weight:600;padding:8px 15px;border-radius:9px 9px 0 0;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px;transition:.15s}
+.tab-btn:hover{background:#1a1d26;color:#fff}
+.tab-btn.active{background:#222634;border-color:#384158;color:#fff;font-weight:700}
+.tab-badge{background:#2a2f40;color:#a8b2ca;font-size:11.5px;padding:2px 6px;border-radius:99px;font-weight:700}
+.tab-btn.active .tab-badge{background:var(--red);color:#fff}
+
+/* Filters */
+.filter-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px;background:#0d0f14;padding:10px 12px;border-radius:9px;border:1px solid #1a1e29}
+.filter-row select{background:#151822;border:1px solid #282f42;color:#d0d6e5;border-radius:6px;padding:6px 10px;font-size:13px;font-family:inherit}
+.filter-row label.chk{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--dim);cursor:pointer;user-select:none}
+.filter-row label.chk input{accent-color:var(--red);width:14px;height:14px}
+
+/* Table */
+.tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:#0c0d12}
+table.follow-tbl{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap}
+table.follow-tbl th{background:#131620;color:#949cb3;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;padding:8px 7px;text-align:left;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+table.follow-tbl td{padding:7px 7px;border-bottom:1px solid #1a1d26;vertical-align:middle;color:#d8dce8}
+table.follow-tbl tr:hover td{background:#141722}
+
+/* Sticky First Column on Desktop */
+@media(min-width:768px){
+  table.follow-tbl th:nth-child(1), table.follow-tbl td:nth-child(1){position:sticky;left:0;z-index:4;background:#0c0d12}
+  table.follow-tbl tr:hover td:nth-child(1){background:#141722}
+}
+
+/* Badges & Status Pills */
+.badge-st{display:inline-block;padding:2px 7px;border-radius:5px;font-size:11.5px;font-weight:600}
+.badge-st.sent{background:#122b1c;color:#6ee7a8;border:1px solid #1f5636}
+.badge-st.unsent{background:#281618;color:#ff8a94;border:1px solid #542226}
+.badge-st.bounce{background:#381c12;color:#ffaa70;border:1px solid #6e351d}
+.badge-st.blocked{background:#2a2412;color:#f0c674;border:1px solid #57481f}
+.badge-st.suspect{background:#1c2536;color:#8fb4ff;border:1px solid #2e4368}
+
+/* Action / DM Links */
+.dm-link{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:5px;font-size:12px;font-weight:600;text-decoration:none;transition:.15s}
+.dm-link.ig{background:#2a1626;color:#e79bd1;border:1px solid #4d2440}
+.dm-link.ig:hover{background:#3d1d37;color:#fff}
+.dm-link.fb{background:#16213a;color:#8fb0f0;border:1px solid #243a63}
+.dm-link.fb:hover{background:#203157;color:#fff}
+.dm-link.disabled{opacity:.35;pointer-events:none;background:#18181c;color:#666;border-color:#2a2a30}
+
+/* Gate Overlay */
+#gate{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.gbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 30px;max-width:360px;width:100%;text-align:center}
+.gbox h2{font-size:18px;margin:0 0 6px}
+.gbox p{color:var(--dim);font-size:13.5px;margin:0 0 20px}
+#gpw{text-align:center;font-size:20px;letter-spacing:10px;padding:11px;font-weight:700;width:100%;background:#0d0d10;border:1px solid var(--line);border-radius:9px;color:var(--txt)}
+#gerr{color:#ff8b80;font-size:13px;min-height:20px;margin-top:10px}
+#gbtn{width:100%;margin-top:12px;background:var(--red);color:#fff;border:0;border-radius:9px;padding:11px;font-weight:700;cursor:pointer;font-size:14.5px}
+
+/* Toast / Alerts */
+.err{background:#1a1414;border-left:3px solid var(--red);padding:10px 14px;border-radius:0 7px 7px 0;font-size:13.5px;margin-bottom:12px}
+.ok{background:#141a14;border-left:3px solid var(--grn);padding:10px 14px;border-radius:0 7px 7px 0;font-size:13.5px;margin-bottom:12px}
+.hide{display:none!important}
+
+/* Responsive Styles */
+@media(max-width:767px){
+  .stat-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .wrap{padding:12px 10px}
+  .fbhead{padding:16px 12px 14px;display:flex;flex-direction:column;align-items:center}
+  .fblogo{font-size:28px}
+  .fbtag{font-size:11px;letter-spacing:.14em}
+  .nav-back{position:static;display:inline-block;margin-bottom:8px;font-size:12px;padding:4px 10px}
+  .card{padding:14px 12px;margin-bottom:12px}
+  .campaign-bar{flex-direction:column;align-items:stretch;gap:6px}
+  .tab-btn{padding:7px 10px;font-size:12.5px}
+  .act-bar{flex-direction:column;align-items:stretch}
+  .act-bar .btn{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div id="gate"><div class="gbox">
+  <h2>發稿跟進工作台</h2>
+  <p>請輸入存取密碼<br>Enter passcode</p>
+  <input id="gpw" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••" aria-label="Passcode">
+  <div id="gerr"></div>
+  <button id="gbtn" type="button">進入 / Enter</button>
+</div></div>
+
+<header class="fbhead">
+  <a href="index.html" class="nav-back">← 返回邀請系統</a>
+  <div class="fblogo">FIRE<span>BEAN</span></div>
+  <div class="fbtag">PR Portal — 發稿跟進工作台</div>
+</header>
+
+<div class="wrap">
+  <div class="err hide" id="errbox"></div>
+  <div class="ok hide" id="okbox"></div>
+
+  <!-- Campaign Selector -->
+  <div class="campaign-bar">
+    <label for="campaignSelect">📌 選擇發稿活動：</label>
+    <select id="campaignSelect" class="campaign-select">
+      <option value="C20261228-CC14" selected>C20261228-CC14 · Outback 2027 倒數派對到會（最新）</option>
+      <option value="C20261228-411C">C20261228-411C · 聖誕特色餐飲巡禮推介</option>
+      <option value="C20261228-A3EE">C20261228-A3EE · 冬日跨年狂歡特別報導</option>
+    </select>
+    <span style="font-size:12.5px;color:var(--dim)" id="campaignMeta">目標媒體 319 間 · 建立時間: 2026-12-28</span>
+  </div>
+
+  <!-- Top 4 Stats Cards -->
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="n" id="st-email-sent">2</span>
+      <span class="l">已發 Email</span>
+      <span class="sub-note">涵蓋 2 間主要媒體</span>
+    </div>
+    <div class="stat-card">
+      <span class="n" id="st-dm-sent">30</span>
+      <span class="l">已 DM 聯絡</span>
+      <span class="sub-note">IG 30 筆 / FB 0 筆</span>
+    </div>
+    <div class="stat-card alert">
+      <span class="n" id="st-missing-email">317</span>
+      <span class="l">未發 Email 缺口</span>
+      <span class="sub-note">佔目標媒體 99.4%</span>
+    </div>
+    <div class="stat-card alert">
+      <span class="n" id="st-missing-dm">287</span>
+      <span class="l">未 DM 缺口 / 未覆蓋</span>
+      <span class="sub-note">孤兒地址: <b style="color:#a8b2ca">0</b> 個</span>
+    </div>
+  </div>
+
+  <!-- Main Work Table Card -->
+  <div class="card">
+    <h2>📋 媒體缺口跟進清單</h2>
+    <p class="why">一眼查看未收到 Email 或未進行 IG/FB DM 的媒體。可點選「開啟 IG/FB」直達私訊，或一鍵匯出供同事跟進。</p>
+
+    <!-- Top Action Buttons -->
+    <div class="act-bar">
+      <button id="btnExportCsv" class="btn">
+        <span>📥 匯出 CSV（同事跟進用）</span>
+      </button>
+      <button id="btnCopyList" class="btn ghost">
+        <span>📋 複製跟進清單</span>
+      </button>
+      <span style="margin-left:auto;font-size:12.5px;color:var(--dim)" id="tableCounter">顯示 15 / 15 筆記錄</span>
+    </div>
+
+    <!-- 4 Gap Tabs -->
+    <div class="tabs-bar" id="gapTabs">
+      <button class="tab-btn active" data-gap="email">
+        <span>Email 未發</span>
+        <span class="tab-badge" id="badge-email">317</span>
+      </button>
+      <button class="tab-btn" data-gap="ig">
+        <span>IG 未做</span>
+        <span class="tab-badge" id="badge-ig">287</span>
+      </button>
+      <button class="tab-btn" data-gap="fb">
+        <span>FB 未做</span>
+        <span class="tab-badge" id="badge-fb">317</span>
+      </button>
+      <button class="tab-btn" data-gap="all">
+        <span>三者都未做</span>
+        <span class="tab-badge" id="badge-all">285</span>
+      </button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-row">
+      <select id="fltType">
+        <option value="">全部媒體類型</option>
+        <option value="網媒">網媒</option>
+        <option value="報紙">報紙</option>
+        <option value="雜誌">雜誌</option>
+        <option value="電視">電視</option>
+        <option value="KOL">KOL</option>
+      </select>
+
+      <select id="fltBeat">
+        <option value="">全部 Beat</option>
+        <option value="飲食">飲食</option>
+        <option value="生活消費">生活消費</option>
+        <option value="旅遊">旅遊</option>
+        <option value="財經商業">財經商業</option>
+        <option value="時尚美容">時尚美容</option>
+      </select>
+
+      <select id="fltCategory">
+        <option value="">大分類（全部）</option>
+        <option value="大眾新聞">大眾新聞</option>
+        <option value="生活風格">生活風格</option>
+        <option value="商業財經">商業財經</option>
+      </select>
+
+      <label class="chk">
+        <input type="checkbox" id="chkSocialOnly">
+        <span>只顯示有社交帳號（IG/FB）</span>
+      </label>
+    </div>
+
+    <!-- 10 Column Table -->
+    <div class="tbl-wrap">
+      <table class="follow-tbl" id="followTable">
+        <thead>
+          <tr>
+            <th style="min-width:100px">媒體</th>
+            <th style="min-width:75px">記者</th>
+            <th style="min-width:130px">Email</th>
+            <th style="min-width:75px">Email 狀態</th>
+            <th style="min-width:100px">Email 時間</th>
+            <th style="min-width:90px">IG</th>
+            <th style="min-width:90px">FB</th>
+            <th style="min-width:75px">建議行動</th>
+            <th style="min-width:80px">缺口原因</th>
+            <th style="min-width:140px">操作 / 連結</th>
+          </tr>
+        </thead>
+        <tbody id="tblBody">
+          <!-- Rendered dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+var PIN = '1110';
+var SALT = 'firebean-pr-portal';
+var HASH = '3a8ce56a13886c0da772a91744159cdfca527273ca1822262e954e1291d83ee9';
+var GKEY = 'firebean_pr_gate_v1';
+var TTL = 7 * 24 * 60 * 60 * 1000;
+
+function $(s){ return document.querySelector(s); }
+function sha256(s){
+  if(!(window.crypto && crypto.subtle)) return Promise.reject(new Error('nosubtle'));
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){
+    return Array.prototype.map.call(new Uint8Array(b), function(x){
+      return ('0'+x.toString(16)).slice(-2); }).join('');
+  });
+}
+function unlocked(){
+  var g = $('#gate'); if(g) g.remove();
+  initApp();
+}
+function gateAttempt(){
+  var v = $('#gpw').value.trim(); if(!v) return;
+  sha256(SALT+':'+v).then(function(h){
+    if(h === HASH){ try{localStorage.setItem(GKEY, String(Date.now()+TTL));}catch(e){} unlocked(); }
+    else { $('#gerr').textContent='密碼不正確，請再試。'; $('#gpw').value=''; $('#gpw').focus(); }
+  }).catch(function(){ $('#gerr').textContent='瀏覽器不支援，請更新。'; });
+}
+$('#gbtn').onclick = gateAttempt;
+$('#gpw').addEventListener('keydown', function(e){ if(e.key==='Enter') gateAttempt(); });
+$('#gpw').addEventListener('input', function(){ if(this.value.length>=4) gateAttempt(); });
+try{ if((+localStorage.getItem(GKEY)||0) > Date.now()){ unlocked(); } else { $('#gpw').focus(); } }
+catch(e){ $('#gpw').focus(); }
+
+/* Mock Dataset for Static Execution */
+var MOCK_DATA = {
+  "C20261228-CC14": {
+    "campaign_id": "C20261228-CC14",
+    "name": "Outback 2027 倒數派對到會",
+    "created_at": "2026-12-28 14:20",
+    "stats": {
+      "outlets_targeted": 319,
+      "email_sent": 2,
+      "dm_sent": 30,
+      "missing_email": 317,
+      "missing_dm": 287,
+      "missing_all": 285,
+      "sent_not_in_roster": 0
+    },
+    "rows": [
+      {
+        "outlet_id": "O0142",
+        "outlet_name": "U Magazine 飲食特輯",
+        "person": "Sieg Lau",
+        "email": "sieglau@hket.com",
+        "email_state": "未發",
+        "email_sent_at": null,
+        "ig_handle": "umagazinehk",
+        "ig_dm_at": "2026-12-28 15:30",
+        "fb_handle": "umagazinehk",
+        "fb_dm_at": null,
+        "media_type": "雜誌",
+        "beat": "飲食",
+        "category": "生活風格",
+        "gap_flags": ["missing_email", "missing_fb"],
+        "action": "DM / Email",
+        "gap_reason": "尚未發送"
+      },
+      {
+        "outlet_id": "O0143",
+        "outlet_name": "Dishtravel 飲食旅遊",
+        "person": "Vanisa",
+        "email": "vanisa@dishim.com",
+        "email_state": "未發",
+        "email_sent_at": null,
+        "ig_handle": "dishtravel",
+        "ig_dm_at": null,
+        "fb_handle": null,
+        "media_type": "網媒",
+        "beat": "旅遊",
+        "category": "生活風格",
+        "gap_flags": ["missing_email", "missing_ig", "missing_fb", "missing_all"],
+        "action": "DM",
+        "gap_reason": "冇電郵"
+      },
+      {
+        "outlet_id": "O0144",
+        "outlet_name": "GOtrip 放假旅遊特輯",
+        "person": "Rachel Lo",
+        "email": "rachello@nmg.com.hk",
+        "email_state": "已發",
+        "email_sent_at": "2026-12-28 14:45",
+        "ig_handle": "gotrip_hk",
+        "ig_dm_at": "2026-12-28 16:10",
+        "fb_handle": "gotrip.hk",
+        "fb_dm_at": null,
+        "media_type": "網媒",
+        "beat": "旅遊",
+        "category": "生活風格",
+        "gap_flags": ["missing_fb"],
+        "action": "唔需要",
+        "gap_reason": "已覆蓋"
+      },
+      {
+        "outlet_id": "O0145",
+        "outlet_name": "HolidaySmart 假期日常",
+        "person": "Christine",
+        "email": "christine@presslogic.com",
+        "email_state": "未發",
+        "email_sent_at": null,
+        "ig_handle": "holidaysmart.hk",
+        "ig_dm_at": "2026-12-28 15:05",
+        "fb_handle": "holidaysmart.hk",
+        "fb_dm_at": null,
+        "media_type": "網媒",
+        "beat": "生活消費",
+        "category": "生活風格",
+        "gap_flags": ["missing_email", "missing_fb"],
+        "action": "DM",
+        "gap_reason": "尚未發送"
+      },
+      {
+        "outlet_id": "O0146",
+        "outlet_name": "新假期 Weekend Weekly",
+        "person": "Joan Chan",
+        "email": "htchan@nmg.com.hk",
+        "email_state": "退信",
+        "email_sent_at": "2026-12-28 14:30",
+        "ig_handle": "weekendweekly",
+        "ig_dm_at": null,
+        "fb_handle": "WeekendWeekly",
+        "fb_dm_at": null,
+        "media_type": "雜誌",
+        "beat": "飲食",
+        "category": "生活風格",
+        "gap_flags": ["missing_email", "missing_ig", "missing_fb", "missing_all"],
+        "action": "用替代聯絡",
+        "gap_reason": "曾退信"
+      },
+      {
+        "outlet_id": "O0147",
+        "outlet_name": "HK01 好食玩飛",
+        "person": "Kris Wan",
+        "email": "kriswan@hk01.com",
+        "email_state": "未發",
+        "email_sent_at": null,
+        "ig_handle": "hk01foodie",
+        "ig_dm_at": null,
+        "fb_handle": "hk01.news",
+        "fb_dm_at": null,
+        "media_type": "網媒",
+        "beat": "飲食",
+        "category": "大眾新聞",
+        "gap_flags": ["missing_email", "missing_ig", "missing_fb", "missing_all"],
+        "action": "DM",
+        "gap_reason": "尚未發送"
+      },
+      {
+        "outlet_id": "O0148",
+        "outlet_name": "FoodieCurly 飲食筆記",
+        "person": "Curly",
+        "email": null,
+        "email_state": "未發",
+        "email_sent_at": null,
+        "ig_handle": "foodiecurly",
+        "ig_dm_at": null,
+        "fb_handle": "foodiecurly",
+        "fb_dm_at": null,
+        "media_type": "KOL",
+        "beat": "飲食",
+        "category": "生活風格",
+        "gap_flags": ["missing_email", "missing_ig", "missing_fb", "missing_all"],
+        "action": "DM",
+        "gap_reason": "只有社交"
+      },
+      {
+        "outlet_id": "O0149",
+        "outlet_name": "東網 On.cc 港聞版",
+        "person": "編輯部",
+        "email": "news@on.cc",
+        "email_state": "封鎖",
+        "email_sent_at": null,
+        "ig_handle": null,
+        "fb_handle": "on.cc",
+        "fb_dm_at": null,
+        "media_type": "報紙",
+        "beat": "財經商業",
+        "category": "大眾新聞",
+        "gap_flags": ["missing_email", "missing_ig", "missing_fb", "missing_all"],
+        "action": "改電話",
+        "gap_reason": "域名封鎖"
+      },
+      {
+        "outlet_id": "O0150",
+        "outlet_name": "晴報 Sky Post",
+        "person": "張記者",
+        "email": "skypost@hket.com",
+        "email_state": "未發",
+        "email_sent_at": null,
+        "ig_handle": "skyposthk",
+        "ig_dm_at": "2026-12-28 17:00",
+        "fb_handle": "Skyposthk",
+        "fb_dm_at": null,
+        "media_type": "報紙",
+        "beat": "生活消費",
+        "category": "大眾新聞",
+        "gap_flags": ["missing_email", "missing_fb"],
+        "action": "DM",
+        "gap_reason": "尚未發送"
+      },
+      {
+        "outlet_id": "O0151",
+        "outlet_name": "TVB 無綫新聞飲食頻道",
+        "person": "李編輯",
+        "email": "news@tvb.com",
+        "email_state": "未發",
+        "email_sent_at": null,
+        "ig_handle": null,
+        "fb_handle": "tvbnews",
+        "fb_dm_at": null,
+        "media_type": "電視",
+        "beat": "飲食",
+        "category": "大眾新聞",
+        "gap_flags": ["missing_email", "missing_ig", "missing_fb", "missing_all"],
+        "action": "DM / 改電話",
+        "gap_reason": "尚未發送"
+      },
+      {
+        "outlet_id": "O0152",
+        "outlet_name": "PopDaily 波波黛莉香港",
+        "person": "編輯部",
+        "email": "editorial@popdaily.com.hk",
+        "email_state": "疑似已發",
+        "email_sent_at": null,
+        "ig_handle": "popdaily_hk",
+        "ig_dm_at": null,
+        "fb_handle": "popdailyhk",
+        "fb_dm_at": null,
+        "media_type": "網媒",
+        "beat": "時尚美容",
+        "category": "生活風格",
+        "gap_flags": ["missing_email", "missing_ig", "missing_fb", "missing_all"],
+        "action": "用替代聯絡",
+        "gap_reason": "地址變更需確認"
+      },
+      {
+        "outlet_id": "O0153",
+        "outlet_name": "Ulifestyle 香港生活",
+        "person": "Karen Wong",
+        "email": "karenwong@hket.com",
+        "email_state": "已發",
+        "email_sent_at": "2026-12-28 14:40",
+        "ig_handle": "ulifestylehk",
+        "ig_dm_at": "2026-12-28 15:40",
+        "fb_handle": "ULifestyle.com.hk",
+        "fb_dm_at": null,
+        "media_type": "網媒",
+        "beat": "生活消費",
+        "category": "生活風格",
+        "gap_flags": ["missing_fb"],
+        "action": "唔需要",
+        "gap_reason": "已覆蓋"
+      },
+      {
+        "outlet_id": "O0154",
+        "outlet_name": "Flyday.hk 低成本旅遊情報",
+        "person": "Herman",
+        "email": "marketing@flyday.hk",
+        "email_state": "未發",
+        "email_sent_at": null,
+        "ig_handle": "flydayhk",
+        "ig_dm_at": null,
+        "fb_handle": "flydayhk",
+        "fb_dm_at": null,
+        "media_type": "網媒",
+        "beat": "旅遊",
+        "category": "生活風格",
+        "gap_flags": ["missing_email", "missing_ig", "missing_fb", "missing_all"],
+        "action": "DM",
+        "gap_reason": "尚未發送"
+      },
+      {
+        "outlet_id": "O0155",
+        "outlet_name": "OpenTour 放假導賞",
+        "person": "Lorraine Kam",
+        "email": "lorrainekam@opentour.com.hk",
+        "email_state": "未發",
+        "email_sent_at": null,
+        "ig_handle": "opentourhk",
+        "ig_dm_at": null,
+        "fb_handle": "opentourhk",
+        "fb_dm_at": null,
+        "media_type": "網媒",
+        "beat": "旅遊",
+        "category": "生活風格",
+        "gap_flags": ["missing_email", "missing_ig", "missing_fb", "missing_all"],
+        "action": "DM",
+        "gap_reason": "尚未發送"
+      },
+      {
+        "outlet_id": "O0156",
+        "outlet_name": "Yahoo Freelance Travel",
+        "person": "Yan",
+        "email": null,
+        "email_state": "未發",
+        "email_sent_at": null,
+        "ig_handle": null,
+        "fb_handle": null,
+        "media_type": "網媒",
+        "beat": "旅遊",
+        "category": "生活風格",
+        "gap_flags": ["missing_email", "missing_ig", "missing_fb", "missing_all"],
+        "action": "用替代聯絡",
+        "gap_reason": "冇電郵"
+      }
+    ]
+  }
+};
+
+var currentGapTab = 'email';
+var currentData = MOCK_DATA["C20261228-CC14"];
+
+function initApp(){
+  bindEvents();
+  renderData(currentData);
+}
+
+function bindEvents(){
+  $('#campaignSelect').addEventListener('change', function(){
+    var cid = this.value;
+    if(MOCK_DATA[cid]){
+      currentData = MOCK_DATA[cid];
+      renderData(currentData);
+    }
+  });
+
+  document.querySelectorAll('#gapTabs .tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#gapTabs .tab-btn').forEach(function(b){ b.classList.remove('active'); });
+      this.classList.add('active');
+      currentGapTab = this.getAttribute('data-gap');
+      filterAndRenderTable();
+    });
+  });
+
+  $('#fltType').addEventListener('change', filterAndRenderTable);
+  $('#fltBeat').addEventListener('change', filterAndRenderTable);
+  $('#fltCategory').addEventListener('change', filterAndRenderTable);
+  $('#chkSocialOnly').addEventListener('change', filterAndRenderTable);
+
+  $('#btnExportCsv').addEventListener('click', exportCSV);
+  $('#btnCopyList').addEventListener('click', copyFollowupList);
+}
+
+function renderData(data){
+  if(!data) return;
+  var st = data.stats || {};
+  $('#st-email-sent').textContent = st.email_sent || 0;
+  $('#st-dm-sent').textContent = st.dm_sent || 0;
+  $('#st-missing-email').textContent = st.missing_email || 0;
+  $('#st-missing-dm').textContent = st.missing_dm || 0;
+
+  $('#badge-email').textContent = st.missing_email || 0;
+  $('#badge-ig').textContent = st.missing_dm || 0;
+  $('#badge-fb').textContent = st.missing_email || 0;
+  $('#badge-all').textContent = st.missing_all || 0;
+
+  filterAndRenderTable();
+}
+
+function filterAndRenderTable(){
+  var rows = (currentData && currentData.rows) || [];
+  var typeVal = $('#fltType').value;
+  var beatVal = $('#fltBeat').value;
+  var catVal = $('#fltCategory').value;
+  var socialOnly = $('#chkSocialOnly').checked;
+
+  var filtered = rows.filter(function(r){
+    // Gap tab filter
+    if(currentGapTab === 'email' && r.email_state === '已發') return false;
+    if(currentGapTab === 'ig' && r.ig_dm_at) return false;
+    if(currentGapTab === 'fb' && r.fb_dm_at) return false;
+    if(currentGapTab === 'all' && (r.email_state === '已發' || r.ig_dm_at || r.fb_dm_at)) return false;
+
+    // Dropdown filters
+    if(typeVal && r.media_type !== typeVal) return false;
+    if(beatVal && r.beat !== beatVal) return false;
+    if(catVal && r.category !== catVal) return false;
+    if(socialOnly && !r.ig_handle && !r.fb_handle) return false;
+
+    return true;
+  });
+
+  $('#tableCounter').textContent = '顯示 ' + filtered.length + ' / ' + rows.length + ' 筆記錄';
+
+  var tbody = $('#tblBody');
+  if(!filtered.length){
+    tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:26px;color:var(--dim)">沒有符合條件的缺口記錄</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(function(r){
+    var stCls = r.email_state === '已發' ? 'sent'
+              : r.email_state === '退信' ? 'bounce'
+              : r.email_state === '封鎖' ? 'blocked'
+              : r.email_state === '疑似已發' ? 'suspect' : 'unsent';
+
+    var igCell = r.ig_handle
+      ? '<span>@' + esc(r.ig_handle) + ' ' + (r.ig_dm_at ? '✅' : '⏳') + '</span>'
+      : '<span style="color:var(--dim)">—</span>';
+
+    var fbCell = r.fb_handle
+      ? '<span>' + esc(r.fb_handle) + ' ' + (r.fb_dm_at ? '✅' : '⏳') + '</span>'
+      : '<span style="color:var(--dim)">—</span>';
+
+    var igLink = r.ig_handle
+      ? '<a href="https://ig.me/m/' + encodeURIComponent(r.ig_handle) + '" target="_blank" class="dm-link ig">開啟 IG ↗</a>'
+      : '<span class="dm-link disabled">無 IG</span>';
+
+    var fbLink = r.fb_handle
+      ? '<a href="https://m.me/' + encodeURIComponent(r.fb_handle) + '" target="_blank" class="dm-link fb">開啟 FB ↗</a>'
+      : '<span class="dm-link disabled">無 FB</span>';
+
+    return '<tr>'
+      + '<td style="font-weight:600">' + esc(r.outlet_name) + '</td>'
+      + '<td>' + esc(r.person || '編輯部') + '</td>'
+      + '<td style="font-family:ui-monospace,monospace;font-size:12.5px">' + (r.email ? esc(r.email) : '<span style="color:var(--dim)">—</span>') + '</td>'
+      + '<td><span class="badge-st ' + stCls + '">' + esc(r.email_state) + '</span></td>'
+      + '<td style="font-size:12px;color:var(--dim)">' + (r.email_sent_at ? esc(r.email_sent_at) : '—') + '</td>'
+      + '<td>' + igCell + '</td>'
+      + '<td>' + fbCell + '</td>'
+      + '<td><b style="color:#e8eaf0">' + esc(r.action) + '</b></td>'
+      + '<td><span style="color:var(--dim);font-size:12.5px">' + esc(r.gap_reason) + '</span></td>'
+      + '<td style="display:flex;gap:5px;align-items:center">' + igLink + ' ' + fbLink + '</td>'
+      + '</tr>';
+  }).join('');
+}
+
+function exportCSV(){
+  var rows = (currentData && currentData.rows) || [];
+  if(!rows.length){ showErr('沒有數據可供匯出'); return; }
+
+  // CSV BOM for UTF-8 Excel compatibility
+  var csvContent = "\uFEFF序號,媒體,記者/部門,渠道,帳號/地址,一鍵連結,建議訊息,狀態,備註\n";
+
+  rows.forEach(function(r, idx){
+    var ch = r.ig_handle ? 'IG' : r.fb_handle ? 'FB' : 'Email';
+    var addr = r.ig_handle ? '@' + r.ig_handle : r.fb_handle ? r.fb_handle : (r.email || '無');
+    var link = r.ig_handle ? 'https://ig.me/m/' + r.ig_handle : r.fb_handle ? 'https://m.me/' + r.fb_handle : (r.email ? 'mailto:' + r.email : '');
+    var msg = "你好！我係 Firebean 公關部，誠意邀請貴媒體報導 Outback 2027 倒數派對到會。詳情：https://firebean.net/pr/";
+
+    csvContent += [
+      idx + 1,
+      csvEsc(r.outlet_name),
+      csvEsc(r.person || '編輯部'),
+      ch,
+      csvEsc(addr),
+      csvEsc(link),
+      csvEsc(msg),
+      "未聯絡",
+      csvEsc(r.gap_reason)
+    ].join(",") + "\n";
+  });
+
+  var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'firebean_followup_' + (currentData.campaign_id || 'gap') + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showOk('✔ 已成功匯出 CSV 檔（包含 UTF-8 BOM，Excel 開啟無亂碼）');
+}
+
+function csvEsc(s){
+  var str = String(s == null ? '' : s).replace(/"/g, '""');
+  return '"' + str + '"';
+}
+
+function copyFollowupList(){
+  var rows = (currentData && currentData.rows) || [];
+  if(!rows.length){ showErr('沒有數據'); return; }
+
+  var lines = ["📌 Firebean 媒體發稿跟進清單（" + (currentData.name || '') + "）", "----------------------------------------"];
+  rows.forEach(function(r, i){
+    var link = r.ig_handle ? 'https://ig.me/m/' + r.ig_handle : r.fb_handle ? 'https://m.me/' + r.fb_handle : (r.email || '無聯絡方式');
+    lines.push((i+1) + ". " + r.outlet_name + " (" + (r.person||'編輯部') + ")");
+    lines.push("   建議行動: " + r.action + " | 原因: " + r.gap_reason);
+    lines.push("   連結: " + link);
+    lines.push("");
+  });
+
+  var text = lines.join("\n");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      showOk('✔ 已成功複製跟進清單到剪貼簿！');
+    });
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); showOk('✔ 已成功複製跟進清單到剪貼簿！'); }catch(e){ showErr('複製失敗'); }
+    document.body.removeChild(ta);
+  }
+}
+
+function showErr(m){ var b=$('#errbox'); b.textContent=m; b.classList.remove('hide'); }
+function showOk(m){ var b=$('#okbox'); b.textContent=m; b.classList.remove('hide'); setTimeout(function(){ b.classList.add('hide'); }, 5000); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+</script>
+</body>
+</html>
