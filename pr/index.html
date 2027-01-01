@@ -3081,26 +3081,6 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
 
   /* ── 1) 新聞稿附件（PDF / Word）：會真正附入每一封電郵 ── */
   var ATTACH = [];
-  function injectFields(){
-    var anchor = document.querySelector('.kitrow');
-    if(!anchor || document.getElementById('attachRow')) return;
-    var wrap = document.createElement('div');
-    wrap.innerHTML =
-      '<div class="kitrow" id="attachRow">' +
-        '<label>新聞稿附件（最多 5 個 · PDF／Word，會附入每一封電郵）</label>' +
-        '<div id="attachSlots" style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px"></div>' +
-        '<div class="kithint" id="attachhint">每個位置一個檔案，一眼睇到有幾個。' +
-          '上載後存入「活動附件」，發送時自動附上，唔需要每次重新揀。</div>' +
-      '</div>' +
-      '<div class="kitrow" id="photosRow">' +
-        '<label for="photoslink">高清相片下載連結（選填）</label>' +
-        '<input id="photoslink" type="url" spellcheck="false" ' +
-          'placeholder="https://drive.google.com/drive/folders/…">' +
-        '<div class="kithint" id="photoshint">會放喺電郵最底，記者一按就下載原相（印刷用）。</div>' +
-      '</div>';
-
-    anchor.parentNode.insertBefore(wrap, anchor.nextSibling);   // 插唔插入都靠呢一句，唔好漏
-
     const MAX_SLOTS = 5;
     function slotLabel(i, f){
       var num = i + 1;
@@ -3165,6 +3145,27 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
       }
       refreshSlotHints();
     }
+
+
+  function injectFields(){
+    var anchor = document.querySelector('.kitrow');
+    if(!anchor || document.getElementById('attachRow')) return;
+    var wrap = document.createElement('div');
+    wrap.innerHTML =
+      '<div class="kitrow" id="attachRow">' +
+        '<label>新聞稿附件（最多 5 個 · PDF／Word，會附入每一封電郵）</label>' +
+        '<div id="attachSlots" style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px"></div>' +
+        '<div class="kithint" id="attachhint">每個位置一個檔案，一眼睇到有幾個。' +
+          '上載後存入「活動附件」，發送時自動附上，唔需要每次重新揀。</div>' +
+      '</div>' +
+      '<div class="kitrow" id="photosRow">' +
+        '<label for="photoslink">高清相片下載連結（選填）</label>' +
+        '<input id="photoslink" type="url" spellcheck="false" ' +
+          'placeholder="https://drive.google.com/drive/folders/…">' +
+        '<div class="kithint" id="photoshint">會放喺電郵最底，記者一按就下載原相（印刷用）。</div>' +
+      '</div>';
+
+    anchor.parentNode.insertBefore(wrap, anchor.nextSibling);   // 插唔插入都靠呢一句，唔好漏
 
     document.getElementById('photoslink').addEventListener('change', function(){
       checkPublic(this.value, 'photoshint', '高清相片連結');
