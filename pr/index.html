@@ -3099,6 +3099,8 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
         '<div class="kithint" id="photoshint">會放喺電郵最底，記者一按就下載原相（印刷用）。</div>' +
       '</div>';
 
+    anchor.parentNode.insertBefore(wrap, anchor.nextSibling);   // 插唔插入都靠呢一句，唔好漏
+
     const MAX_SLOTS = 5;
     function slotLabel(i, f){
       var num = i + 1;
