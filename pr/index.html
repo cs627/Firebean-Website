@@ -3087,10 +3087,10 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
     var wrap = document.createElement('div');
     wrap.innerHTML =
       '<div class="kitrow" id="attachRow">' +
-        '<label for="attachfiles">新聞稿附件（PDF／Word，會附入每一封電郵）</label>' +
-        '<input id="attachfiles" type="file" accept=".pdf,.doc,.docx" multiple>' +
-        '<div class="kithint" id="attachhint">記者可以直接開啟原文。上載後會存入「活動附件」，' +
-          '發送時自動附上，唔需要每次重新揀。</div>' +
+        '<label>新聞稿附件（最多 5 個 · PDF／Word，會附入每一封電郵）</label>' +
+        '<div id="attachSlots" style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px"></div>' +
+        '<div class="kithint" id="attachhint">每個位置一個檔案，一眼睇到有幾個。' +
+          '上載後存入「活動附件」，發送時自動附上，唔需要每次重新揀。</div>' +
       '</div>' +
       '<div class="kitrow" id="photosRow">' +
         '<label for="photoslink">高清相片下載連結（選填）</label>' +
@@ -3098,31 +3098,71 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
           'placeholder="https://drive.google.com/drive/folders/…">' +
         '<div class="kithint" id="photoshint">會放喺電郵最底，記者一按就下載原相（印刷用）。</div>' +
       '</div>';
-    anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
 
-    document.getElementById('attachfiles').addEventListener('change', function(){
-      var fs = Array.prototype.slice.call(this.files || []);
-      ATTACH = [];
-      var total = 0;
-      fs.forEach(function(f){
-        total += f.size;
-        var rd = new FileReader();
-        rd.onload = function(){
-          var b64 = String(rd.result).split(',')[1] || '';
-          ATTACH.push({name: f.name, mime: f.type || 'application/pdf',
-                       type: /\.(docx?|doc)$/i.test(f.name) ? 'docx' : 'pdf', b64: b64,
-                       size: f.size});
-          var hint = document.getElementById('attachhint');
-          if(hint) hint.textContent = '已備妥 ' + ATTACH.length + ' 個附件（' +
-            Math.round(total/1024) + ' KB）· 發送時自動附上';
+    const MAX_SLOTS = 5;
+    function slotLabel(i, f){
+      var num = i + 1;
+      if(!f) return '附件 ' + num + '：未設定（撳一下揀檔）';
+      var kb = Math.round(f.size / 1024);
+      return '附件 ' + num + '：' + f.name + '（' + kb + ' KB）';
+    }
+    function refreshSlotHints(){
+      var n = ATTACH.filter(Boolean).length;
+      var hint = document.getElementById('attachhint');
+      if(hint) hint.textContent = '已設定 ' + n + ' / ' + MAX_SLOTS + ' 個附件。' +
+        (n ? '' : '未設定就唔會帶附件 —— 記者要自己開連結，成功率低。');
+    }
+    function buildSlots(){
+      var box = document.getElementById('attachSlots');
+      if(!box) return;
+      box.innerHTML = '';
+      ATTACH = new Array(MAX_SLOTS).fill(null);
+      for(var i = 0; i < MAX_SLOTS; i++){
+        var row = document.createElement('div');
+        row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 10px;' +
+          'border:1px solid #2a2a33;border-radius:8px;background:#0d0d10;font-size:14px';
+        var lab = document.createElement('span');
+        lab.textContent = slotLabel(i, null);
+        lab.style.cssText = 'flex:1 1 auto;color:#c9c9d4';
+        var inp = document.createElement('input');
+        inp.type = 'file';
+        inp.accept = '.pdf,.doc,.docx';
+        inp.style.cssText = 'flex:0 0 auto;max-width:190px;font-size:12.5px;color:#8f97ab';
+        inp.id = 'attachslot' + i;
+        var clr = document.createElement('button');
+        clr.type = 'button';
+        clr.textContent = '✕';
+        clr.className = 'ghost';
+        clr.style.cssText = 'flex:0 0 auto;padding:2px 8px;font-size:12px';
+        clr.onclick = function(){
+          ATTACH[i] = null; inp.value = '';
+          lab.textContent = slotLabel(i, null);
+          lab.style.color = '#c9c9d4';
+          refreshSlotHints();
         };
-        rd.readAsDataURL(f);
-      });
-      if(total > 8 * 1024 * 1024){
-        warn('⚠️ 附件合計 ' + Math.round(total/1024/1024) + ' MB，超過 8 MB。' +
-             '大部分記者信箱會拒收或者入垃圾箱，建議壓縮或改用下載連結。');
+        inp.addEventListener('change', function(){
+          var f = this.files && this.files[0];
+          if(!f){ ATTACH[i] = null; lab.textContent = slotLabel(i, null); refreshSlotHints(); return; }
+          if(f.size > 8 * 1024 * 1024){
+            warn('⚠️ 「' + f.name + '」' + Math.round(f.size/1024/1024) + ' MB，超過 8 MB，'
+              + '大部分記者信箱會拒收。建議壓縮或者改用下載連結。');
+          }
+          var rd = new FileReader();
+          rd.onload = function(){
+            ATTACH[i] = { name: f.name, mime: f.type || 'application/pdf',
+                          type: /\.(docx?|doc)$/i.test(f.name) ? 'docx' : 'pdf',
+                          b64: String(rd.result).split(',')[1] || '', size: f.size };
+            lab.textContent = slotLabel(i, f);
+            lab.style.color = '#7ddc9b';
+            refreshSlotHints();
+          };
+          rd.readAsDataURL(f);
+        });
+        row.appendChild(lab); row.appendChild(inp); row.appendChild(clr);
+        box.appendChild(row);
       }
-    });
+      refreshSlotHints();
+    }
 
     document.getElementById('photoslink').addEventListener('change', function(){
       checkPublic(this.value, 'photoshint', '高清相片連結');
@@ -3194,7 +3234,7 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
     }, true);
   }
   window.__fbRegisterAssets = function(cid){
-    var jobs = ATTACH.map(function(a){
+    var jobs = ATTACH.filter(Boolean).map(function(a){
       return api({action:'uploadasset', pin:PIN, campaign_id:cid, name:a.name, mime:a.mime,
                   type:a.type, b64:a.b64}).then(function(d){ return (d && d.ok) ? 'ok' : 'fail'; })
              .catch(function(){ return 'fail'; });
@@ -3211,7 +3251,7 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
     });
   };
 
-  injectFields(); guardText(); cardGuard(); registerAssets();
+  injectFields(); buildSlots(); guardText(); cardGuard(); registerAssets();
 })();
 </script>
 
