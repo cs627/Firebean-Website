@@ -198,7 +198,6 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
   .colttl{font-size:16.5px;font-weight:800;margin-bottom:11px}
 }
 
-
 /* 拖拉區 */
 .drop{position:relative;border:2px dashed #333a4a;border-radius:12px;padding:26px 14px;
   text-align:center;background:#0e1119;transition:.15s;cursor:pointer;min-height:132px;
@@ -276,7 +275,6 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
   .step .card.inner{padding:15px}
 }
 </style>
-
 
 <header class="fbhead">
   <div class="fblogo">FIRE<span>BEAN</span></div>
@@ -953,7 +951,6 @@ var ANGLE = {'飲食':'味道與性價比：招牌菜、食材來源、抵食程
   '教育':'教育價值','設計藝術':'創作理念與視覺語言',
   '品牌品味':'品牌故事與讀者共鳴'};
 var DESK = ['編輯部','编辑部','編輯'];
-
 
 // ── Social DM workbench ──────────────────────────────────────────────────────────────
 // Meta forbids API cold-DMs, so staff send by hand. What we CAN remove is the thinking and
@@ -3045,7 +3042,64 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
     f.id = 'epframe';
     f.setAttribute('sandbox', '');
     f.setAttribute('title', '最終電郵 HTML 預覽（未發送）');
-    f.srcdoc = d.html || '<!DOCTYPE html><html><body style="font:15px sans-serif;padding:20px">（後端未提供 HTML 版本）
+    f.srcdoc = d.html || '<!DOCTYPE html><html><body style="font:15px sans-serif;padding:20px">（後端未提供 HTML 版本）</body></html>';
+    var host = document.getElementById('ephtml');
+    if(host) host.appendChild(f);
+    epTab('text');
+  }
+  function epTab(which){
+    var pl = document.getElementById('epplain'), ht = document.getElementById('ephtml');
+    var bt = document.getElementById('eptext'), bh = document.getElementById('ephtmlb');
+    if(!pl || !ht || !bt || !bh) return;
+    var isHtml = (which === 'html');
+    pl.classList.toggle('hide', isHtml);
+    ht.classList.toggle('hide', !isHtml);
+    bt.classList.toggle('on', !isHtml);
+    bh.classList.toggle('on', isHtml);
+  }
+  var bt = document.getElementById('eptext');
+  if(bt) bt.onclick = function(){ epTab('text'); };
+  var bh = document.getElementById('ephtmlb');
+  if(bh) bh.onclick = function(){ epTab('html'); };
+
+  var EB = document.getElementById('emailprev');
+  if(EB) EB.onclick = function(){
+    if(!state || !state.analysis){ showErr('請先分析文件，然後才預覽最終電郵。'); return; }
+    var r0 = (state.recipients || [])[0];
+    if(!r0){ showErr('未有收件人 —— 請先按「開始 AI 分析 →」。'); return; }
+    var box = document.getElementById('eprevbox');
+    var body = document.getElementById('epbody');
+    if(box) box.classList.remove('hide');
+    if(body) body.innerHTML = '<div class="epmeta" style="color:#8a90a2">正在生成最終電郵…</div>';
+    EB.disabled = true;
+    var oldTxt = EB.innerHTML;
+    call({ action:'previewemail', pin:PIN,
+           analysis: state.analysis,
+           objective: objective(), mode: objective(),
+           press_text: ($('#text') || {}).value || '',
+      press_text_en: (state && state.press_text_en) || '',
+           release_url: releaseLink(),
+           recipient: { outlet: r0.outlet, name: r0.name, email: r0.email, lang: r0.lang } })
+      .then(function(d){
+        EB.disabled = false;
+        if(!d || !d.ok){
+          if(body) body.innerHTML = '<div class="epmeta" style="color:#ff9090">生成失敗：'
+            + e((d && d.error) || '未知') + '</div>';
+          return;
+        }
+        EP.d = d;
+        paintPreview(r0);
+      })
+      .catch(function(err){
+        EB.disabled = false; EB.innerHTML = oldTxt;
+        if(body) body.innerHTML = '<div class="epmeta" style="color:#ff9090">生成失敗：'
+          + e(err.message) + '</div>';
+      });
+  };
+})();
+</script>
+
+
 <!-- ═══ Step 01 補强：附件 / 高清相片 / 內容必填 / 卡片大小 / Drive 連結檢查 ═══ -->
 <style>
 #fbwarn{margin:8px 0 0;padding:9px 11px;border-radius:8px;font-size:13px;line-height:1.6;
@@ -3267,65 +3321,6 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
   guardText(); cardGuard(); registerAssets();
 })();
 </script>
-
-</body></html>';
-    var host = document.getElementById('ephtml');
-    if(host) host.appendChild(f);
-    epTab('text');
-  }
-  function epTab(which){
-    var pl = document.getElementById('epplain'), ht = document.getElementById('ephtml');
-    var bt = document.getElementById('eptext'), bh = document.getElementById('ephtmlb');
-    if(!pl || !ht || !bt || !bh) return;
-    var isHtml = (which === 'html');
-    pl.classList.toggle('hide', isHtml);
-    ht.classList.toggle('hide', !isHtml);
-    bt.classList.toggle('on', !isHtml);
-    bh.classList.toggle('on', isHtml);
-  }
-  var bt = document.getElementById('eptext');
-  if(bt) bt.onclick = function(){ epTab('text'); };
-  var bh = document.getElementById('ephtmlb');
-  if(bh) bh.onclick = function(){ epTab('html'); };
-
-  var EB = document.getElementById('emailprev');
-  if(EB) EB.onclick = function(){
-    if(!state || !state.analysis){ showErr('請先分析文件，然後才預覽最終電郵。'); return; }
-    var r0 = (state.recipients || [])[0];
-    if(!r0){ showErr('未有收件人 —— 請先按「開始 AI 分析 →」。'); return; }
-    var box = document.getElementById('eprevbox');
-    var body = document.getElementById('epbody');
-    if(box) box.classList.remove('hide');
-    if(body) body.innerHTML = '<div class="epmeta" style="color:#8a90a2">正在生成最終電郵…</div>';
-    EB.disabled = true;
-    var oldTxt = EB.innerHTML;
-    call({ action:'previewemail', pin:PIN,
-           analysis: state.analysis,
-           objective: objective(), mode: objective(),
-           press_text: ($('#text') || {}).value || '',
-      press_text_en: (state && state.press_text_en) || '',
-           release_url: releaseLink(),
-           recipient: { outlet: r0.outlet, name: r0.name, email: r0.email, lang: r0.lang } })
-      .then(function(d){
-        EB.disabled = false;
-        if(!d || !d.ok){
-          if(body) body.innerHTML = '<div class="epmeta" style="color:#ff9090">生成失敗：'
-            + e((d && d.error) || '未知') + '</div>';
-          return;
-        }
-        EP.d = d;
-        paintPreview(r0);
-      })
-      .catch(function(err){
-        EB.disabled = false; EB.innerHTML = oldTxt;
-        if(body) body.innerHTML = '<div class="epmeta" style="color:#ff9090">生成失敗：'
-          + e(err.message) + '</div>';
-      });
-  };
-})();
-</script>
-
 </body>
 </html>
-
 
