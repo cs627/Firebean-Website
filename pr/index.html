@@ -314,17 +314,19 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
     <div class="grid3">
       <!-- 左：文件 -->
       <div class="col">
-        <div class="colttl">新聞稿文件</div>
-        <div class="drop" id="dropzone">
-          <div class="dropico">⬆️</div>
-          <div class="droptxt">拖放檔案到此<br><span>或按此選擇</span></div>
-          <div class="dropext">PDF · Word (.docx) · TXT · MD</div>
-          <input type="file" id="file" accept=".pdf,.docx,.txt,.md" multiple
-                 style="position:absolute;inset:0;opacity:0;cursor:pointer">
+        <div class="colttl">新聞稿附件（最多 5 個 · PDF／Word，會附入每一封電郵）</div>
+        <div id="attachSlots" style="display:grid;grid-template-columns:1fr;gap:8px"></div>
+        <div class="kithint" id="attachhint"></div>
+        <button class="ghost" id="extracttext" type="button" style="margin-top:8px">
+          📄 由附件 1 抽取文字填入新聞稿內容
+        </button>
+        <!-- 舊「新聞稿文件」抽取欄保留為隱藏，避免現有抽取程式搵唔到元素 -->
+        <div class="hide">
+          <input type="file" id="file" accept=".pdf,.docx,.txt,.md" multiple>
+          <div id="flist" class="filelist"></div>
+          <div id="fstat" class="filemeta"></div>
+          <div id="docprev" class="preview"></div>
         </div>
-        <div id="flist" class="filelist"></div>
-        <div id="fstat" class="filemeta"></div>
-        <div id="docprev" class="preview"></div>
       </div>
 
       <!-- 中：文字 -->
@@ -333,12 +335,11 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
         <textarea id="text" class="bigtext"
           placeholder="直接貼上新聞稿／活動資料全文…&#10;&#10;例：&#10;Outback Steakhouse 夏日炭烤企劃發佈會&#10;日期：2027年1月15日&#10;時間：下午3時&#10;地點：銅鑼灣分店&#10;內容：…"></textarea>
         <div class="counter"><span id="charcount">0</span> 字</div>
-        <div class="kitrow">
-          <label for="kitlink">媒體資料包下載連結（Google Drive，選填）</label>
-          <input id="kitlink" type="url" spellcheck="false"
-                 placeholder="https://drive.google.com/…">
-          <div class="kithint">貼上已上載嘅 PDF／資料包 Drive 連結。呢條連結會原封不動放入電郵同 DM，
-            只影響「下載」位置，唔會改動新聞稿任何文字。</div>
+        <div class="kitrow" id="photosRow">
+          <label for="photoslink">高清相片下載連結（選填）</label>
+          <input id="photoslink" type="url" spellcheck="false"
+                 placeholder="https://drive.google.com/drive/folders/…">
+          <div class="kithint" id="photoshint">會放喺電郵最底，記者一按就下載原相（印刷用）。</div>
         </div>
       </div>
 
@@ -1139,9 +1140,9 @@ function releaseLink(){
   // A Drive link the team already published always wins: that file is the media kit the
   // journalist should download, and the email only ever points at it. The auto-published
   // release page is a fallback for when nobody pasted one.
-  var manual = ($('#kitlink') || {}).value || '';
-  manual = String(manual).trim();
-  if(manual) return manual;
+  // 「媒體資料包下載連結」欄已移除（Dickson 2027-01-01）；改用自動發佈嘅新聞稿頁連結，
+  // 高清相片另外由 Step01 嘅相片連結欄處理。
+
   var r = state && state.release;
   if(!r) return '';
   return (SHORTLINK_LIVE && r.short) ? r.short : (r.url || r.link || '');
@@ -3197,7 +3198,7 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
           rd.onload = function(){
             ATTACH[i] = { name: f.name, mime: f.type || 'application/pdf',
                           type: /\.(docx?|doc)$/i.test(f.name) ? 'docx' : 'pdf',
-                          b64: String(rd.result).split(',')[1] || '', size: f.size };
+                          b64: String(rd.result).split(',')[1] || '', size: f.size, file: f };
             updateSlot(i, f);
             refreshSlotHints();
           };
@@ -3210,30 +3211,88 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
     }
 
 
-  function injectFields(){
-    var anchor = document.querySelector('.kitrow');
-    if(!anchor || document.getElementById('attachRow')) return;
-    var wrap = document.createElement('div');
-    wrap.innerHTML =
-      '<div class="kitrow" id="attachRow">' +
-        '<label>新聞稿附件（最多 5 個 · PDF／Word，會附入每一封電郵）</label>' +
-        '<div id="attachSlots" style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px"></div>' +
-        '<div class="kithint" id="attachhint">每個位置一個檔案，一眼睇到有幾個。' +
-          '上載後存入「活動附件」，發送時自動附上，唔需要每次重新揀。</div>' +
-      '</div>' +
-      '<div class="kitrow" id="photosRow">' +
-        '<label for="photoslink">高清相片下載連結（選填）</label>' +
-        '<input id="photoslink" type="url" spellcheck="false" ' +
-          'placeholder="https://drive.google.com/drive/folders/…">' +
-        '<div class="kithint" id="photoshint">會放喺電郵最底，記者一按就下載原相（印刷用）。</div>' +
-      '</div>';
-
-    anchor.parentNode.insertBefore(wrap, anchor.nextSibling);   // 插唔插入都靠呢一句，唔好漏
-
-    document.getElementById('photoslink').addEventListener('change', function(){
-      checkPublic(this.value, 'photoshint', '高清相片連結');
-    });
+  /* markup 已經直接寫喺 Step01（左欄 5 個附件位置、中欄高清相片連結），
+     呢度只負責填格同綁事件；watchdog 處理頁面 re-render。 */
+  function bindPhotos(){
+    var el = document.getElementById('photoslink');
+    if(!el || el.__bound) return;
+    el.__bound = true;
+    el.addEventListener('change', function(){ checkPublic(this.value, 'photoshint', '高清相片連結'); });
   }
+
+  function slotLabel(i, f){
+      var num = i + 1;
+      if(!f) return '附件 ' + num + '：未設定（撳一下揀檔）';
+      var kb = Math.round(f.size / 1024);
+      return '附件 ' + num + '：' + f.name + '（' + kb + ' KB）';
+    }
+    function updateSlot(i, f){
+      var row = document.getElementById('attachslotrow' + i);
+      if(!row) return;
+      var lab = row.querySelector('.slotlabel');
+      if(!lab) return;
+      lab.textContent = slotLabel(i, f);
+      lab.style.color = f ? '#7ddc9b' : '#c9c9d4';
+    }
+    function refreshSlotHints(){
+      var n = ATTACH.filter(Boolean).length;
+      var hint = document.getElementById('attachhint');
+      if(hint) hint.textContent = '已設定 ' + n + ' / ' + MAX_SLOTS + ' 個附件。' +
+        (n ? '' : '未設定就唔會帶附件 —— 記者要自己開連結，成功率低。');
+    }
+    function buildSlots(){
+      var box = document.getElementById('attachSlots');
+      if(!box) return;
+      box.innerHTML = '';
+      ATTACH = new Array(MAX_SLOTS).fill(null);
+      ATTACH = new Array(MAX_SLOTS).fill(null);
+      for(let i = 0; i < MAX_SLOTS; i++){   // 必須 let：var 會被迴圈共用，事件入到最後一格（實測過）
+        var row = document.createElement('div');
+        row.id = 'attachslotrow' + i;
+        row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 10px;' +
+          'border:1px solid #2a2a33;border-radius:8px;background:#0d0d10;font-size:14px';
+        var lab = document.createElement('span');
+        lab.className = 'slotlabel';
+        lab.textContent = slotLabel(i, null);
+        lab.style.cssText = 'flex:1 1 auto;color:#c9c9d4';
+        var inp = document.createElement('input');
+        inp.type = 'file';
+        inp.accept = '.pdf,.doc,.docx';
+        inp.style.cssText = 'flex:0 0 auto;max-width:190px;font-size:12.5px;color:#8f97ab';
+        inp.id = 'attachslot' + i;
+        var clr = document.createElement('button');
+        clr.type = 'button';
+        clr.textContent = '✕';
+        clr.className = 'ghost';
+        clr.style.cssText = 'flex:0 0 auto;padding:2px 8px;font-size:12px';
+        clr.onclick = function(){
+          ATTACH[i] = null; inp.value = '';
+          updateSlot(i, null);
+          refreshSlotHints();
+        };
+        inp.addEventListener('change', function(){
+          var f = this.files && this.files[0];
+          if(!f){ ATTACH[i] = null; updateSlot(i, null); refreshSlotHints(); return; }
+          if(f.size > 8 * 1024 * 1024){
+            warn('⚠️ 「' + f.name + '」' + Math.round(f.size/1024/1024) + ' MB，超過 8 MB，'
+              + '大部分記者信箱會拒收。建議壓縮或者改用下載連結。');
+          }
+          var rd = new FileReader();
+          rd.onload = function(){
+            ATTACH[i] = { name: f.name, mime: f.type || 'application/pdf',
+                          type: /\.(docx?|doc)$/i.test(f.name) ? 'docx' : 'pdf',
+                          b64: String(rd.result).split(',')[1] || '', size: f.size };
+            updateSlot(i, f);
+            refreshSlotHints();
+          };
+          rd.readAsDataURL(f);
+        });
+        row.appendChild(lab); row.appendChild(inp); row.appendChild(clr);
+        box.appendChild(row);
+      }
+      refreshSlotHints();
+    }
+
 
   /* ── 5) Drive 連結公開檢查 ── */
   function checkPublic(url, hintId, label){
@@ -3320,14 +3379,38 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
   /* 頁面本身會 re-render 步驟容器，注入嘅元素會被洗走。所以用 watchdog 補返，
      唔係只喺載入時插一次。 */
   function ensureSlots(){
-    injectFields();
     var box = document.getElementById('attachSlots');
     if(box && !box.children.length) buildSlots();
     refreshSlotHints();
+    bindPhotos();
+  }
+  function bindExtract(){
+    var b = document.getElementById('extracttext');
+    if(!b || b.__bound) return;
+    b.__bound = true;
+    b.addEventListener('click', function(){
+      var a = ATTACH.filter(Boolean)[0];
+      if(!a || !a.file){
+        warn('⚠️ 附件 1 未有檔案。請先喺「新聞稿附件」第一格揀一個 PDF／Word，再按呢個掣。');
+        return;
+      }
+      var ta = document.getElementById('text');
+      var btn = this; btn.disabled = true; btn.textContent = '📄 抽取中…';
+      var run = /\.pdf$/i.test(a.name) ? readPdf(a.file) : readDocx(a.file);
+      run.then(function(t){
+        t = (t || '').trim();
+        if(!t){ warn('⚠️ 抽取唔到文字（可能係圖片版 PDF）。請直接貼上新聞稿內容。'); }
+        else if(ta){ ta.value = t; }
+        btn.disabled = false; btn.textContent = '📄 由附件 1 抽取文字填入新聞稿內容';
+      }).catch(function(e){
+        btn.disabled = false; btn.textContent = '📄 由附件 1 抽取文字填入新聞稿內容';
+        warn('⚠️ 抽取失敗：' + e.message + '。請直接貼上新聞稿內容。');
+      });
+    });
   }
   ensureSlots();
   setInterval(ensureSlots, 1500);
-  guardText(); cardGuard(); registerAssets();
+  guardText(); cardGuard(); registerAssets(); bindExtract();
 })();
 </script>
 </body>
