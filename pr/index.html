@@ -44,7 +44,7 @@ th{color:var(--dim);font-size:17.2px;text-transform:uppercase;letter-spacing:.5p
 .pill.hot{background:var(--red);color:#fff;font-weight:600}
 pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:13px;
     font:12px/1.6 ui-monospace,Menlo,monospace;color:#cfcfd8;white-space:pre-wrap;
-    word-break:break-word;max-height:320px;overflow:auto}
+    word-break:break-word;max-height:none;overflow:visible}
 .row{display:flex;gap:11px;align-items:center;flex-wrap:wrap}
 .err{background:#1a1414;border-left:3px solid var(--red);padding:11px 15px;
      border-radius:0 8px 8px 0;font-size:16.2px;margin-bottom:14px}
@@ -59,7 +59,7 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
 .gbox p{color:var(--dim);font-size:16.2px;margin:0 0 22px}
 #gpw{text-align:center;font-size:22px;letter-spacing:11px;padding:13px;font-weight:700}
 #gerr{color:#ff8b80;font-size:15.6px;min-height:20px;margin-top:11px}
-#glockbtn{position:fixed;bottom:16px;right:16px;background:#26262e;color:#c9c9d4;
+#glockbtn{position:fixed;bottom:10px;right:10px;z-index:900;font-size:12px;padding:5px 9px;box-shadow:0 2px 8px rgba(0,0,0,.5);background:#26262e;color:#c9c9d4;
           padding:8px 13px;border-radius:9px;font-size:16.2px;z-index:50;border:0;cursor:pointer}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid #fff4;
      border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
@@ -427,7 +427,7 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
       </div>
       <div class="card inner">
         <div id="enstat" class="aihint" style="margin-bottom:8px"></div>
-        <pre id="enpre" style="white-space:pre-wrap;line-height:1.8;font-size:15px;margin:0"></pre>
+        <pre id="enpre" style="white-space:pre-wrap;line-height:1.8;font-size:15px;margin:0;max-height:none;overflow:visible;background:#0d0d10;border:1px solid #2a2a33;border-radius:10px;padding:13px;word-break:break-word"></pre>
         <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
           <button class="ghost" id="enedit" type="button">✏️ 修改英文版</button>
           <button class="ghost" id="enregen" type="button">🔁 重新翻譯</button>
