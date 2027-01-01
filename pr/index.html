@@ -3285,6 +3285,33 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
       st.insertBefore(box, st.firstChild);
     });
   }
+  /* STEP 2/3/4 要 STEP 1 分析完先解鎖（唔係失蹤）。未解鎖時喺 STEP 1 下面
+     列出鎖住嘅步驟，令同事一眼知流程仲有幾步。 */
+  function paintLocked(){
+    var c2 = document.getElementById('c2');
+    var c1 = document.getElementById('c1');
+    if(!c2 || !c1) return;
+    var locked = c2.classList.contains('hide');
+    var card = document.getElementById('lockedsteps');
+    if(!locked){
+      if(card) card.remove();
+      return;
+    }
+    if(card) return;
+    card = document.createElement('div');
+    card.id = 'lockedsteps';
+    card.style.cssText = 'margin:16px 0 0;padding:12px 14px;border:1px dashed #3a3a46;' +
+      'border-radius:10px;background:#0b0b0e';
+    card.innerHTML =
+      '<div style="font-size:14px;color:#8f97ab;margin-bottom:8px">' +
+      '🔒 以下步驟完成 STEP 1 後自動解鎖（唔係冇咗）</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<span class="pb"><b>STEP 2</b> 核對 AI 分析 ＋ 揀媒體</span>' +
+      '<span class="pb"><b>STEP 3</b> 填測試電郵 → 預覽 → 逐封發送</span>' +
+      '<span class="pb"><b>STEP 4</b> 社交平台 DM 跟進</span></div>';
+    c1.appendChild(card);
+  }
+
   function paintProcBar(){
     var host = document.querySelector('#c1');
     if(!host || document.getElementById('procbar')) return;
@@ -3467,6 +3494,7 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
   function ensureSlots(){
     paintStepTitles();
     paintProcBar();
+    paintLocked();
     var box = document.getElementById('attachSlots');
     if(box && !box.children.length) buildSlots();
     refreshSlotHints();
