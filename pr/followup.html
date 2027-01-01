@@ -29,6 +29,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
 /* Layout */
 .wrap{max-width:1320px;margin:0 auto;padding:20px 16px;width:100%}
 @media(min-width:1500px){.wrap{max-width:1540px;padding:22px 24px}}
+@media(min-width:1200px){.wrap{max-width:none;padding:20px 26px}}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
       margin-bottom:16px}
@@ -137,7 +138,8 @@ table.follow-tbl tr:hover td{background:#141722}
         ③ 電郵可斷行 ④ 表格貼滿容器，唔再固定最小寬 */
 /* 用 fixed layout + 百分比欄寬：表格永遠唔會超出容器，唔需要左右滑 */
 .tbl-wrap table{width:100%;table-layout:fixed;border-collapse:collapse}
-.tbl-wrap td, .tbl-wrap th{overflow:hidden;text-overflow:ellipsis;word-break:break-word;vertical-align:top}
+.tbl-wrap td, .tbl-wrap th{word-break:break-word;overflow-wrap:anywhere;vertical-align:top;
+  white-space:normal;overflow:visible}
 /* 8 欄（≤1500px 收起 Email 時間、缺口原因） */
 @media (max-width:1500px){
   .tbl-wrap th:nth-child(1), .tbl-wrap td:nth-child(1){width:15%}
