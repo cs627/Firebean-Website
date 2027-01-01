@@ -130,6 +130,29 @@ table.follow-tbl tr:hover td{background:#141722}
   .act-bar{flex-direction:column;align-items:stretch}
   .act-bar .btn{justify-content:center}
 }
+
+/* ── 表格善用空間：唔再要人左右滑去睇右邊欄 ─────────────────────────
+   原本 10 欄最小寬度合計 ~955px + padding，視窗細過 1300 就會切走右邊。
+   做法：① 縮窄最小寬度 ② 窄螢幕收起「Email 時間」「缺口原因」（次要） 
+        ③ 電郵可斷行 ④ 表格貼滿容器，唔再固定最小寬 */
+.tbl-wrap table{width:100%;table-layout:auto}
+.tbl-wrap td, .tbl-wrap th{padding:8px 9px}
+.tbl-wrap td:nth-child(3){word-break:break-all;font-size:12px}
+.tbl-wrap table th{font-size:11.5px;letter-spacing:0}
+@media (max-width:1500px){
+  .tbl-wrap table th:nth-child(5), .tbl-wrap table td:nth-child(5),
+  .tbl-wrap table th:nth-child(9), .tbl-wrap table td:nth-child(9){display:none}
+}
+@media (max-width:1100px){
+  .tbl-wrap table th:nth-child(2), .tbl-wrap table td:nth-child(2),
+  .tbl-wrap table th:nth-child(8), .tbl-wrap table td:nth-child(8){display:none}
+  .tbl-wrap table th, .tbl-wrap td{font-size:11.5px}
+}
+/* 有需要仍然可以滑，但滑軸要明顯（深色主題） */
+.tbl-wrap{scrollbar-width:thin;scrollbar-color:#3a3a46 transparent}
+.tbl-wrap::-webkit-scrollbar{height:9px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:#3a3a46;border-radius:5px}
+.tbl-wrap::-webkit-scrollbar-track{background:transparent}
 </style>
 </head>
 <body>
@@ -278,14 +301,14 @@ table.follow-tbl tr:hover td{background:#141722}
           <tr>
             <th style="min-width:100px">媒體</th>
             <th style="min-width:75px">記者</th>
-            <th style="min-width:130px">Email</th>
+            <th style="min-width:110px">Email</th>
             <th style="min-width:75px">Email 狀態</th>
-            <th style="min-width:100px">Email 時間</th>
+            <th style="min-width:80px">Email 時間</th>
             <th style="min-width:90px">IG</th>
             <th style="min-width:90px">FB</th>
             <th style="min-width:75px">建議行動</th>
-            <th style="min-width:80px">缺口原因</th>
-            <th style="min-width:140px">操作 / 連結</th>
+            <th style="min-width:70px">缺口原因</th>
+            <th style="min-width:120px">操作 / 連結</th>
           </tr>
         </thead>
         <tbody id="tblBody">
