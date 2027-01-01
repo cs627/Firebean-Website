@@ -3142,6 +3142,14 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
       var kb = Math.round(f.size / 1024);
       return '附件 ' + num + '：' + f.name + '（' + kb + ' KB）';
     }
+    function updateSlot(i, f){
+      var row = document.getElementById('attachslotrow' + i);
+      if(!row) return;
+      var lab = row.querySelector('.slotlabel');
+      if(!lab) return;
+      lab.textContent = slotLabel(i, f);
+      lab.style.color = f ? '#7ddc9b' : '#c9c9d4';
+    }
     function refreshSlotHints(){
       var n = ATTACH.filter(Boolean).length;
       var hint = document.getElementById('attachhint');
@@ -3153,11 +3161,14 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
       if(!box) return;
       box.innerHTML = '';
       ATTACH = new Array(MAX_SLOTS).fill(null);
+      ATTACH = new Array(MAX_SLOTS).fill(null);
       for(let i = 0; i < MAX_SLOTS; i++){   // 必須 let：var 會被迴圈共用，事件入到最後一格（實測過）
         var row = document.createElement('div');
+        row.id = 'attachslotrow' + i;
         row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 10px;' +
           'border:1px solid #2a2a33;border-radius:8px;background:#0d0d10;font-size:14px';
         var lab = document.createElement('span');
+        lab.className = 'slotlabel';
         lab.textContent = slotLabel(i, null);
         lab.style.cssText = 'flex:1 1 auto;color:#c9c9d4';
         var inp = document.createElement('input');
@@ -3172,13 +3183,12 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
         clr.style.cssText = 'flex:0 0 auto;padding:2px 8px;font-size:12px';
         clr.onclick = function(){
           ATTACH[i] = null; inp.value = '';
-          lab.textContent = slotLabel(i, null);
-          lab.style.color = '#c9c9d4';
+          updateSlot(i, null);
           refreshSlotHints();
         };
         inp.addEventListener('change', function(){
           var f = this.files && this.files[0];
-          if(!f){ ATTACH[i] = null; lab.textContent = slotLabel(i, null); refreshSlotHints(); return; }
+          if(!f){ ATTACH[i] = null; updateSlot(i, null); refreshSlotHints(); return; }
           if(f.size > 8 * 1024 * 1024){
             warn('⚠️ 「' + f.name + '」' + Math.round(f.size/1024/1024) + ' MB，超過 8 MB，'
               + '大部分記者信箱會拒收。建議壓縮或者改用下載連結。');
@@ -3188,8 +3198,7 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
             ATTACH[i] = { name: f.name, mime: f.type || 'application/pdf',
                           type: /\.(docx?|doc)$/i.test(f.name) ? 'docx' : 'pdf',
                           b64: String(rd.result).split(',')[1] || '', size: f.size };
-            lab.textContent = slotLabel(i, f);
-            lab.style.color = '#7ddc9b';
+            updateSlot(i, f);
             refreshSlotHints();
           };
           rd.readAsDataURL(f);
