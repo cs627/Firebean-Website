@@ -218,6 +218,14 @@ table.follow-tbl tr:hover td{background:#141722}
         <span>FB 未做</span>
         <span class="tab-badge" id="badge-fb">317</span>
       </button>
+      <button class="tab-btn" data-gap="dm_done">
+        <span>✅ 已 DM</span>
+        <span class="tab-badge" id="badge-dm-done">0</span>
+      </button>
+      <button class="tab-btn" data-gap="email_done">
+        <span>✅ 已發電郵</span>
+        <span class="tab-badge" id="badge-email-done">0</span>
+      </button>
       <button class="tab-btn" data-gap="all">
         <span>三者都未做</span>
         <span class="tab-badge" id="badge-all">285</span>
@@ -678,6 +686,11 @@ function renderData(data){
   $('#badge-ig').textContent = st.missing_dm || 0;
   $('#badge-fb').textContent = st.missing_email || 0;
   $('#badge-all').textContent = st.missing_all || 0;
+  var rr = data.rows || [];
+  var dmDone = rr.filter(function(r){ return r.ig_dm_at || r.fb_dm_at; }).length;
+  var emDone = rr.filter(function(r){ return r.email_state === '已發'; }).length;
+  var b1 = document.getElementById('badge-dm-done'); if(b1) b1.textContent = dmDone;
+  var b2 = document.getElementById('badge-email-done'); if(b2) b2.textContent = emDone;
 
   filterAndRenderTable();
 }
@@ -695,6 +708,8 @@ function filterAndRenderTable(){
     if(currentGapTab === 'ig' && r.ig_dm_at) return false;
     if(currentGapTab === 'fb' && r.fb_dm_at) return false;
     if(currentGapTab === 'all' && (r.email_state === '已發' || r.ig_dm_at || r.fb_dm_at)) return false;
+    if(currentGapTab === 'dm_done'){ if(!(r.ig_dm_at || r.fb_dm_at)) return false; }
+    if(currentGapTab === 'email_done'){ if(r.email_state !== '已發') return false; }
 
     // Dropdown filters
     if(typeVal && r.media_type !== typeVal) return false;
