@@ -532,7 +532,17 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
           <button id="aiprev" class="ghost" type="button">👁 預覽 AI 度身草稿（前 4 位）</button>
           <button id="emailprev" class="ghost icobtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M2.5 7.5 12 13.5 21.5 7.5"/></svg>預覽最終電郵（唔會發送）</button>
           <div id="sendprog" class="hide"></div>
-          <button id="sendpreview" class="ghost" type="button">📨 寄預覽畀內部（中英兩版）</button>
+          <div id="previewrow" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;width:100%">
+            <label for="previewto" style="font-size:13.5px;color:#c9c9d4;flex:0 0 auto">
+              測試／預覽電郵（可多個，逗號分隔）
+            </label>
+            <input id="previewto" type="text" spellcheck="false"
+                   style="flex:1 1 260px;min-width:200px;padding:9px 11px;border-radius:8px;
+                          border:1px solid #2a2a33;background:#0d0d10;color:#dfe3ee;font-size:14px"
+                   value="pr@firebean.net, dickson@firebean.net"
+                   placeholder="例：pr@firebean.net, dickson@firebean.net">
+            <button id="sendpreview" class="ghost" type="button">📨 寄預覽畀內部（中英兩版）</button>
+          </div>
           <button id="send" class="bigbtn">確認發送</button>
           <button class="ghost" id="again" type="button">重新開始</button>
         </div>
@@ -923,9 +933,14 @@ $('#sendpreview').onclick = function(){
   var obj = (document.querySelector('#objinvite') && document.querySelector('#objinvite').checked)
             ? 'invite' : 'release';
   b.disabled = true; b.textContent = '📨 寄出預覽…';
+  var toBox = document.getElementById('previewto');
+  var to = ((toBox && toBox.value) || '').trim();
+  if(!to){ showErr('請先填測試／預覽電郵（一個或多個，逗號分隔）。'); if(toBox) toBox.focus(); return; }
+  if(!/@/.test(to)){ showErr('測試電郵格式唔正確：' + to); return; }
   api('POST', { action:'preview', pin:PIN, press_text: zh,
                 press_text_en: (state && state.press_text_en) || '',
                 campaign_id: (state && state.campaign_id) || '',
+                preview_to: to,
                 objective: obj, operator: 'portal' })
     .then(function(d){
       b.disabled = false; b.textContent = '📨 寄預覽畀內部（中英兩版）';
