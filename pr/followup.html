@@ -135,7 +135,29 @@ table.follow-tbl tr:hover td{background:#141722}
    原本 10 欄最小寬度合計 ~955px + padding，視窗細過 1300 就會切走右邊。
    做法：① 縮窄最小寬度 ② 窄螢幕收起「Email 時間」「缺口原因」（次要） 
         ③ 電郵可斷行 ④ 表格貼滿容器，唔再固定最小寬 */
-.tbl-wrap table{width:100%;table-layout:auto}
+/* 用 fixed layout + 百分比欄寬：表格永遠唔會超出容器，唔需要左右滑 */
+.tbl-wrap table{width:100%;table-layout:fixed;border-collapse:collapse}
+.tbl-wrap td, .tbl-wrap th{overflow:hidden;text-overflow:ellipsis;word-break:break-word;vertical-align:top}
+/* 8 欄（≤1500px 收起 Email 時間、缺口原因） */
+@media (max-width:1500px){
+  .tbl-wrap th:nth-child(1), .tbl-wrap td:nth-child(1){width:15%}
+  .tbl-wrap th:nth-child(2), .tbl-wrap td:nth-child(2){width:9%}
+  .tbl-wrap th:nth-child(3), .tbl-wrap td:nth-child(3){width:16%}
+  .tbl-wrap th:nth-child(4), .tbl-wrap td:nth-child(4){width:8%}
+  .tbl-wrap th:nth-child(6), .tbl-wrap td:nth-child(6){width:11%}
+  .tbl-wrap th:nth-child(7), .tbl-wrap td:nth-child(7){width:11%}
+  .tbl-wrap th:nth-child(8), .tbl-wrap td:nth-child(8){width:9%}
+  .tbl-wrap th:nth-child(10), .tbl-wrap td:nth-child(10){width:21%}
+}
+/* 6 欄（≤1100px 再收起 記者、建議行動） */
+@media (max-width:1100px){
+  .tbl-wrap th:nth-child(1), .tbl-wrap td:nth-child(1){width:19%}
+  .tbl-wrap th:nth-child(3), .tbl-wrap td:nth-child(3){width:21%}
+  .tbl-wrap th:nth-child(4), .tbl-wrap td:nth-child(4){width:11%}
+  .tbl-wrap th:nth-child(6), .tbl-wrap td:nth-child(6){width:12%}
+  .tbl-wrap th:nth-child(7), .tbl-wrap td:nth-child(7){width:12%}
+  .tbl-wrap th:nth-child(10), .tbl-wrap td:nth-child(10){width:25%}
+}
 .tbl-wrap td, .tbl-wrap th{padding:8px 9px}
 .tbl-wrap td:nth-child(3){word-break:break-all;font-size:12px}
 .tbl-wrap table th{font-size:11.5px;letter-spacing:0}
