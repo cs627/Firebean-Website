@@ -382,33 +382,8 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
       </div>
     </div>
 
-    <!-- AI 優化 / 翻譯 -->
-    <div class="airow">
-      <div class="airowhead">
-        <span class="aibadge">AI</span>
-        <strong>改寫 / 翻譯新聞稿</strong>
-        <span class="aihint">AI 只會改文筆，唔會改任何事實（日期、地點、價錢、人名全部保留）</span>
-      </div>
-      <div class="aiinstr">
-        <label for="aiinstr">📝 AI 指示 / 要求（選填）—— 話佢知你想點改</label>
-        <textarea id="aiinstr" rows="2" placeholder="例：突出飲食角度、語氣正式啲、針對生活版記者、不要太 hard sell、加入可持續發展角度、重點寫主廚背景…"></textarea>
-      </div>
-      <div class="aibtnrow">
-        <button class="ghost ai-btn" data-mode="en" type="button">🇬🇧 翻譯成英文（英文媒體收此版）</button>
-        <button class="ghost ai-btn" data-mode="zh" type="button">🀄 翻譯成繁體中文</button>
-        <span id="aistat" class="aihint"></span>
-      </div>
-      <div id="aiout" class="aiout hide">
-        <div class="aiouthead">
-          <span id="aioutnote"></span>
-          <span style="flex:1"></span>
-          <button class="ghost" id="aiuse" type="button" style="font-size:15.0px;padding:6px 12px">↩ 套用到新聞稿</button>
-          <button class="ghost" id="aiclear" type="button" style="font-size:15.0px;padding:6px 12px">✕ 關閉</button>
-        </div>
-        <pre id="aitext"></pre>
-      </div>
-    </div>
-
+    <!-- 新聞稿由 PR 自己準備好：Step 01 唔再提供改寫／指示框。
+         翻譯只保留喺 Step 02（英文版自動、繁體中文版一按），避免有人喺提交前改動原稿。 -->
     <!-- 媒體類型 -->
     <div class="beatrow">
       <div class="colttl" style="margin-bottom:9px">🏷 媒體類型（可選多個；留空 = 由 AI 判斷）</div>
@@ -453,10 +428,12 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
         <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
           <button class="ghost" id="enedit" type="button">✏️ 修改英文版</button>
           <button class="ghost" id="enregen" type="button">🔁 重新翻譯</button>
+          <button class="ghost" id="zhmake" type="button">🀄 產生繁體中文版（來源係英文／簡體才需要）</button>
           <span id="eneditnote" class="aihint"></span>
         </div>
         <textarea id="entext" class="hide" rows="14" spellcheck="false"
           style="width:100%;margin-top:10px;font-size:15px;line-height:1.7"></textarea>
+        <div id="zhstat" class="aihint" style="margin-top:10px"></div>
       </div>
     </div>
 
@@ -1249,6 +1226,45 @@ function makeEnglish(zh){
       state.press_text_en = '';
       if(box) box.textContent = '✗ 自動翻譯失敗（' + e.message + '）—— 英文媒體會收到中文版。';
     });
+}
+
+/* 繁體中文版：只有來源係英文／簡體稿時才需要。純翻譯，唔加指示、唔改事實。 */
+function wireZhMake(){
+  var b = document.getElementById('zhmake');
+  if(!b || b.__bound) return;
+  b.__bound = true;
+  b.addEventListener('click', function(){
+    var src = (state && state.press_text) || ((document.getElementById('text') || {}).value || '');
+    if(!src || src.trim().length < 40){
+      var st = document.getElementById('zhstat');
+      if(st) st.textContent = '冇原文，無法翻譯。請先喺 Step 01 貼上新聞稿並按分析。';
+      return;
+    }
+    var st = document.getElementById('zhstat');
+    if(st) st.textContent = '繁體中文版：翻譯中…';
+    b.disabled = true;
+    api('POST', { action:'enhance', pin:PIN, text: src, mode:'zh', instruction:'' })
+      .then(function(d){
+        b.disabled = false;
+        if(!d || !d.ok){
+          if(st) st.textContent = '繁體中文版：✗ ' + ((d && d.error) || '失敗');
+          return;
+        }
+        var zh = d.text || '';
+        state.press_text = zh;                       // 之後中文媒體會收呢一版
+        var ta = document.getElementById('text');
+        if(ta) ta.value = zh;
+        if(st){
+          st.style.color = '#7ddc9b';
+          st.textContent = '✔ 已產生繁體中文版（' + zh.length + ' 字），已成為寄畀中文媒體嘅版本。' +
+            '有問題可直接喺「新聞稿內容」修改。';
+        }
+      })
+      .catch(function(e){
+        b.disabled = false;
+        if(st) st.textContent = '繁體中文版：✗ ' + e.message;
+      });
+  });
 }
 
 /* 英文版過目機制：可以睇、可以改，改完即刻成為寄出嘅版本。 */
@@ -2561,6 +2577,7 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
   });
 
   wireEnglishPanel();   // 英文版要睇得到、改得到
+  wireZhMake();         // 繁體中文版（來源係英文／簡體時用）
 
   /* ---------- 貼上圖片 (Ctrl+V) ---------- */
   document.addEventListener('paste', function(e){
