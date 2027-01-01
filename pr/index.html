@@ -3153,7 +3153,7 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
       if(!box) return;
       box.innerHTML = '';
       ATTACH = new Array(MAX_SLOTS).fill(null);
-      for(var i = 0; i < MAX_SLOTS; i++){
+      for(let i = 0; i < MAX_SLOTS; i++){   // 必須 let：var 會被迴圈共用，事件入到最後一格（實測過）
         var row = document.createElement('div');
         row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 10px;' +
           'border:1px solid #2a2a33;border-radius:8px;background:#0d0d10;font-size:14px';
