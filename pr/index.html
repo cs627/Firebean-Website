@@ -147,7 +147,10 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
 
 @media (max-width:1024px){
   /* 窄螢幕（手機／細 iPad）標題會伸到右上角按鈕下面，實測會重叠 */
-  .fbtag{max-width:54vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  /* 實測 390px：標題首行 y=44..75 同右上角按鈕 y=10..52 真正重叠，
+     所以窄螢幕要推落按鈕下面一行。 */
+  .fbtag{max-width:54vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+          margin-top:46px}
 }
 </style>
 </head>
