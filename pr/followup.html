@@ -138,18 +138,22 @@ table.follow-tbl tr:hover td{background:#141722}
         ③ 電郵可斷行 ④ 表格貼滿容器，唔再固定最小寬 */
 /* 用 fixed layout + 百分比欄寬：表格永遠唔會超出容器，唔需要左右滑 */
 .tbl-wrap table{width:100%;table-layout:fixed;border-collapse:collapse}
-.tbl-wrap td, .tbl-wrap th{word-break:break-word;overflow-wrap:anywhere;vertical-align:top;
-  white-space:normal;overflow:visible}
+.tbl-wrap td, .tbl-wrap th{vertical-align:top;overflow:visible;white-space:normal;word-break:normal}
+.tbl-wrap td:nth-child(3){word-break:normal;overflow-wrap:break-word}
+/* 按鈕一定單行（實測會被擠成三行「標／記已／DM」） */
+.tbl-wrap td a, .tbl-wrap td button, .dm-link{white-space:nowrap;display:inline-block;
+  font-size:11.5px;padding:4px 8px;line-height:1.35}
+.tbl-wrap td:nth-child(10){display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 /* 8 欄（≤1500px 收起 Email 時間、缺口原因） */
 @media (max-width:1500px){
-  .tbl-wrap th:nth-child(1), .tbl-wrap td:nth-child(1){width:15%}
-  .tbl-wrap th:nth-child(2), .tbl-wrap td:nth-child(2){width:9%}
-  .tbl-wrap th:nth-child(3), .tbl-wrap td:nth-child(3){width:16%}
+  .tbl-wrap th:nth-child(1), .tbl-wrap td:nth-child(1){width:14%}
+  .tbl-wrap th:nth-child(2), .tbl-wrap td:nth-child(2){width:8%}
+  .tbl-wrap th:nth-child(3), .tbl-wrap td:nth-child(3){width:21%}
   .tbl-wrap th:nth-child(4), .tbl-wrap td:nth-child(4){width:8%}
   .tbl-wrap th:nth-child(6), .tbl-wrap td:nth-child(6){width:11%}
   .tbl-wrap th:nth-child(7), .tbl-wrap td:nth-child(7){width:11%}
-  .tbl-wrap th:nth-child(8), .tbl-wrap td:nth-child(8){width:9%}
-  .tbl-wrap th:nth-child(10), .tbl-wrap td:nth-child(10){width:21%}
+  .tbl-wrap th:nth-child(8), .tbl-wrap td:nth-child(8){width:7%}
+  .tbl-wrap th:nth-child(10), .tbl-wrap td:nth-child(10){width:20%}
 }
 /* 6 欄（≤1100px 再收起 記者、建議行動） */
 @media (max-width:1100px){
