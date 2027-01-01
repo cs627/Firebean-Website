@@ -416,6 +416,28 @@ pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:1
   <!-- ============ 結果區 ============ -->
   <div id="c2" class="hide">
 
+    <!-- 自動英文版：中文稿一分析完就自動翻譯，並且要畀人睇得到、改得到 -->
+    <div class="step" id="enpanel">
+      <div class="stephead">
+        <span class="stepnum">EN</span>
+        <div>
+          <h2>自動英文版（請先過目）</h2>
+          <p class="stepsub">中文稿分析完即刻自動翻譯。英文媒體會收到呢一版；有問題請直接改。</p>
+        </div>
+      </div>
+      <div class="card inner">
+        <div id="enstat" class="aihint" style="margin-bottom:8px"></div>
+        <pre id="enpre" style="white-space:pre-wrap;line-height:1.8;font-size:15px;margin:0"></pre>
+        <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+          <button class="ghost" id="enedit" type="button">✏️ 修改英文版</button>
+          <button class="ghost" id="enregen" type="button">🔁 重新翻譯</button>
+          <span id="eneditnote" class="aihint"></span>
+        </div>
+        <textarea id="entext" class="hide" rows="14" spellcheck="false"
+          style="width:100%;margin-top:10px;font-size:15px;line-height:1.7"></textarea>
+      </div>
+    </div>
+
     <!-- STEP 02 -->
     <div class="step">
       <div class="stephead">
@@ -1124,20 +1146,75 @@ function awaitLinkDms(cid){
 // Build the English edition once per release and keep it in state for every send.
 function makeEnglish(zh){
   var box = document.getElementById('enstat');
+  var pre = document.getElementById('enpre');
+  var ta  = document.getElementById('entext');
   if(box) box.textContent = '英文版：產生中…';
+  if(pre) pre.textContent = '';
+  if(ta) ta.value = '';
   return api('POST', { action:'translate', pin:PIN, press_text: zh })
     .then(function(d){
       if(d && d.ok && d.en){
-        state.press_text_en = d.en;
-        if(box) box.textContent = '英文版：✔ 已備妥（' + d.en.length + ' 字，英文媒體會收到此版本）';
+        // 一定要畀人睇到內容：只寫一句「已備妥 N 字」等於冇得審。
+        if(pre) pre.textContent = d.en;
+        if(ta) ta.value = d.en;
+        var missing = d.missing_numbers || [];
+        if(missing.length){
+          // 實測過模型會把 HK$388 譯成 HK$88。數字一錯就唔可以靜靜當成可用版本：
+          // 先入「未審核」狀態，英文媒體暫時唔會收到，改好或者按重新翻譯才生效。
+          state.press_text_en = '';
+          if(box){
+            box.style.color = '#ff8a8a';
+            box.textContent = '⚠️ 翻譯後有 ' + missing.length + ' 項資料對唔上原文：' +
+              missing.join('、') + '。已暫停使用此英文版（英文媒體暫收中文版）。' +
+              '請按「修改英文版」改正，或者按「重新翻譯」。';
+          }
+          if(pre) pre.style.color = '#ffd0d0';
+        } else {
+          state.press_text_en = d.en;
+          if(box){
+            box.style.color = '';
+            box.textContent = '✔ 已自動翻譯（' + d.en.length + ' 字），金額／日期／電話已核對相符。' +
+              '英文媒體會收到此版；請過目，有問題按「修改英文版」。';
+          }
+          if(pre) pre.style.color = '';
+        }
       } else {
         state.press_text_en = '';
-        if(box) box.textContent = '英文版：✗ 未能產生（' + ((d && (d.error || d.note)) || '未知') + '）';
+        if(pre) pre.textContent = '';
+        if(box) box.textContent = '✗ 未能產生英文版（' + ((d && (d.error || d.note)) || '未知') + '）—— ' +
+          '英文媒體會收到中文版，建議人手改好再發。';
       }
     }).catch(function(e){
       state.press_text_en = '';
-      if(box) box.textContent = '英文版：✗ 失敗（' + e.message + '）';
+      if(box) box.textContent = '✗ 自動翻譯失敗（' + e.message + '）—— 英文媒體會收到中文版。';
     });
+}
+
+/* 英文版過目機制：可以睇、可以改，改完即刻成為寄出嘅版本。 */
+function wireEnglishPanel(){
+  var edit = document.getElementById('enedit'), ta = document.getElementById('entext');
+  var pre = document.getElementById('enpre'), note = document.getElementById('eneditnote');
+  if(edit && ta && pre){
+    edit.addEventListener('click', function(){
+      var open = ta.classList.contains('hide');
+      ta.classList.toggle('hide', !open);
+      pre.classList.toggle('hide', open);
+      edit.textContent = open ? '✅ 完成修改' : '✏️ 修改英文版';
+      if(note) note.textContent = open ? '修改完成後會即時改用你嘅版本。' : '';
+    });
+    ta.addEventListener('input', function(){
+      state.press_text_en = ta.value;
+      if(pre) pre.textContent = ta.value;
+    });
+  }
+  var re = document.getElementById('enregen');
+  if(re){
+    re.addEventListener('click', function(){
+      var zh = (state && state.press_text) || ((document.getElementById('text') || {}).value || '');
+      if(!zh || zh.length < 20){ if(note) note.textContent = '冇中文原文，無法重新翻譯。'; return; }
+      makeEnglish(zh);
+    });
+  }
 }
 
 // Show what the database can actually deliver to, so nobody trusts a stale list.
@@ -2421,6 +2498,8 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
   wireDrop($('#carddrop'), $('#cardfile'), /^image\//i, function(files){
     $('#carddrop').classList.add('done');
   });
+
+  wireEnglishPanel();   // 英文版要睇得到、改得到
 
   /* ---------- 貼上圖片 (Ctrl+V) ---------- */
   document.addEventListener('paste', function(e){
