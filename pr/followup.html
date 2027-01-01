@@ -187,6 +187,19 @@ table.follow-tbl tr:hover td{background:#141722}
 .tbl-wrap::-webkit-scrollbar{height:9px}
 .tbl-wrap::-webkit-scrollbar-thumb{background:#3a3a46;border-radius:5px}
 .tbl-wrap::-webkit-scrollbar-track{background:transparent}
+
+/* 手機（≤700px）：只留 4 個必要欄，避免要左右滑 */
+@media (max-width:700px){
+  .tbl-wrap table th:nth-child(2), .tbl-wrap table td:nth-child(2),
+  .tbl-wrap table th:nth-child(7), .tbl-wrap table td:nth-child(7),
+  .tbl-wrap table th:nth-child(8), .tbl-wrap table td:nth-child(8),
+  .tbl-wrap table th:nth-child(10), .tbl-wrap table td:nth-child(10){display:none}
+  .tbl-wrap th:nth-child(1), .tbl-wrap td:nth-child(1){width:30%}
+  .tbl-wrap th:nth-child(3), .tbl-wrap td:nth-child(3){width:30%}
+  .tbl-wrap th:nth-child(4), .tbl-wrap td:nth-child(4){width:14%}
+  .tbl-wrap th:nth-child(6), .tbl-wrap td:nth-child(6){width:26%}
+  .tbl-wrap th, .tbl-wrap td{font-size:11px}
+}
 </style>
 </head>
 <body>
